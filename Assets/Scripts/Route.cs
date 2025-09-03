@@ -1,0 +1,106 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Route : MonoBehaviour
+{
+    [Header("Cities")]
+    public List<GameObject> cities = new List<GameObject>();
+
+    [Header("Route Settings")]
+    public LineRenderer lineRenderer;
+    [Range(0f, 1f)] public float alpha = 0.5f;
+    public Color baseColor = Color.black;
+
+    public Color highlightColor = Color.yellow;
+    private void Start()
+    {
+        //lineRenderer = gameObject.AddComponent<LineRenderer>();
+
+        lineRenderer.startWidth = 0.1f;
+        lineRenderer.endWidth = 0.1f;
+        lineRenderer.positionCount = cities.Count;
+
+        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+        lineRenderer.material.renderQueue = 9000;
+        Color c = baseColor;
+        c.a = alpha;
+        lineRenderer.material.color = c;
+
+        lineRenderer.numCapVertices = 10;
+        lineRenderer.numCornerVertices = 10;
+
+        UpdateLine();
+
+    }
+    private void OnValidate()
+    {
+        if (cities.Count > 1)
+        {
+            UpdateName();
+        }
+
+    }
+
+    void UpdateName()
+    {
+        gameObject.name = "Route_";
+        foreach (var city in cities)
+        {
+            if (city != null)
+            {
+                City cityComponent = city.GetComponent<City>();
+                if (cityComponent != null)
+                {
+                    gameObject.name += cityComponent.CityName + "-";
+                }
+                else
+                {
+                    Debug.LogWarning("City component not found on " + city.name);
+                }
+            }
+            //else
+            //{
+            //    Debug.LogWarning("City is null in route " + gameObject.name);
+            //}
+        }
+        gameObject.name = gameObject.name.Trim('-');
+    }
+    void UpdateLine()
+    {
+        if (cities.Count > 1)
+        {
+            for (int i = 0; i < cities.Count; i++)
+            {
+                if (cities[i] != null)
+                {
+                    lineRenderer.SetPosition(i, cities[i].transform.position);
+                }
+                else
+                {
+                    Debug.LogWarning("City at index " + i + " is null in route " + gameObject.name);
+                }
+            }
+        }
+    }
+
+    public void HighlightLine()
+    {
+        if (lineRenderer != null)
+        {
+            Color c = Color.white;
+            c.a = 1f;
+            lineRenderer.material.color = c;
+        }
+    }
+
+    public void ResetLine()
+    {
+        if (lineRenderer != null)
+        {
+            Color c = Color.black;
+            c.a = 0.5f;
+            lineRenderer.material.color = c;
+        }
+    }
+}
