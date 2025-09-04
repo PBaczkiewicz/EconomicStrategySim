@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     public Vehicle selectedVehicle;
     public City selectedCity;
     [Header("UI Scripts")]
-    public VehicleListUI vehicleListUI;
+    public UIVehicleList vehicleListUI;
     public UIOrders uiOrders;
 
 

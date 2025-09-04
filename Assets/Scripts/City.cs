@@ -9,6 +9,7 @@ public class City : MonoBehaviour
     [ExecuteAlways]
     [Header("City")]
     public string cityName = "";
+    public string cityNameKey = ""; // klucz do t³umaczenia nazwy miasta
     public List<Route> connections = new List<Route>();
     public List<TransportOrder> orders = new List<TransportOrder>();
 
@@ -16,6 +17,16 @@ public class City : MonoBehaviour
     //public List<Cargo2> cityCargos = new List<Cargo2>();
 
     [SerializeField] TextMeshPro cityLabel;
+
+    private void Awake()
+    {
+        LocalizationManager.OnLanguageChanged += UpdateName;
+    }
+    void OnDestroy()
+    {
+        LocalizationManager.OnLanguageChanged -= UpdateName;
+    }
+
     private void OnValidate()
     {
         // wywo³ywane przy zmianie wartoœci w Inspectorze
@@ -37,13 +48,14 @@ public class City : MonoBehaviour
     public void Start()
     {
         cityClicked = this.GetComponent<CityClicked>();
-        // Ustawiamy nazwê miasta na podstawie komponentu City
         UpdateName();
         FindConnectedRoutes();
         orders.Clear();
         AddOrder(TestTransportOrder());
 
     }
+
+
     private void UpdateName()
     {
         if (!string.IsNullOrEmpty(cityName))

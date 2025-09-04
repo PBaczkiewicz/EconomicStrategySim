@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 
-public class VehicleListUI : MonoBehaviour
+public class UIVehicleList : MonoBehaviour
 {
 
     public PlayerController playerController;
@@ -33,11 +33,11 @@ public class VehicleListUI : MonoBehaviour
             GameObject buttonObj = Instantiate(vehicleButtonPrefab, listParent);
             TextMeshProUGUI text = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
             text.text = v.vehicleName;
-            text.text += "\nMiasto: " + v.currentCity?.cityName ?? "Brak miasta";
-            text.text += "\n£adunek: " + (v.cargos.Count > 0 ? v.cargos.FirstOrDefault().cargoName : "Brak ³adunku");
+            text.text += "\nMiasto: " + v.currentCity?.cityName ?? "Brak miasta"; //TO DO localization
+            text.text += "\n£adunek: " + (v.cargos.Count > 0 ? v.cargos.FirstOrDefault().cargoName : "Brak ³adunku"); //TO DO localization
             if(v.cargos.Count>1)
             {
-                text.text += $"... ({v.cargos.Count} ³adunków)";
+                text.text += $"... ({v.cargos.Count} ³adunków)"; //TO DO localization
             }
             Button btn = buttonObj.GetComponent<Button>();
             btn.onClick.AddListener(() => playerController.SelectVehicle(v));

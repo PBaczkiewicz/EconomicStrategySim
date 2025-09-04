@@ -6,7 +6,7 @@ public class UIController : MonoBehaviour
 {
     public Vehicle selectedVehicle;
     public PlayerController playerController;
-    public VehicleListUI vehicleListUI;
+    public UIVehicleList vehicleListUI;
 
     public void Start()
     {
@@ -31,11 +31,11 @@ public class UIController : MonoBehaviour
 
     public void OnUnloadButtonPressed()
     {
-        selectedVehicle = playerController.selectedVehicle;
-        if (selectedVehicle != null && selectedVehicle.currentCity != null)
-        {
-            selectedVehicle.UnloadCargo(selectedVehicle.currentCity);
-        }
-        vehicleListUI.GenerateList();
+        //selectedVehicle = playerController.selectedVehicle;
+        //if (selectedVehicle != null && selectedVehicle.currentCity != null)
+        //{
+        //    selectedVehicle.UnloadCargo(selectedVehicle.currentCity);
+        //}
+        //vehicleListUI.GenerateList();
     }
 }

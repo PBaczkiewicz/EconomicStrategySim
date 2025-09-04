@@ -20,7 +20,7 @@ public class Vehicle : MonoBehaviour
     [Header("Vehicle stats")]
     public string vehicleName = "Pojazd123";
     public VehicleType type;
-    public VehicleListUI vehicleListUI;
+    public UIVehicleList vehicleListUI;
     public float length = 4f; // d³ugoœæ pojazdu w metrach
     public float width = 2.45f; // szerokoœæ pojazdu w metrach
     public float height = 2.6f; // wysokoœæ pojazdu w metrach
