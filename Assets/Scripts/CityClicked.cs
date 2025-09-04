@@ -15,6 +15,9 @@ public class CityClicked : MonoBehaviour
 
     public Color highlightedColor = Color.white;
 
+
+    public UIOrders uiOrders;
+
     void Start()
     {
         try { city = GetComponent<City>(); } catch { Debug.LogError("Nie znaleziono komponentu City na obiekcie " + gameObject.name); }
@@ -28,9 +31,11 @@ public class CityClicked : MonoBehaviour
         else Debug.Log("Nie znaleziono cityName w " + gameObject.name);
     }
 
-    void OnMouseDown()
+    public void MouseDown()
     {
         Debug.Log("Klikniêto miasto: " + city.cityName);
+        uiOrders.city = city;
+        uiOrders.ShowOrders(city);
         
     }
 

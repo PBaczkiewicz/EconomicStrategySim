@@ -15,18 +15,18 @@ public class UIController : MonoBehaviour
     public void OnLoadButtonPressed()
     {
         
-        selectedVehicle = playerController.selectedVehicle;
+        //selectedVehicle = playerController.selectedVehicle;
 
-        if (selectedVehicle != null && selectedVehicle.currentCity != null)
-        {
-            Cargo cargo = selectedVehicle.currentCity.GetCargo();
-            if (cargo != null)
-            {
-                selectedVehicle.LoadCargo(cargo);
-                selectedVehicle.currentCity.RemoveCargo(cargo);
-            }
-        }
-        vehicleListUI.GenerateList();
+        //if (selectedVehicle != null && selectedVehicle.currentCity != null)
+        //{
+        //    Cargo2 cargo = selectedVehicle.currentCity.GetCargo();
+        //    if (cargo != null)
+        //    {
+        //        selectedVehicle.LoadCargo(cargo);
+        //        selectedVehicle.currentCity.RemoveCargo(cargo);
+        //    }
+        //}
+        //vehicleListUI.GenerateList();
     }
 
     public void OnUnloadButtonPressed()

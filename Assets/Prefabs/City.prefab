@@ -240,6 +240,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  orders: []
   cityLabel: {fileID: 4692136769612858874}
 --- !u!114 &4373928543209488406
 MonoBehaviour:
@@ -259,6 +260,7 @@ MonoBehaviour:
   defaultDotColor: {r: 0, g: 0, b: 0, a: 0}
   defaultTextColor: {r: 0, g: 0, b: 0, a: 0}
   highlightedColor: {r: 1, g: 1, b: 1, a: 1}
+  uiOrders: {fileID: 0}
 --- !u!212 &6461436090883665045
 SpriteRenderer:
   m_ObjectHideFlags: 0

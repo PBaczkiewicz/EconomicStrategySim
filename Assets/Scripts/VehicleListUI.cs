@@ -42,5 +42,7 @@ public class VehicleListUI : MonoBehaviour
             Button btn = buttonObj.GetComponent<Button>();
             btn.onClick.AddListener(() => playerController.SelectVehicle(v));
         }
+
+        playerController.vehiclePanel.SetActive(true);
     }
 }

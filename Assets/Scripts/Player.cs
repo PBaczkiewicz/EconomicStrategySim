@@ -10,6 +10,8 @@ public class Player : MonoBehaviour
     public PlayerController playerController;
     public List<Vehicle> vehicles = new List<Vehicle>();
 
+    public List<TransportOrder> transportOrders = new List<TransportOrder>();
+
     private void Start()
     {
         this.GetComponent<PlayerController>();

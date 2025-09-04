@@ -32,22 +32,23 @@ public class UIOrders : MonoBehaviour
             Button button = buttonObj.GetComponent<Button>();
             TextMeshProUGUI text = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
 
-            text.text = $"{order.orderName} \n {order.payment}$ → {order.destinationCity.cityName}";
+            text.text = $"{order.orderName} \n {order.payment}$ → {order.cargos[0].destinationCity.cityName}"; //TO DO - poprawić na więcej ładunków
 
             button.onClick.AddListener(() => SelectOrder(order));
         }
+        playerController.orderPanel.SetActive(true);
     }
 
     private void SelectOrder(TransportOrder order)
     {
         if (playerController.selectedVehicle != null)
         {
-            // Załaduj pierwszy ładunek do auta
-            Cargo cargo = order.cargos[0];
-            cargo.vehicle = playerController.selectedVehicle;
-            playerController.selectedVehicle.LoadCargo(cargo);
+            //// Załaduj pierwszy ładunek do auta
+            //Cargo2 cargo = order.cargos[0];
+            //cargo.vehicle = playerController.selectedVehicle;
+            //playerController.selectedVehicle.LoadCargo(cargo);
 
-            Debug.Log($"Załadowano {cargo.cargoName} do {playerController.selectedVehicle.name}");
+            //Debug.Log($"Załadowano {cargo.cargoName} do {playerController.selectedVehicle.name}");
         }
     }
 }

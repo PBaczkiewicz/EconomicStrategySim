@@ -11,10 +11,19 @@ public class City : MonoBehaviour
     public string cityName = "";
     public List<Route> connections = new List<Route>();
     public List<TransportOrder> orders = new List<TransportOrder>();
-    public List<Cargo> cityCargos = new List<Cargo>();
+
+    public CityClicked cityClicked;
+    //public List<Cargo2> cityCargos = new List<Cargo2>();
 
     [SerializeField] TextMeshPro cityLabel;
+    private void OnValidate()
+    {
+        // wywo³ywane przy zmianie wartoœci w Inspectorze
+        UpdateName();
+        FindConnectedRoutes();
 
+
+    }
     public string CityName
     {
         get => cityName;
@@ -25,16 +34,16 @@ public class City : MonoBehaviour
         }
     }
 
-
-    private void OnValidate()
+    public void Start()
     {
-        // wywo³ywane przy zmianie wartoœci w Inspectorze
+        cityClicked = this.GetComponent<CityClicked>();
+        // Ustawiamy nazwê miasta na podstawie komponentu City
         UpdateName();
         FindConnectedRoutes();
-
+        orders.Clear();
+        AddOrder(TestTransportOrder());
 
     }
-
     private void UpdateName()
     {
         if (!string.IsNullOrEmpty(cityName))
@@ -47,14 +56,7 @@ public class City : MonoBehaviour
         }
 
     }
-    public void Start()
-    {
-        // Ustawiamy nazwê miasta na podstawie komponentu City
-        UpdateName();
-        FindConnectedRoutes();
-        orders.Clear();
-        AddOrder(TestTransportOrder());
-    }
+
     public void FindConnectedRoutes()
     {
         // Szukamy wszystkich obiektów w scenie
@@ -76,10 +78,22 @@ public class City : MonoBehaviour
     public TransportOrder TestTransportOrder()
     {
         TransportOrder order = new TransportOrder();
-        order.sourceCity = this;
-        order.destinationCity = connections.Count > 0 ? connections.SelectMany(c => c.cities).FirstOrDefault(c=> c !=this.gameObject).GetComponent<City>() : null; // Przyk³adowe przypisanie pierwszego po³¹czenia jako destynacji
         order.orderName = "Zamówienie transportowe";
-        order.cargos.Add(new Cargo { cargoName = "Towar 1", weight = 10f, transportOrder=order, vehicle=null, });
+        order.cargos.Add(
+            new Cargo {
+                sourceCity=this, 
+                destinationCity= connections.Count > 0 ? connections.SelectMany(c => c.cities).FirstOrDefault(c => c != this.gameObject).GetComponent<City>() : null,
+            cargoName = "Towar 1", 
+                goods = 
+                { 
+                    new Goods 
+                    { 
+                        cargoName = "£adunek 1", 
+                        cargoType = Goods.CargoType.Food, 
+                        weight = 0.5f 
+                    } 
+                } 
+            });
         order.payment = 100f;
         //if (order.destinationCity == null) return null;
         return order;
@@ -87,24 +101,27 @@ public class City : MonoBehaviour
 
     public void AddOrder(TransportOrder order)
     {
-        if (!orders.Contains(order) && order.destinationCity!=null)
+        if (!orders.Contains(order) && order.cargos.Count()>0)
         {
             orders.Add(order);
-            foreach(var x in order.cargos)
-            {
-                cityCargos.Add(x);
-            }
+            orders.Add(order);
+            orders.Add(order);
+            orders.Add(order);
+            orders.Add(order);
+            orders.Add(order);
+            orders.Add(order);
         }
     }
 
-    public Cargo GetCargo()
-    {
-        return cityCargos.FirstOrDefault(); // Pobiera pierwszy ³adunek, który nie jest przypisany do ¿adnego transportu
-    }
+
+    //public Cargo GetCargo()
+    //{
+    //    return cityCargos.FirstOrDefault(); // Pobiera pierwszy ³adunek, który nie jest przypisany do ¿adnego transportu
+    //}
 
 
-    public void RemoveCargo(Cargo cargo)
-    {
-        cityCargos.Remove(cargo);
-    }
+    //public void RemoveCargo(Cargo2 cargo)
+    //{
+    //    cityCargos.Remove(cargo);
+    //}
 }
