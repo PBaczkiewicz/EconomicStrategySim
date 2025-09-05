@@ -150,8 +150,9 @@ GameObject:
   - component: {fileID: 7848494468233190583}
   - component: {fileID: 6319541280050882568}
   - component: {fileID: 7180036146211793394}
+  - component: {fileID: 6652690790009392218}
   m_Layer: 5
-  m_Name: Button
+  m_Name: VehicleListButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -259,3 +260,16 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6652690790009392218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3814918120074238658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23e30ea703ddc9a41b1045911d963534, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vehicle: {fileID: 0}

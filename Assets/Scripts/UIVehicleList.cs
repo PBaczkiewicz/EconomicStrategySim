@@ -31,18 +31,23 @@ public class UIVehicleList : MonoBehaviour
         foreach (Vehicle v in playerController.player.vehicles)
         {
             GameObject buttonObj = Instantiate(vehicleButtonPrefab, listParent);
-            TextMeshProUGUI text = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
-            text.text = v.vehicleName;
-            text.text += "\nMiasto: " + v.currentCity?.cityName ?? "Brak miasta"; //TO DO localization
-            text.text += "\n£adunek: " + (v.cargos.Count > 0 ? v.cargos.FirstOrDefault().cargoName : "Brak ³adunku"); //TO DO localization
-            if(v.cargos.Count>1)
-            {
-                text.text += $"... ({v.cargos.Count} ³adunków)"; //TO DO localization
-            }
+
+            UIVehicleListButton vb = buttonObj.GetComponent<UIVehicleListButton>();
+            vb.vehicle = v;
+            vb.UpdateText();
+
+
+            //TextMeshProUGUI text = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
+
+            //UpdateButtonText(text, v);
+            //LocalizationManager.OnLanguageChanged += () => UpdateButtonText(text, v);
+
             Button btn = buttonObj.GetComponent<Button>();
             btn.onClick.AddListener(() => playerController.SelectVehicle(v));
         }
 
         playerController.vehiclePanel.SetActive(true);
     }
+
+
 }

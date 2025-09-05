@@ -15,6 +15,7 @@ public class Vehicle : MonoBehaviour
     private Vector3[] pathPoints;
     private int currentPoint = 0;
     public bool moving = false;
+    public float lengthOccupied = 0f; //d³ugoœæ pojazdu zajêta przez ³adunki
     public List<Cargo> cargos = new List<Cargo>(); // lista ³adunków, które pojazd przewiozi
 
     [Header("Vehicle stats")]
@@ -29,7 +30,7 @@ public class Vehicle : MonoBehaviour
     {
         get
         {
-            return length*width*height;
+            return length * width * height;
         }
     }
 
@@ -121,6 +122,30 @@ public class Vehicle : MonoBehaviour
             destinationCity = cityQueue.Dequeue(); //kolejkowanie podró¿y
         }
     }
+
+    //Returns length occupied after loading cargo, if it returns -1, cargo cannot be loaded (height too small)
+    public float CheckCargoSizeRequired(Cargo cargo)
+    {
+        float cargoLength = 0f;
+
+        int amountInRow = (int)(this.width / cargo.packageSize.width);
+        int amountInLayer = (int)(this.height / cargo.packageSize.height);
+
+        if (amountInRow == 0 || amountInLayer == 0)
+        {
+            return -1;
+        }
+        if (!cargo.canBeLayered) amountInLayer = 1;
+        int amountGrouped = amountInRow * amountInLayer;
+        for (int i = 0; i < cargo.amount; i += amountGrouped)
+        {
+            cargoLength += cargo.packageSize.length;
+        }
+        if (cargoLength > this.length) return cargoLength;
+        else return cargoLength;
+    }
+
+
 
     public void LoadCargo(Cargo cargo)
     {

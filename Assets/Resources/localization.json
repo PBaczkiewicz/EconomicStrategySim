@@ -1,0 +1,24 @@
+{
+  "PL": {
+    "selectedVehicleText": "Wybrany pojazd",
+    "moneyText": "Pieniądze",
+    "orderText": "Zlecenia transportowe",
+    "loadButtonText": "Załaduj",
+    "unloadButtonText": "Rozładuj",
+    "cityText": "Miasto",
+    "noCitySelectedText": "Brak miasta",
+    "cargoText": "Ładunek",
+    "noCargoText": "Brak ładunku"
+  },
+  "ENG": {
+    "selectedVehicleText": "Selected vehicle",
+    "moneyText": "Money",
+    "orderText": "Transport orders",
+    "loadButtonText": "Load",
+    "unloadButtonText": "Unload",
+    "cityText": "City",
+    "noCitySelectedText": "No city",
+    "cargoText": "Cargo",
+    "noCargoText": "No cargo"
+  }
+}

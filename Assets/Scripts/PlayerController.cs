@@ -101,6 +101,14 @@ public class PlayerController : MonoBehaviour
             selectedVehicle = player.vehicles[0];
             Debug.Log("Wybrano pojazd 1");
         }
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            LocalizationManager.SetLanguage("ENG");
+        }
+        if (Input.GetKeyDown(KeyCode.C))
+        {
+            LocalizationManager.SetLanguage("PL");
+        }
     }
 
     public void UnselectCity()
