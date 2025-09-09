@@ -6,11 +6,12 @@ using UnityEngine;
 public class UIVehicleListButton : MonoBehaviour
 {
     public Vehicle vehicle;
-    private TextMeshProUGUI text;
+    public TextMeshProUGUI vehicleText;
+    public TextMeshProUGUI cityText;
+    public TextMeshProUGUI cargoText;
 
     void Awake()
     {
-        text = GetComponentInChildren<TextMeshProUGUI>();
         UpdateText();
 
         // subskrybuj zmianê jêzyka
@@ -24,12 +25,12 @@ public class UIVehicleListButton : MonoBehaviour
 
     public void UpdateText()
     {
-        if (text == null || vehicle == null) return;
+        if (vehicle == null) return;
 
-        text.text = vehicle.vehicleName;
-        text.text += $"\n{LocalizationManager.GetText("cityText")}: " +
+        vehicleText.text = vehicle.vehicleName;
+        cityText.text = $"{LocalizationManager.GetText("cityText")}: " +
                      (vehicle.currentCity != null ? vehicle.currentCity.cityName : LocalizationManager.GetText("noCitySelectedText"));
-        text.text += $"\n{LocalizationManager.GetText("cargoText")}: " +
+        cargoText.text = $"{LocalizationManager.GetText("cargoText")}: " +
                      (vehicle.cargos.Count > 0 ? vehicle.cargos[0].cargoName : LocalizationManager.GetText("noCargoText"));
     }
 }

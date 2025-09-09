@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PlayerController : MonoBehaviour
 {
@@ -11,8 +12,9 @@ public class PlayerController : MonoBehaviour
     public Vehicle selectedVehicle;
     public City selectedCity;
     [Header("UI Scripts")]
-    public UIVehicleList vehicleListUI;
-    public UIOrders uiOrders;
+    //public UIVehicleList vehicleListUI;
+    //public UIOrders uiOrders;
+    public UIVehiclePanelController uiVehiclePanelController;
 
 
     [Header("UI Elements")]
@@ -67,8 +69,11 @@ public class PlayerController : MonoBehaviour
     {
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         RaycastHit2D hit2D = Physics2D.Raycast(mousePos, Vector2.zero);
-        UnselectVehicle();
-        UnselectCity();
+        if (!EventSystem.current.IsPointerOverGameObject())
+        {
+            UnselectVehicle();
+            UnselectCity();
+        }
         if (hit2D.collider != null)
         {
             City city = hit2D.collider?.GetComponent<City>();
@@ -131,17 +136,19 @@ public class PlayerController : MonoBehaviour
 
     public void SelectVehicle(Vehicle v)
     {
+        
         selectedVehicle = v;
         vehiclePanel.SetActive(true);
         Debug.Log("Wybrano pojazd: " + v.vehicleName);
-        selectedVehicleText.text = v.vehicleName;
+        //selectedVehicleText.text = v.vehicleName;
+        uiVehiclePanelController.ShowVehicle(selectedVehicle);
     }
 
     public void MoveVehicle(City city)
     {
         if (selectedVehicle != null)
         {
-            selectedVehicle.SetPath(selectedVehicle.transform.position, city);//.transform.position);
+            selectedVehicle.SetPath(city);//.transform.position);
 
         }
         else
