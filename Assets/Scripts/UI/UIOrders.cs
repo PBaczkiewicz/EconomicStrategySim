@@ -32,7 +32,7 @@ public class UIOrders : MonoBehaviour
             Button button = buttonObj.GetComponent<Button>();
             TextMeshProUGUI text = buttonObj.GetComponentInChildren<TextMeshProUGUI>();
 
-            text.text = $"{order.orderName} \n {order.payment}$ → {order.cargos[0].destinationCity.cityName}"; //TO DO - poprawić na więcej ładunków
+            text.text = $"{order.orderName} \n {order.payment}$ → {order.DestinationCities}"; //TO DO - poprawić na więcej ładunków
 
             button.onClick.AddListener(() => SelectOrder(order));
         }

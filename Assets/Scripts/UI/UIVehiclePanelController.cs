@@ -30,6 +30,10 @@ public class UIVehiclePanelController : MonoBehaviour
     public List<TextMeshProUGUI> infoTabVehicleStatsList;
     public List<TextMeshProUGUI> infoTabVehicleStatsValueList;
 
+    [Header("Cargo tab content")]
+    public GameObject cargoTabCargoPrefab;
+    public Transform cargoListContent;
+
     public List<TextMeshProUGUI> cargoTabCargoStatsList;
     public List<TextMeshProUGUI> cargoTabCargoStatsValueList;
     //public TextMeshProUGUI infoTabVehicleStatus1_Damage;
@@ -78,10 +82,10 @@ public class UIVehiclePanelController : MonoBehaviour
         vehicleNameText.text = $"{LocalizationManager.GetText("selectedVehicleText")}:\n";
         vehicleNameText.text += currentVehicle.vehicleName;
         vehicleStateText.text = $"{LocalizationManager.GetText("stateVehicleText")}:\n";
-        vehicleStateText.text += currentVehicle.cargos.Count > 0 ? LocalizationManager.GetText("loadedText") + $" ({currentVehicle.GetVehicleFullness})" : LocalizationManager.GetText("emptyVehicleText");
+        vehicleStateText.text += currentVehicle.cargos.Count > 0 ? LocalizationManager.GetText("loadedText") + $" ({currentVehicle.GetVehicleFullness}%)" : LocalizationManager.GetText("emptyVehicleText");
 
         currentCityText.text = $"{LocalizationManager.GetText("selectedVehicleLocationText")}:\n";
-        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : LocalizationManager.GetText("inTransitText") + "-" + $" {currentVehicle.currentCity.cityName} - {currentVehicle.destinationCity.cityName}";
+        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : (LocalizationManager.GetText("inTransitText") + $" {currentVehicle.currentCity.cityName} - {currentVehicle.destinationCity?.cityName??""}");
 
         //Info tab
 
@@ -89,12 +93,12 @@ public class UIVehiclePanelController : MonoBehaviour
         foreach (var item in infoTabVehicleStatsValueList) item.text = "";
 
         infoTabVehicleStatsList[0].text = $"{LocalizationManager.GetText("vehicleStatText")}:";
-        infoTabVehicleStatsList[1].text = $"{LocalizationManager.GetText("vehicleStatMileage")}"; infoTabVehicleStatsValueList[1].text = currentVehicle.mileage.ToString();
-        infoTabVehicleStatsList[2].text = $"{LocalizationManager.GetText("vehicleStatMaximumSpeed")}"; infoTabVehicleStatsValueList[2].text = currentVehicle.currentMaximumSpeed.ToString();
-        infoTabVehicleStatsList[3].text = $"{LocalizationManager.GetText("vehicleStatCurrentSpeed")}"; infoTabVehicleStatsValueList[3].text = currentVehicle.currentSpeed.ToString();
-        infoTabVehicleStatsList[4].text = $"{LocalizationManager.GetText("vehicleStatFuelUsage")}"; infoTabVehicleStatsValueList[4].text = currentVehicle.currentFuelUsage.ToString();
-        infoTabVehicleStatsList[5].text = $"{LocalizationManager.GetText("vehicleStatMaximumFuelCapacity")}"; infoTabVehicleStatsValueList[5].text = currentVehicle.maximumFuelTank.ToString();
-        infoTabVehicleStatsList[6].text = $"{LocalizationManager.GetText("vehicleStatCurrentFuel")}"; infoTabVehicleStatsValueList[6].text = currentVehicle.currentFuel.ToString();
+        infoTabVehicleStatsList[1].text = $"{LocalizationManager.GetText("vehicleStatMileage")}"; infoTabVehicleStatsValueList[1].text = currentVehicle.mileage.ToString() + $" {LocalizationManager.GetText("kmText")}";
+        infoTabVehicleStatsList[2].text = $"{LocalizationManager.GetText("vehicleStatMaximumSpeed")}"; infoTabVehicleStatsValueList[2].text = currentVehicle.currentMaximumSpeed.ToString() + $" {LocalizationManager.GetText("kmHText").ToLower()}";
+        infoTabVehicleStatsList[3].text = $"{LocalizationManager.GetText("vehicleStatCurrentSpeed")}"; infoTabVehicleStatsValueList[3].text = currentVehicle.currentSpeed.ToString() + $" {LocalizationManager.GetText("kmHText").ToLower()}";
+        infoTabVehicleStatsList[4].text = $"{LocalizationManager.GetText("vehicleStatFuelUsage")}"; infoTabVehicleStatsValueList[4].text = currentVehicle.currentFuelUsage.ToString() + $" {LocalizationManager.GetText("LPer100KmText").ToLower()}";
+        infoTabVehicleStatsList[5].text = $"{LocalizationManager.GetText("vehicleStatMaximumFuelCapacity")}"; infoTabVehicleStatsValueList[5].text = currentVehicle.maximumFuelTank.ToString() + $" {LocalizationManager.GetText("litersText").ToLower()}";
+        infoTabVehicleStatsList[6].text = $"{LocalizationManager.GetText("vehicleStatCurrentFuel")}"; infoTabVehicleStatsValueList[6].text = currentVehicle.currentFuel.ToString() + $" {LocalizationManager.GetText("litersText").ToLower()}";
         infoTabVehicleStatsList[7].text = $"{LocalizationManager.GetText("vehicleStatFailure")}"; infoTabVehicleStatsValueList[7].text = ((currentVehicle.currentFailureRate) * 100).ToString() + "%";
         foreach (var item in infoTabVehicleStatusList) item.text = "";
         foreach (var item in infoTabVehicleStatusDamageList) item.text = "";
@@ -133,11 +137,32 @@ public class UIVehiclePanelController : MonoBehaviour
         cargoTabCargoStatsList[1].text = $"{LocalizationManager.GetText("vehicleCargoLength")}"; cargoTabCargoStatsValueList[1].text = currentVehicle.length.ToString() + $" {LocalizationManager.GetText("metersText").ToLower()}";
         cargoTabCargoStatsList[2].text = $"{LocalizationManager.GetText("vehicleCargoWidth")}"; cargoTabCargoStatsValueList[2].text = currentVehicle.width.ToString() + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
         cargoTabCargoStatsList[3].text = $"{LocalizationManager.GetText("vehicleCargoHeight")}"; cargoTabCargoStatsValueList[3].text = currentVehicle.height.ToString() + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
-        cargoTabCargoStatsList[4].text = $"{LocalizationManager.GetText("vehicleCargoTonnage")}"; cargoTabCargoStatsValueList[4].text = currentVehicle.maxLoadWeight.ToString() + $" {LocalizationManager.GetText("tonnageText").ToLower()}";
-        cargoTabCargoStatsList[5].text = $"{LocalizationManager.GetText("vehicleCargoCubics")}"; cargoTabCargoStatsValueList[5].text = currentVehicle.Cubics.ToString() + "m³";
-        cargoTabCargoStatsList[6].text = $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}"; cargoTabCargoStatsValueList[6].text = currentVehicle.emptyWeight.ToString() + $" {LocalizationManager.GetText("tonnageText").ToLower()}";
-        cargoTabCargoStatsList[7].text = $"{LocalizationManager.GetText("vehicleCargoFreeLength")}"; cargoTabCargoStatsValueList[7].text = (currentVehicle.length - currentVehicle.GetVehicleFullness).ToString() + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
+        cargoTabCargoStatsList[4].text = $"{LocalizationManager.GetText("vehicleCargoTonnage")}"; cargoTabCargoStatsValueList[4].text = currentVehicle.maxLoadWeight.ToString() + $" {LocalizationManager.GetText("kgText").ToLower()}";
+        cargoTabCargoStatsList[5].text = $"{LocalizationManager.GetText("vehicleCargoCubics")}"; cargoTabCargoStatsValueList[5].text = currentVehicle.Cubics.ToString("F2") + $" {LocalizationManager.GetText("m3Text").ToLower()}";
+        cargoTabCargoStatsList[6].text = $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}"; cargoTabCargoStatsValueList[6].text = (currentVehicle.maxLoadWeight-currentVehicle.CargoWeight).ToString() + $" {LocalizationManager.GetText("kgText").ToLower()}";
+        var cargoLength = 0f;
+        foreach(var x in currentVehicle.cargos)
+        {
+            cargoLength+=currentVehicle.CheckCargoSizeRequired(x);
+        }
+        cargoTabCargoStatsList[7].text = $"{LocalizationManager.GetText("vehicleCargoFreeLength")}"; cargoTabCargoStatsValueList[7].text = (currentVehicle.length - cargoLength).ToString("F2") + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
 
+        UpdateCargoList();
+    }
+
+    void UpdateCargoList()
+    {
+        foreach(Transform child in cargoListContent)
+        {
+            Destroy(child.gameObject);
+        }
+        foreach(var cargo in currentVehicle.cargos)
+        {
+            var buttonObj = Instantiate(cargoTabCargoPrefab, cargoListContent);
+            var txt = buttonObj.GetComponent<VehiclePanelCargoButtonScript>();
+            txt.UpperUpdate($"{LocalizationManager.GetText(cargo.cargoNameKey)} {LocalizationManager.GetText("cargoDestination")} {cargo.destinationCity}");
+            txt.LowerUpdate($"{LocalizationManager.GetText("weightText")}: {cargo.totalWeight} kg, {LocalizationManager.GetText("lengthText")}: {cargo.CheckLength(cargo,cargo.vehicle).ToString()} {LocalizationManager.GetText("mText")}");
+        }
     }
 
     private void ShowTab(GameObject tabContent)

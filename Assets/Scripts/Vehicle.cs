@@ -16,9 +16,10 @@ public class Vehicle : MonoBehaviour
     private Vector3[] pathPoints;
     private int currentPoint = 0;
     public bool moving = false;
-    public float lengthOccupied = 0f; //d³ugoœæ pojazdu zajêta przez ³adunki
+    //public float LengthOccupied = 0f; //d³ugoœæ pojazdu zajêta przez ³adunki
     public List<Cargo> cargos = new List<Cargo>(); // lista ³adunków, które pojazd przewiozi
-    public UIVehicleList vehicleListUI;
+
+    public UIVehicleList uiVehicleList;
     public UIVehiclePanelController uiVehiclePanel;
 
     [Header("Vehicle designation")]
@@ -31,20 +32,10 @@ public class Vehicle : MonoBehaviour
     public float height = 2.6f; // wysokoœæ pojazdu w metrach
     public float maxLoadWeight = 10000f; // maksymalna ³adownoœæ w kg
 
+    
+    //public float emptyWeight = 3000f; // waga pojazdu bez ³adunku w kg
+    
     [Header("Vehicle characteristics")]
-    public float emptyWeight = 3000f; // waga pojazdu bez ³adunku w kg
-    public float TotalWeight
-    {
-        get
-        {
-            float sum = emptyWeight;
-            foreach (var x in cargos)
-            {
-                sum += x.TotalWeight;
-            }
-            return sum;
-        }
-    }
     public float baseFuelUsage = 22f; // spalanie na 100km
     public int mileage = 200000; // przebieg w km
     public int maximumSpeed = 90;
@@ -60,7 +51,30 @@ public class Vehicle : MonoBehaviour
     public float currentSpeed = 0f;
     public float currentFuel = 200f;
     public List<Malfunction> malfunctions = new List<Malfunction>();
-
+    public float CargoWeight
+    {
+        get
+        {
+            float sum = 0f;
+            foreach (var x in cargos)
+            {
+                sum += x.totalWeight;
+            }
+            return sum;
+        }
+    }
+    public float LengthOccupied
+    {
+        get
+        {
+            float length = 0f;
+            foreach (var c in cargos)
+            {
+                length += CheckCargoSizeRequired(c);
+            }
+            return length;
+        }
+    }
     public float Cubics
     {
         get
@@ -72,12 +86,41 @@ public class Vehicle : MonoBehaviour
     {
         get
         {
-            return (int)((lengthOccupied / length) * 100f);
+            return (int)((LengthOccupied/length) * 100f);
         }
+    }
+    public string GetDestinationCities
+    {
+        get
+        {
+            return string.Join(", ", cargos.Select(x => x.destinationCity.cityName).Distinct());
+        }   
     }
     private void Awake()
     {
         InitializeParts();
+        AddTestCargo(false);
+        AddTestCargo(true);
+    }
+
+    private void AddTestCargo(bool layer)
+    {
+        cargos.Add(
+            new Cargo
+            {
+                vehicle = this,
+                sourceCity = currentCity,
+                destinationCity = currentCity,
+                cargoNameKey = "Testowy ³adunek",
+                amount = 6,
+                packageSize = new(0.8f, 1.2f, 1f),
+                loadingTime = 1f,
+                unloadingTime=1f,
+                canBeLayered = layer,
+                delivered=false,
+                totalWeight=1000f
+            }
+            );
     }
 
     private void InitializeParts()
@@ -126,6 +169,7 @@ public class Vehicle : MonoBehaviour
             currentPoint = 0;
             transform.position = this.currentCity.transform.position;
             moving = true;
+            uiVehicleList.GenerateList();
             uiVehiclePanel.UpdateTabs();
 
             Vector3 direction = destinationCity.transform.position - transform.position;
@@ -170,8 +214,8 @@ public class Vehicle : MonoBehaviour
             if (currentPoint >= pathPoints.Length)
             {
                 currentCity = destinationCity; // aktualizacja bie¿¹cego miasta
-                OnDestinationArriving();
                 moving = false; // koniec trasy
+                OnDestinationArriving();
                 Debug.Log("Pojazd dotar³ do celu!");
             }
         }
@@ -179,7 +223,7 @@ public class Vehicle : MonoBehaviour
 
     void OnDestinationArriving()
     {
-        vehicleListUI.GenerateList();
+        uiVehicleList.GenerateList();
         if (cityQueue.Count == 0 || cityQueue == null)
         {
             //uiOrders.ShowOrders(destinationCity);
@@ -220,7 +264,7 @@ public class Vehicle : MonoBehaviour
         float cargoWeight = 0f;
         foreach (var c in cargos)
         {
-            cargoWeight += c.TotalWeight;
+            cargoWeight += c.totalWeight;
         }
         currentFuelUsage = baseFuelUsage + (0.4f * (cargoWeight / 1000));
 

@@ -19,7 +19,7 @@ public class Player : MonoBehaviour
         foreach(Vehicle v in vehicles)
         {
             v.owner = this; // przypisanie w³aœciciela do pojazdu
-            v.vehicleListUI = FindObjectOfType<UIVehicleList>(); // przypisanie UI pojazdów
+            v.uiVehicleList = FindObjectOfType<UIVehicleList>(); // przypisanie UI pojazdów
         }
     }
 }

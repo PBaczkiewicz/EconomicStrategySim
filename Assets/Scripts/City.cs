@@ -61,7 +61,7 @@ public class City : MonoBehaviour
         if (!string.IsNullOrEmpty(cityName))
         {
             gameObject.name = $"City_{cityName}";
-            if(cityLabel != null)
+            if (cityLabel != null)
             {
                 cityLabel.text = cityName;
             }
@@ -92,19 +92,14 @@ public class City : MonoBehaviour
         TransportOrder order = new TransportOrder();
         order.orderName = "Zamówienie transportowe";
         order.cargos.Add(
-            new Cargo {
-                sourceCity=this, 
-                destinationCity= connections.Count > 0 ? connections.SelectMany(c => c.cities).FirstOrDefault(c => c != this.gameObject).GetComponent<City>() : null,
-            cargoName = "Towar 1", 
-                goods = 
-                { 
-                    new Goods 
-                    { 
-                        cargoName = "£adunek 1", 
-                        cargoType = Goods.CargoType.Food, 
-                        weight = 0.5f 
-                    } 
-                } 
+            new Cargo
+            {
+                transportOrder = order,
+                sourceCity = this,
+                cargoNameKey = "Towar 1",
+                destinationCity = connections.Count > 0 ? connections.SelectMany(c => c.cities).FirstOrDefault(c => c != this.gameObject).GetComponent<City>() : null,
+                cargoType = Cargo.CargoType.Food,
+                totalWeight = 0.5f,
             });
         order.payment = 100f;
         //if (order.destinationCity == null) return null;
@@ -113,7 +108,7 @@ public class City : MonoBehaviour
 
     public void AddOrder(TransportOrder order)
     {
-        if (!orders.Contains(order) && order.cargos.Count()>0)
+        if (!orders.Contains(order) && order.cargos.Count() > 0)
         {
             orders.Add(order);
             orders.Add(order);

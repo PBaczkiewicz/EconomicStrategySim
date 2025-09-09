@@ -1,41 +1,64 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.VisualScripting;
 using UnityEngine;
 
 [System.Serializable]
 public class Cargo
 {
-    //[System.NonSerialized]public TransportOrder transportOrder;
-
     public Vehicle vehicle;
 
     public City sourceCity;
-    public City destinationCity;
+
+    [System.NonSerialized]
+    public TransportOrder transportOrder;
+    //public City destinationCity;
 
     [Header("Cargo stats")]
-    public string cargoName = "£adunek123";
+    public string cargoNameKey = "£adunek123";
     //public CargoType cargoType = CargoType.Pallet120x80;
     public int amount = 1; // iloœæ jednostek ³adunku (np. liczba palet, skrzynek itp.)
     public float cargoCubics = 0f; // objêtoœæ ³adunku w metrach szeœciennych
     public UnitSize packageSize = new UnitSize(0f, 0f, 0f); // customowy rozmiar pojedynczej sztuki ³adunku
-    public List<Goods> goods = new List<Goods>();
+    //public List<Goods> goods = new List<Goods>();
     public float loadingTime = 1f;
     public float unloadingTime = 1f;
     public bool canBeLayered = false;
-    public float TotalWeight
+    public City destinationCity;
+    public bool delivered = false;
+    public float totalWeight = 0f;
+    public float CheckLength(Cargo cargo, Vehicle vehicle)
     {
-        get
+        float cargoLength = 0f;
+        int amountInRow = (int)(vehicle.width / cargo.packageSize.width);
+        int amountInLayer = 1;
+        if (cargo.canBeLayered) amountInLayer = (int)(vehicle.height / cargo.packageSize.height);
+        if (amountInRow == 0 || amountInLayer == 0)
         {
-            float sum = 0f;
-            foreach (var x in goods)
-            {
-                sum += x.weight;
-            }
-            return sum;
+            return -1;
         }
+        int amountGrouped = amountInRow * amountInLayer;
+        for (int i = 0; i < cargo.amount; i += amountGrouped)
+        {
+            cargoLength += cargo.packageSize.length;
+        }
+        return cargoLength;
 
     }
+    public CargoType cargoType;
+    public enum CargoType
+    {
+        Food,
+        Resources,
+        BuildingMaterials,
+        Fuel,
+        LuxuryGoods,
+        Electronics,
+        Medicines
+
+    }
+
 
     //public enum CargoType
     //{
@@ -47,6 +70,7 @@ public class Cargo
 
 }
 
+[System.Serializable]
 public class UnitSize
 {
     public float height;
@@ -59,27 +83,26 @@ public class UnitSize
         this.height = height;
     }
 }
-public class CargoSize
-{
-    public float cargoLength = 0f;
-    public bool canFit;
-    public CargoSize(Cargo cargo, Vehicle vehicle)
-    {
-        int amountInRow = (int)(vehicle.width / cargo.packageSize.width);
-        int amountInLayer = 1;
-        if (cargo.canBeLayered) amountInLayer = (int)(vehicle.height / cargo.packageSize.height);
-        if (amountInRow == 0 || amountInLayer == 0)
-        {
-            canFit = false;
-            return;
-        }
-        int amountGrouped = amountInRow * amountInLayer;
-        for(int i=0; i<cargo.amount; i+=amountGrouped)
-        {
-            cargoLength += cargo.packageSize.length;
-        }
+//public class CargoSize
+//{
 
-    }
-}
+//    public CargoSize(Cargo cargo, Vehicle vehicle)
+//    {
+//        int amountInRow = (int)(vehicle.width / cargo.packageSize.width);
+//        int amountInLayer = 1;
+//        if (cargo.canBeLayered) amountInLayer = (int)(vehicle.height / cargo.packageSize.height);
+//        if (amountInRow == 0 || amountInLayer == 0)
+//        {
+//            canFit = false;
+//            return;
+//        }
+//        int amountGrouped = amountInRow * amountInLayer;
+//        for (int i = 0; i < cargo.amount; i += amountGrouped)
+//        {
+//            cargoLength += cargo.packageSize.length;
+//        }
+
+//    }
+//}
 
 

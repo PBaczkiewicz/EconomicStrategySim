@@ -28,9 +28,16 @@ public class UIVehicleListButton : MonoBehaviour
         if (vehicle == null) return;
 
         vehicleText.text = vehicle.vehicleName;
-        cityText.text = $"{LocalizationManager.GetText("cityText")}: " +
-                     (vehicle.currentCity != null ? vehicle.currentCity.cityName : LocalizationManager.GetText("noCitySelectedText"));
-        cargoText.text = $"{LocalizationManager.GetText("cargoText")}: " +
-                     (vehicle.cargos.Count > 0 ? vehicle.cargos[0].cargoName : LocalizationManager.GetText("noCargoText"));
+        if (vehicle.moving == false)
+        {
+            cityText.text = $"{LocalizationManager.GetText("cityText")}: " +
+                         (vehicle.currentCity != null ? vehicle.currentCity.cityName : LocalizationManager.GetText("noCitySelectedText"));
+        }
+        else
+        {
+
+            cityText.text = (LocalizationManager.GetText("inTransitText") + $" {vehicle.currentCity.cityName} - {vehicle.destinationCity?.cityName ?? ""}");
+        }
+        cargoText.text = vehicle.cargos.Count > 0 ? $"{LocalizationManager.GetText("loadedInText")} {vehicle.GetVehicleFullness}%\n{LocalizationManager.GetText("placeOfDeliveryText")}: {vehicle.GetDestinationCities}" : LocalizationManager.GetText("noCargoText");
     }
 }

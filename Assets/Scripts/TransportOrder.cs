@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 [System.Serializable]
@@ -14,5 +15,13 @@ public class TransportOrder
     public float payment=100f;
 
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
+
+    public string DestinationCities
+    {
+        get
+        {
+            return string.Join(", ", cargos.Select(x => x.destinationCity.cityName));
+        }
+    }
 
 }
