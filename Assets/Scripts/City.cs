@@ -6,10 +6,226 @@ using System.Linq;
 
 public class City : MonoBehaviour
 {
+    #region City Resources
+    [Header("Food")]
+    public float lasetWeekResourceFoodPrice = 100f; // cena ¿ywnoœci z ostatniego tygodnia
+    public float baseResourceFoodPricePerTon = 100f; // bazowa cena ¿ywnoœci za tonê
+    public float currentResourceFoodPricePerTon = 100f; // aktualna cena ¿ywnoœci za tonê
+    public float resourceFoodPricePerTonModifier = 0f; // modyfikator ceny ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+    public float resourceFoodPricePerTonMultiplier = 0f; // mno¿nik ceny ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+
+    [Range(0f, 2f)] public float baseResourceFood = 1f; // bazowy zapas ¿ywnoœci
+    [Range(0f, 5f)] public float currentResourceFood = 1f; // aktualny zapas ¿ywnoœci
+
+    public float baseResourceFoodProduction = 0.1f; // bazowa produkcja ¿ywnoœci na tydzieñ
+    public float resourceFoodProduction = 0.1f; // produkcja ¿ywnoœci na tydzieñ
+    public float resourceFoodProductionModifier = 0f; // modyfikator produkcji ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+    public float resourceFoodProductionMultiplier = 0f; // mno¿nik produkcji ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+
+    public float baseResourceFoodConsumption = 0.1f; // bazowa konsumpcja ¿ywnoœci na tydzieñ
+    public float resourceFoodConsumption = 0.1f; // konsumpcja ¿ywnoœci na tydzieñ
+    public float resourceFoodConsumptionModifier = 0f; // modyfikator konsumpcji ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+    public float resourceFoodConsumptionMultiplier = 0f; // mno¿nik konsumpcji ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+
+    public float lastWeekResourceFoodTrade = 0f; // import/export ¿ywnoœci z ostatniego tygodnia
+    public float resourceFoodTrade = 0f; // import/export ¿ywnoœci
+    public float resourceFoodTradeModifier = 0f; // modyfikator importu/eksportu ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+    public float resourceFoodTradeMultiplier = 0f; // mno¿nik importu/eksportu ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+
+    public float baseResourceFoodDegrading = 0.95f; // pozosta³y procent ¿ywnoœci z poprzedniego tygodnia
+    public float currentResourceFoodDegrading = 0.95f; // aktualne psucie siê ¿ywnoœci na tydzieñ
+    public float resourceFoodDegradingModifier = 0f; // modyfikator psucia siê ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+    public float resourceFoodDegradingMultiplier = 0f; // mno¿nik psucia siê ¿ywnoœci (np. z budynków, wydarzeñ itp.)
+
+    [Header("Resources")]
+    public float lasetWeekResourceResourcesPrice = 100f; 
+    public float baseResourceResourcesPricePerTon = 100f; 
+    public float currentResourceResourcesPricePerTon = 100f; 
+    public float resourceResourcesPricePerTonModifier = 0f; 
+    public float resourceResourcesPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceResources = 1f; 
+    [Range(0f, 5f)] public float currentResourceResources = 1f; 
+
+    public float baseResourceResourcesProduction = 0.1f; 
+    public float resourceResourcesProduction = 0.1f; 
+    public float resourceResourcesProductionModifier = 0f; 
+    public float resourceResourcesProductionMultiplier = 0f; 
+
+    public float baseResourceResourcesConsumption = 0.1f; 
+    public float resourceResourcesConsumption = 0.1f; 
+    public float resourceResourcesConsumptionModifier = 0f; 
+    public float resourceResourcesConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceResourcesTrade = 0f; 
+    public float resourceResourcesTrade = 0f; 
+    public float resourceResourcesTradeModifier = 0f; 
+    public float resourceResourcesTradeMultiplier = 0f; 
+
+    public float baseResourceResourcesDegrading = 0.95f; 
+    public float currentResourceResourcesDegrading = 0.95f; 
+    public float resourceResourcesDegradingModifier = 0f; 
+    public float resourceResourcesDegradingMultiplier = 0f; 
+
+    [Header("BuildingMaterials")]
+    public float lasetWeekResourceBuildingMaterialsPrice = 100f; 
+    public float baseResourceBuildingMaterialsPricePerTon = 100f; 
+    public float currentResourceBuildingMaterialsPricePerTon = 100f; 
+    public float resourceBuildingMaterialsPricePerTonModifier = 0f; 
+    public float resourceBuildingMaterialsPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceBuildingMaterials = 1f; 
+    [Range(0f, 5f)] public float currentResourceBuildingMaterials = 1f; 
+
+    public float baseResourceBuildingMaterialsProduction = 0.1f; 
+    public float resourceBuildingMaterialsProduction = 0.1f; 
+    public float resourceBuildingMaterialsProductionModifier = 0f; 
+    public float resourceBuildingMaterialsProductionMultiplier = 0f; 
+
+    public float baseResourceBuildingMaterialsConsumption = 0.1f; 
+    public float resourceBuildingMaterialsConsumption = 0.1f; 
+    public float resourceBuildingMaterialsConsumptionModifier = 0f; 
+    public float resourceBuildingMaterialsConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceBuildingMaterialsTrade = 0f; 
+    public float resourceBuildingMaterialsTrade = 0f; 
+    public float resourceBuildingMaterialsTradeModifier = 0f; 
+    public float resourceBuildingMaterialsTradeMultiplier = 0f; 
+
+    public float baseResourceBuildingMaterialsDegrading = 0.95f; 
+    public float currentResourceBuildingMaterialsDegrading = 0.95f; 
+    public float resourceBuildingMaterialsDegradingModifier = 0f; 
+    public float resourceBuildingMaterialsDegradingMultiplier = 0f; 
+
+    [Header("Fuel")]
+    public float lasetWeekResourceFuelPrice = 100f; 
+    public float baseResourceFuelPricePerTon = 100f; 
+    public float currentResourceFuelPricePerTon = 100f; 
+    public float resourceFuelPricePerTonModifier = 0f; 
+    public float resourceFuelPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceFuel = 1f; 
+    [Range(0f, 5f)] public float currentResourceFuel = 1f; 
+
+    public float baseResourceFuelProduction = 0.1f; 
+    public float resourceFuelProduction = 0.1f; 
+    public float resourceFuelProductionModifier = 0f; 
+    public float resourceFuelProductionMultiplier = 0f; 
+
+    public float baseResourceFuelConsumption = 0.1f; 
+    public float resourceFuelConsumption = 0.1f; 
+    public float resourceFuelConsumptionModifier = 0f; 
+    public float resourceFuelConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceFuelTrade = 0f; 
+    public float resourceFuelTrade = 0f; 
+    public float resourceFuelTradeModifier = 0f; 
+    public float resourceFuelTradeMultiplier = 0f; 
+
+    public float baseResourceFuelDegrading = 0.95f; 
+    public float currentResourceFuelDegrading = 0.95f; 
+    public float resourceFuelDegradingModifier = 0f; 
+    public float resourceFuelDegradingMultiplier = 0f; 
+
+    [Header("LuxuryGoods")]
+    public float lasetWeekResourceLuxuryGoodsPrice = 100f; 
+    public float baseResourceLuxuryGoodsPricePerTon = 100f; 
+    public float currentResourceLuxuryGoodsPricePerTon = 100f; 
+    public float resourceLuxuryGoodsPricePerTonModifier = 0f; 
+    public float resourceLuxuryGoodsPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceLuxuryGoods = 1f; 
+    [Range(0f, 5f)] public float currentResourceLuxuryGoods = 1f; 
+
+    public float baseResourceLuxuryGoodsProduction = 0.1f; 
+    public float resourceLuxuryGoodsProduction = 0.1f; 
+    public float resourceLuxuryGoodsProductionModifier = 0f; 
+    public float resourceLuxuryGoodsProductionMultiplier = 0f; 
+
+    public float baseResourceLuxuryGoodsConsumption = 0.1f; 
+    public float resourceLuxuryGoodsConsumption = 0.1f; 
+    public float resourceLuxuryGoodsConsumptionModifier = 0f; 
+    public float resourceLuxuryGoodsConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceLuxuryGoodsTrade = 0f; 
+    public float resourceLuxuryGoodsTrade = 0f; 
+    public float resourceLuxuryGoodsTradeModifier = 0f; 
+    public float resourceLuxuryGoodsTradeMultiplier = 0f; 
+
+    public float baseResourceLuxuryGoodsDegrading = 0.95f; 
+    public float currentResourceLuxuryGoodsDegrading = 0.95f; 
+    public float resourceLuxuryGoodsDegradingModifier = 0f; 
+    public float resourceLuxuryGoodsDegradingMultiplier = 0f; 
+
+    [Header("Electronics")]
+    public float lasetWeekResourceElectronicsPrice = 100f; 
+    public float baseResourceElectronicsPricePerTon = 100f; 
+    public float currentResourceElectronicsPricePerTon = 100f; 
+    public float resourceElectronicsPricePerTonModifier = 0f; 
+    public float resourceElectronicsPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceElectronics = 1f; 
+    [Range(0f, 5f)] public float currentResourceElectronics = 1f; 
+
+    public float baseResourceElectronicsProduction = 0.1f; 
+    public float resourceElectronicsProduction = 0.1f; 
+    public float resourceElectronicsProductionModifier = 0f; 
+    public float resourceElectronicsProductionMultiplier = 0f; 
+
+    public float baseResourceElectronicsConsumption = 0.1f; 
+    public float resourceElectronicsConsumption = 0.1f; 
+    public float resourceElectronicsConsumptionModifier = 0f; 
+    public float resourceElectronicsConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceElectronicsTrade = 0f; 
+    public float resourceElectronicsTrade = 0f; 
+    public float resourceElectronicsTradeModifier = 0f; 
+    public float resourceElectronicsTradeMultiplier = 0f; 
+
+    public float baseResourceElectronicsDegrading = 0.95f; 
+    public float currentResourceElectronicsDegrading = 0.95f; 
+    public float resourceElectronicsDegradingModifier = 0f; 
+    public float resourceElectronicsDegradingMultiplier = 0f; 
+
+    [Header("Medicines")]
+    public float lasetWeekResourceMedicinesPrice = 100f; 
+    public float baseResourceMedicinesPricePerTon = 100f; 
+    public float currentResourceMedicinesPricePerTon = 100f; 
+    public float resourceMedicinesPricePerTonModifier = 0f; 
+    public float resourceMedicinesPricePerTonMultiplier = 0f; 
+
+    [Range(0f, 2f)] public float baseResourceMedicines = 1f; 
+    [Range(0f, 5f)] public float currentResourceMedicines = 1f; 
+
+    public float baseResourceMedicinesProduction = 0.1f; 
+    public float resourceMedicinesProduction = 0.1f; 
+    public float resourceMedicinesProductionModifier = 0f; 
+    public float resourceMedicinesProductionMultiplier = 0f; 
+
+    public float baseResourceMedicinesConsumption = 0.1f; 
+    public float resourceMedicinesConsumption = 0.1f; 
+    public float resourceMedicinesConsumptionModifier = 0f; 
+    public float resourceMedicinesConsumptionMultiplier = 0f; 
+
+    public float lastWeekResourceMedicinesTrade = 0f; 
+    public float resourceMedicinesTrade = 0f; 
+    public float resourceMedicinesTradeModifier = 0f; 
+    public float resourceMedicinesTradeMultiplier = 0f; 
+
+    public float baseResourceMedicinesDegrading = 0.95f; 
+    public float currentResourceMedicinesDegrading = 0.95f; 
+    public float resourceMedicinesDegradingModifier = 0f; 
+    public float resourceMedicinesDegradingMultiplier = 0f;
+    #endregion
+    [Header("City modifiers")]
+    public float productionRate = 1f; // ogólny wspó³czynnik produkcji
+    public float consumptionRate = 1f; // ogólny wspó³czynnik konsumpcji
+
     [ExecuteAlways]
     [Header("City")]
+    public CitySize citySize = CitySize.SmallTown;
     public string cityName = "";
-    public string cityNameKey = ""; // klucz do t³umaczenia nazwy miasta
+    //public string cityNameKey = ""; // klucz do t³umaczenia nazwy miasta
     public List<Route> connections = new List<Route>();
     public List<TransportOrder> orders = new List<TransportOrder>();
 
@@ -18,6 +234,14 @@ public class City : MonoBehaviour
 
     [SerializeField] TextMeshPro cityLabel;
 
+    public enum CitySize
+    {
+        SmallTown,
+        City,
+        BigCity,
+        MajorCity,
+        Capital
+    }
     private void Awake()
     {
         LocalizationManager.OnLanguageChanged += UpdateName;
