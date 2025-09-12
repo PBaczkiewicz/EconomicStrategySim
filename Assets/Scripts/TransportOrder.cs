@@ -16,11 +16,79 @@ public class TransportOrder
 
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
 
-    public string DestinationCities
+    public string GetSourceCities
     {
         get
         {
-            if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.destinationCity.cityName));
+            if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.sourceCity.cityName).Distinct());
+            else return "";
+        }
+    }
+    public string GetDestinationCities
+    {
+        get
+        {
+            if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.destinationCity.cityName).Distinct());
+            else return "";
+        }
+    }
+
+    public int GetTotalAmount
+    {
+        get
+        {
+            if (cargos.Count() > 0) return cargos.Sum(x => x.amount);
+            else return 0;
+        }
+    }
+    public string GetPackageMeans
+    {
+        get
+        {
+            if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.transportPackageKey).Distinct());
+            else return "";
+        }
+    }
+    public string GetCargoRequirements
+    {
+        get
+        {
+            if (cargos.Count() > 0)
+            {
+                List<string> reqs = new List<string>();
+                foreach (var cargo in cargos)
+                {
+                    foreach (var req in cargo.requiremnets)
+                    {
+                        switch (req)
+                        {
+                            case Cargo.CargoRequirement.Covered:
+                                reqs.Add(LocalizationManager.GetText("requirementCovered"));
+                                break;
+                            case Cargo.CargoRequirement.Curtain:
+                                reqs.Add(LocalizationManager.GetText("requirementCurtain"));
+                                break;
+                            case Cargo.CargoRequirement.Container:
+                                reqs.Add(LocalizationManager.GetText("requirementContainer"));
+                                break;
+                            case Cargo.CargoRequirement.Isolated:
+                                reqs.Add(LocalizationManager.GetText("requirementIsolated"));
+                                break;
+                            case Cargo.CargoRequirement.Cooler:
+                                reqs.Add(LocalizationManager.GetText("requirementCooler"));
+                                break;
+                            case Cargo.CargoRequirement.Freezer:
+                                reqs.Add(LocalizationManager.GetText("requirementFreezer"));
+                                break;
+                            case Cargo.CargoRequirement.Dumper:
+                                reqs.Add(LocalizationManager.GetText("requirementDumper"));
+                                break;
+                        }
+                    }
+                }
+                if(reqs.Count == 0) return LocalizationManager.GetText("requirementsNone");
+                return string.Join(", ", reqs);
+            }
             else return "";
         }
     }

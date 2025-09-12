@@ -19,8 +19,10 @@ public class Cargo
     public string cargoNameKey = "£adunek123";
     //public CargoType cargoType = CargoType.Pallet120x80;
     public int amount = 1; // iloœæ jednostek ³adunku (np. liczba palet, skrzynek itp.)
+    public string transportPackageKey = "Pallet120x80"; // typ opakowania transportowego (np. paleta, skrzynka itp.)
     public float cargoCubics = 0f; // objêtoœæ ³adunku w metrach szeœciennych
     public UnitSize packageSize = new UnitSize(0f, 0f, 0f); // customowy rozmiar pojedynczej sztuki ³adunku
+    public List<CargoRequirement> requiremnets = new List<CargoRequirement>();
     //public List<Goods> goods = new List<Goods>();
     public float loadingTime = 1f;
     public float unloadingTime = 1f;
@@ -56,6 +58,17 @@ public class Cargo
         LuxuryGoods,
         Electronics,
         Medicines
+
+    }
+    public enum CargoRequirement
+    {
+        Covered,
+        Curtain,
+        Container,
+        Isolated,
+        Cooler,
+        Freezer,
+        Dumper,
 
     }
 
