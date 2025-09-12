@@ -184,9 +184,10 @@ public class UICityPanel : MonoBehaviour
         {
             GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
             var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
-            ob.UpperUpdate($"{o.orderName}: {LocalizationManager.GetText("orderLoadingText")}: {o.GetSourceCities} - {o.GetDestinationCities}");
-            ob.MiddleUpdate($"{o.payment}€ {LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {LocalizationManager.GetText("cbmText")}");
+            ob.UpperUpdate($"{o.GetSourceCities} - {o.GetDestinationCities}");
+            ob.MiddleUpdate($"{o.payment}€  {(o.GetTotalAmount > 0 ? $"{LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount}" : "")} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {(o.GetCubics > 0 ? $"{LocalizationManager.GetText("cbmText")} {o.GetCubics.ToString("F2")}" : "")}");
             ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
+            buttonObj.GetComponent<Button>().onClick.AddListener(LeftPanelToggle);
         }
     }
     void DefaultPanel()

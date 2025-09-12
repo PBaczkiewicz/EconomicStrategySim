@@ -41,6 +41,14 @@ public class TransportOrder
             else return 0;
         }
     }
+    public float GetCubics
+    {
+        get
+        {
+            if (cargos.Count() > 0) return cargos.Sum(x => x.cargoCubics * x.amount);
+            else return 0f;
+        }
+    }
     public string GetPackageMeans
     {
         get
