@@ -36,7 +36,7 @@ public class UIOrders : MonoBehaviour
 
             button.onClick.AddListener(() => SelectOrder(order));
         }
-        playerController.orderPanel.SetActive(true);
+        //playerController.orderPanel.SetActive(true);
     }
 
     private void SelectOrder(TransportOrder order)

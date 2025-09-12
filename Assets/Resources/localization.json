@@ -5,7 +5,6 @@
     "orderText": "Zlecenia transportowe",
     "loadButtonText": "Załaduj",
     "unloadButtonText": "Rozładuj",
-    "cityText": "Miasto",
     "noCitySelectedText": "Brak miasta",
     "cargoText": "Ładunek",
     "noCargoText": "Brak ładunku",
@@ -69,7 +68,19 @@
     "m3Text": "m³",
     "loadedText": "Załadowany",
     "loadedInText": "Załadowany w",
-    "placeOfDeliveryText": "Miasto rozładunku"
+    "placeOfDeliveryText": "Miasto rozładunku",
+    "smallTownText": "Małe miasto",
+    "cityText": "Miasto",
+    "bigCityText": "Duże miasto",
+    "majorCityText": "Metropolia",
+    "capitalText": "Stolica",
+    "resourceNameSupplies": "Żywność",
+    "resourceNameFuel": "Paliwo",
+    "resourceNameBuildingMaterials": "Materiały budowlane",
+    "resourceNameRawMaterials": "Surowce",
+    "resourceNameLuxuryGoods": "Dobra luksusowe",
+    "resourceNameElectronics": "Elektronika",
+    "resourceNameMedicines": "Medykamenty"
   },
   "ENG": {
     "selectedVehicleText": "Selected vehicle",
@@ -77,7 +88,6 @@
     "orderText": "Transport orders",
     "loadButtonText": "Load",
     "unloadButtonText": "Unload",
-    "cityText": "City",
     "noCitySelectedText": "No city",
     "cargoText": "Cargo",
     "noCargoText": "No cargo",
@@ -141,6 +151,18 @@
     "m3Text": "m³",
     "loadedText": "Loaded",
     "loadedInText": "Loaded in",
-    "placeOfDeliveryText": "Delivery city"
+    "placeOfDeliveryText": "Delivery city",
+    "smallTownText": "Small town",
+    "cityText": "City",
+    "bigCityText": "Big city",
+    "majorCityText": "Metropolis",
+    "capitalText": "Capital",
+    "resourceNameSupplies": "Food",
+    "resourceNameFuel": "Fuel",
+    "resourceNameBuildingMaterials": "Building materials",
+    "resourceNameRawMaterials": "Raw materials",
+    "resourceNameLuxuryGoods": "Luxury goods",
+    "resourceNameElectronics": "Electronics",
+    "resourceNameMedicines": "Medicines"
   }
 }

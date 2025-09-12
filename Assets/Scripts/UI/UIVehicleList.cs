@@ -46,7 +46,7 @@ public class UIVehicleList : MonoBehaviour
             btn.onClick.AddListener(() => playerController.SelectVehicle(v));
         }
 
-        playerController.vehiclePanel.SetActive(true);
+        //playerController.vehiclePanel.SetActive(true);
     }
 
 

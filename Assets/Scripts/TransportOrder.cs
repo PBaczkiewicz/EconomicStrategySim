@@ -12,7 +12,7 @@ public class TransportOrder
     public string orderName = "Transport Order";
     public int transportId = 0;
     public List<Cargo> cargos = new List<Cargo>();
-    public float payment=100f;
+    public float payment = 100f;
 
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
 
@@ -20,7 +20,8 @@ public class TransportOrder
     {
         get
         {
-            return string.Join(", ", cargos.Select(x => x.destinationCity.cityName));
+            if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.destinationCity.cityName));
+            else return "";
         }
     }
 

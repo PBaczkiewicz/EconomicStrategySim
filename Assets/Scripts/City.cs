@@ -8,13 +8,14 @@ public class City : MonoBehaviour
 {
     #region City Resources
     [Header("Food")]
-    public float lasetWeekResourceFoodPrice = 100f; // cena ¿ywnoœci z ostatniego tygodnia
+    public float lastWeekResourceFoodPrice = 100f; // cena ¿ywnoœci z ostatniego tygodnia
     public float baseResourceFoodPricePerTon = 100f; // bazowa cena ¿ywnoœci za tonê
     public float currentResourceFoodPricePerTon = 100f; // aktualna cena ¿ywnoœci za tonê
     public float resourceFoodPricePerTonModifier = 0f; // modyfikator ceny ¿ywnoœci (np. z budynków, wydarzeñ itp.)
     public float resourceFoodPricePerTonMultiplier = 0f; // mno¿nik ceny ¿ywnoœci (np. z budynków, wydarzeñ itp.)
 
     [Range(0f, 2f)] public float baseResourceFood = 1f; // bazowy zapas ¿ywnoœci
+    public float lastWeekResourceFood = 1f;
     [Range(0f, 5f)] public float currentResourceFood = 1f; // aktualny zapas ¿ywnoœci
 
     public float baseResourceFoodProduction = 0.1f; // bazowa produkcja ¿ywnoœci na tydzieñ
@@ -44,7 +45,8 @@ public class City : MonoBehaviour
     public float resourceResourcesPricePerTonModifier = 0f; 
     public float resourceResourcesPricePerTonMultiplier = 0f; 
 
-    [Range(0f, 2f)] public float baseResourceResources = 1f; 
+    [Range(0f, 2f)] public float baseResourceResources = 1f;
+    public float lastWeekResourceResources = 1f;
     [Range(0f, 5f)] public float currentResourceResources = 1f; 
 
     public float baseResourceResourcesProduction = 0.1f; 
@@ -75,6 +77,7 @@ public class City : MonoBehaviour
     public float resourceBuildingMaterialsPricePerTonMultiplier = 0f; 
 
     [Range(0f, 2f)] public float baseResourceBuildingMaterials = 1f; 
+    public float lastWeekResourceBuildingMaterials = 1f;
     [Range(0f, 5f)] public float currentResourceBuildingMaterials = 1f; 
 
     public float baseResourceBuildingMaterialsProduction = 0.1f; 
@@ -105,6 +108,7 @@ public class City : MonoBehaviour
     public float resourceFuelPricePerTonMultiplier = 0f; 
 
     [Range(0f, 2f)] public float baseResourceFuel = 1f; 
+    public float lastWeekResourceFuel = 1f;
     [Range(0f, 5f)] public float currentResourceFuel = 1f; 
 
     public float baseResourceFuelProduction = 0.1f; 
@@ -134,7 +138,8 @@ public class City : MonoBehaviour
     public float resourceLuxuryGoodsPricePerTonModifier = 0f; 
     public float resourceLuxuryGoodsPricePerTonMultiplier = 0f; 
 
-    [Range(0f, 2f)] public float baseResourceLuxuryGoods = 1f; 
+    [Range(0f, 2f)] public float baseResourceLuxuryGoods = 1f;
+    public float lastWeekResourceLuxuryGoods = 1f;
     [Range(0f, 5f)] public float currentResourceLuxuryGoods = 1f; 
 
     public float baseResourceLuxuryGoodsProduction = 0.1f; 
@@ -164,7 +169,8 @@ public class City : MonoBehaviour
     public float resourceElectronicsPricePerTonModifier = 0f; 
     public float resourceElectronicsPricePerTonMultiplier = 0f; 
 
-    [Range(0f, 2f)] public float baseResourceElectronics = 1f; 
+    [Range(0f, 2f)] public float baseResourceElectronics = 1f;
+    public float lastWeekResourceElectronics = 1f;
     [Range(0f, 5f)] public float currentResourceElectronics = 1f; 
 
     public float baseResourceElectronicsProduction = 0.1f; 
@@ -194,7 +200,8 @@ public class City : MonoBehaviour
     public float resourceMedicinesPricePerTonModifier = 0f; 
     public float resourceMedicinesPricePerTonMultiplier = 0f; 
 
-    [Range(0f, 2f)] public float baseResourceMedicines = 1f; 
+    [Range(0f, 2f)] public float baseResourceMedicines = 1f;
+    public float lastWeekResourceMedicines = 1f;
     [Range(0f, 5f)] public float currentResourceMedicines = 1f; 
 
     public float baseResourceMedicinesProduction = 0.1f; 
@@ -217,7 +224,7 @@ public class City : MonoBehaviour
     public float resourceMedicinesDegradingModifier = 0f; 
     public float resourceMedicinesDegradingMultiplier = 0f;
     #endregion
-    [Header("City modifiers")]
+    [Header("City  modifiers")]
     public float productionRate = 1f; // ogólny wspó³czynnik produkcji
     public float consumptionRate = 1f; // ogólny wspó³czynnik konsumpcji
 
@@ -333,13 +340,7 @@ public class City : MonoBehaviour
     public void AddOrder(TransportOrder order)
     {
         if (!orders.Contains(order) && order.cargos.Count() > 0)
-        {
-            orders.Add(order);
-            orders.Add(order);
-            orders.Add(order);
-            orders.Add(order);
-            orders.Add(order);
-            orders.Add(order);
+        { 
             orders.Add(order);
         }
     }

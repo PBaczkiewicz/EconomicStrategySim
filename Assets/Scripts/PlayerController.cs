@@ -12,14 +12,14 @@ public class PlayerController : MonoBehaviour
     public Vehicle selectedVehicle;
     public City selectedCity;
     [Header("UI Scripts")]
-    //public UIVehicleList vehicleListUI;
-    //public UIOrders uiOrders;
+    public UIVehicleList vehicleListUI;
+    public UIOrders uiOrders;
     public UIVehiclePanelController uiVehiclePanelController;
+    public UICityPanel uiCityPanel;
 
 
     [Header("UI Elements")]
     public GameObject vehiclePanel;
-    public TextMeshProUGUI selectedVehicleText;
 
     public GameObject orderPanel;
 
@@ -47,7 +47,6 @@ public class PlayerController : MonoBehaviour
     {
         player = GetComponent<Player>();
         if (player == null) Debug.Log("Nie znaleziono skryptu Player na obiekcie " + gameObject.name);
-        vehiclePanel.SetActive(false);
     }
 
     void Update()
@@ -73,11 +72,11 @@ public class PlayerController : MonoBehaviour
         {
             UnselectVehicle();
             UnselectCity();
-        }
-        if (hit2D.collider != null)
-        {
-            City city = hit2D.collider?.GetComponent<City>();
-            if (city != null) SelectCity(city);
+            if (hit2D.collider != null)
+            {
+                City city = hit2D.collider?.GetComponent<City>();
+                if (city != null) SelectCity(city);
+            }
         }
     }
 
@@ -86,21 +85,23 @@ public class PlayerController : MonoBehaviour
         Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
         RaycastHit2D hit2D = Physics2D.Raycast(mousePos, Vector2.zero);
 
-        if (hit2D.collider != null)
+        if (!EventSystem.current.IsPointerOverGameObject())
         {
-            City cityClicked = hit2D.collider.GetComponent<City>();
-            if (cityClicked != null && selectedVehicle != null)
+            if (hit2D.collider != null)
             {
-                MoveVehicle(cityClicked);
+                City cityClicked = hit2D.collider.GetComponent<City>();
+                if (cityClicked != null && selectedVehicle != null)
+                {
+                    MoveVehicle(cityClicked);
+                }
+                else Debug.Log("No city or vehicle selected");
             }
-            else Debug.Log("No city or vehicle selected");
+            else Debug.Log("Collider not found");
         }
-        else Debug.Log("Collider not found");
     }
 
     public void CheckHotKeys()
     {
-        // test: wybieranie pojazdu klawiszami (póŸniej zast¹pimy UI)
         if (Input.GetKeyDown(KeyCode.Alpha1) && player.vehicles.Count > 0)
         {
             selectedVehicle = player.vehicles[0];
@@ -118,13 +119,16 @@ public class PlayerController : MonoBehaviour
 
     public void UnselectCity()
     {
-        orderPanel.SetActive(false);
+        selectedCity = null;
+        uiCityPanel.HideCityPanel();
     }
 
     public void SelectCity(City city)
     {
         selectedCity = city;
         selectedCity.cityClicked.MouseDown();
+        uiCityPanel.ShowCityPanel(selectedCity);
+
     }
 
 
@@ -136,11 +140,9 @@ public class PlayerController : MonoBehaviour
 
     public void SelectVehicle(Vehicle v)
     {
-        
         selectedVehicle = v;
         vehiclePanel.SetActive(true);
         Debug.Log("Wybrano pojazd: " + v.vehicleName);
-        //selectedVehicleText.text = v.vehicleName;
         uiVehiclePanelController.ShowVehicle(selectedVehicle);
     }
 
@@ -148,7 +150,7 @@ public class PlayerController : MonoBehaviour
     {
         if (selectedVehicle != null)
         {
-            selectedVehicle.SetPath(city);//.transform.position);
+            selectedVehicle.SetPath(city);
 
         }
         else

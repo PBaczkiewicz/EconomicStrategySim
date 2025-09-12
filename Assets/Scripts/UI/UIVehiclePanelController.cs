@@ -53,6 +53,7 @@ public class UIVehiclePanelController : MonoBehaviour
 
         // Domyślnie pierwsza zakładka
         ShowTab(infoTabContent);
+        this.gameObject.SetActive(false);
     }
     void OnEnable()
     {
