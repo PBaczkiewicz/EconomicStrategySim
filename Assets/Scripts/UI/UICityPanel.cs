@@ -54,6 +54,7 @@ public class UICityPanel : MonoBehaviour
 
     [Header("Left panel (Orders)")]
     public Transform orderListContent;
+    public TextMeshProUGUI orderDetails;
 
     public void HideCityPanel()
     {
