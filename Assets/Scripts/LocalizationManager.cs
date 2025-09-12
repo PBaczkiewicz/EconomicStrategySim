@@ -14,11 +14,6 @@ public static class LocalizationManager
     // Event wywo³ywany przy zmianie jêzyka
     public static event Action OnLanguageChanged;
 
-    //public static void Initialize(Dictionary<string, Dictionary<string, string>> data)
-    //{
-    //    localizationTexts = data;
-    //}
-
     static void LoadTranslations()
     {
         TextAsset jsonFile = Resources.Load<TextAsset>("localization");
@@ -29,10 +24,8 @@ public static class LocalizationManager
             return;
         }
 
-        // Deserializacja do Dictionary
         localizationTexts = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(jsonFile.text);
-
-        //localizationTexts = JsonUtilityExtended.FromJson<Dictionary<string, Dictionary<string, string>>>(jsonFile.text);
+;
     }
 
 
@@ -62,22 +55,3 @@ public static class LocalizationManager
         }
     }
 }
-
-//public static class JsonUtilityExtended
-//{
-//    public static T FromJson<T>(string json)
-//    {
-//        return JsonUtility.FromJson<Wrapper<T>>(WrapJson(json)).data;
-//    }
-
-//    private static string WrapJson(string rawJson)
-//    {
-//        return "{\"data\":" + rawJson + "}";
-//    }
-
-//    [System.Serializable]
-//    private class Wrapper<T>
-//    {
-//        public T data;
-//    }
-//}

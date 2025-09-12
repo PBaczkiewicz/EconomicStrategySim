@@ -50,6 +50,10 @@ public class UICityPanel : MonoBehaviour
     [Header("Resource options")]
     [SerializeField] private float neutralChangeThreshold = 0.005f;
     [SerializeField] private float smallChangeThreshold = 0.05f;
+    public GameObject transportOrderButton;
+
+    [Header("Left panel (Orders)")]
+    public Transform orderListContent;
 
     public void HideCityPanel()
     {
@@ -107,23 +111,24 @@ public class UICityPanel : MonoBehaviour
                     break;
             }
             UpdateResourceBars();
+            UpdateOrderList();
         }
     }
 
     void UpdateResourceBars()
     {
         UpdateResourceBar(resourceFood, city.lastWeekResourceFood, city.currentResourceFood);
-        UpdateResourceBar(resourceFuel,city.lastWeekResourceFuel, city.currentResourceFuel);
+        UpdateResourceBar(resourceFuel, city.lastWeekResourceFuel, city.currentResourceFuel);
         UpdateResourceBar(resourceMedicines, city.lastWeekResourceMedicines, city.currentResourceMedicines);
         UpdateResourceBar(resourceResources, city.lastWeekResourceResources, city.currentResourceResources);
         UpdateResourceBar(resourceBuildingMaterials, city.lastWeekResourceBuildingMaterials, city.currentResourceBuildingMaterials);
         UpdateResourceBar(resourceLuxuryGoods, city.lastWeekResourceLuxuryGoods, city.currentResourceLuxuryGoods);
         UpdateResourceBar(resourceElectronics, city.lastWeekResourceElectronics, city.currentResourceElectronics);
     }
-    void UpdateResourceBar(UIResourceBar resource,float lastWeekValue, float currentValue)
+    void UpdateResourceBar(UIResourceBar resource, float lastWeekValue, float currentValue)
     {
         resource.slider.value = currentValue;
-        float resourceChange = (currentValue - lastWeekValue)*100;
+        float resourceChange = (currentValue - lastWeekValue) * 100;
         if (resourceChange > 0f)
         {
             resource.percentage.color = Color.green;
@@ -167,6 +172,23 @@ public class UICityPanel : MonoBehaviour
 
     }
 
+    void UpdateOrderList()
+    {
+        // wyczyœæ stare przyciski
+        foreach (Transform child in orderListContent)
+        {
+            Destroy(child.gameObject);
+        }
+        // stwórz przyciski dla wszystkich pojazdów
+        foreach (TransportOrder o in city.orders)
+        {
+            GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
+            var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
+            ob.UpperUpdate($"{o.orderName}: {LocalizationManager.GetText("orderLoadingText")}: {o.GetSourceCities} - {o.GetDestinationCities}");
+            ob.MiddleUpdate($"{o.payment}€ {LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {LocalizationManager.GetText("cbmText")}");
+            ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
+        }
+    }
     void DefaultPanel()
     {
         if (leftExpandablePanel != null)
