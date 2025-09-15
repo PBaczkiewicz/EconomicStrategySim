@@ -55,6 +55,21 @@ public class UICityPanel : MonoBehaviour
     [Header("Left panel (Orders)")]
     public Transform orderListContent;
     public TextMeshProUGUI orderDetails;
+    [SerializeField] private TransportOrder selectedOrder = null;
+
+    void DefaultPanel()
+    {
+        if (leftExpandablePanel != null)
+        {
+            leftExpandablePanel.sizeDelta = new Vector2(leftPanelStandardWidth, leftExpandablePanel.sizeDelta.y);
+            leftPanelIsExpanded = false;
+        }
+        if (rightExpandablePanel != null)
+        {
+            rightExpandablePanel.sizeDelta = new Vector2(rightPanelStandardWidth, rightExpandablePanel.sizeDelta.y);
+            rightPanelIsExpanded = false;
+        }
+    }
 
     public void HideCityPanel()
     {
@@ -73,11 +88,11 @@ public class UICityPanel : MonoBehaviour
     private void Awake()
     {
         LocalizationManager.OnLanguageChanged += UpdateTabs;
-        if (leftExpandablePanelButton != null)
-            leftExpandablePanelButton.onClick.AddListener(LeftPanelToggle);
+        //if (leftExpandablePanelButton != null)
+        //    leftExpandablePanelButton.onClick.AddListener(LeftPanelToggle);
 
-        if (rightExpandablePanelButton != null)
-            rightExpandablePanelButton.onClick.AddListener(RightPanelToggle);
+        //if (rightExpandablePanelButton != null)
+        //    rightExpandablePanelButton.onClick.AddListener(RightPanelToggle);
 
         DefaultPanel();
         HideCityPanel();
@@ -186,37 +201,77 @@ public class UICityPanel : MonoBehaviour
             GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
             var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
             ob.UpperUpdate($"{o.GetSourceCities} - {o.GetDestinationCities}");
-            ob.MiddleUpdate($"{o.payment}€  {(o.GetTotalAmount > 0 ? $"{LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount}" : "")} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {(o.GetCubics > 0 ? $"{LocalizationManager.GetText("cbmText")} {o.GetCubics.ToString("F2")}" : "")}");
+            ob.MiddleUpdate($"{o.payment}{LocalizationManager.GetText("euroSign")}  {(o.GetTotalAmount > 0 ? $"{LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount}" : "")} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {(o.GetCubics > 0 ? $"{LocalizationManager.GetText("cbmText")} {o.GetCubics.ToString("F2")}" : "")}");
             ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
-            buttonObj.GetComponent<Button>().onClick.AddListener(LeftPanelToggle);
+            buttonObj.GetComponent<Button>().onClick.AddListener(() => LeftPanelToggle(o));
         }
     }
-    void DefaultPanel()
+
+    private void LeftPanelToggle(TransportOrder order)
     {
-        if (leftExpandablePanel != null)
+
+
+        //orderDetails.text = order.orderName;
+        if (selectedOrder != order)
         {
-            leftExpandablePanel.sizeDelta = new Vector2(leftPanelStandardWidth, leftExpandablePanel.sizeDelta.y);
-            leftPanelIsExpanded = false;
+            selectedOrder = order;
+            LocalizationManager.OnLanguageChanged += UpdateOrderDetails;
+            UpdateOrderDetails();
         }
-        if (rightExpandablePanel != null)
+        else
         {
-            rightExpandablePanel.sizeDelta = new Vector2(rightPanelStandardWidth, rightExpandablePanel.sizeDelta.y);
-            rightPanelIsExpanded = false;
+            selectedOrder = null;
+            LocalizationManager.OnLanguageChanged -= UpdateOrderDetails;
+        }
+        if (selectedOrder == order || selectedOrder == null)
+        {
+
+            leftPanelIsExpanded = !leftPanelIsExpanded;
+
+            if (leftPanelAnimRoutine != null)
+                StopCoroutine(leftPanelAnimRoutine);
+
+            leftPanelAnimRoutine = StartCoroutine(LeftPanelAnimateWidth(leftPanelIsExpanded));
+
+            if (leftExpandablePanelButton != null)
+            {
+                // prosta animacja obrotu strza³ki
+                leftExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, leftPanelIsExpanded ? 180 : 0);
+            }
         }
     }
-    private void LeftPanelToggle()
+    void UpdateOrderDetails()
     {
-        leftPanelIsExpanded = !leftPanelIsExpanded;
-
-        if (leftPanelAnimRoutine != null)
-            StopCoroutine(leftPanelAnimRoutine);
-
-        leftPanelAnimRoutine = StartCoroutine(LeftPanelAnimateWidth(leftPanelIsExpanded));
-
-        if (leftExpandablePanelButton != null)
+        orderDetails.text = "";
+        if (selectedOrder != null)
         {
-            // prosta animacja obrotu strza³ki
-            leftExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, leftPanelIsExpanded ? 180 : 0);
+            orderDetails.text = $"{LocalizationManager.GetText("orderText")}: {selectedOrder.orderNameKey}\n\n" +
+                $"{LocalizationManager.GetText("orderLoadingText")}: {selectedOrder.GetSourceCities}\n" +
+                $"{LocalizationManager.GetText("orderUnloadingText")}: {selectedOrder.GetDestinationCities}\n" +
+                $"{LocalizationManager.GetText("orderDistanceText")}: {selectedOrder.totalDistance} {LocalizationManager.GetText("kmText")}\n\n" +
+                $"{LocalizationManager.GetText("orderRateText")}: {selectedOrder.payment}{LocalizationManager.GetText("euroSign")} " +
+                $"({selectedOrder.GetEuroPerKm}{LocalizationManager.GetText("euroPerKmSign")})\n\n" +
+                $"{LocalizationManager.GetText("orderTransportPackage")}: {selectedOrder.GetPackageMeans}\n" +
+                $"{LocalizationManager.GetText("orderAmountText")}: {selectedOrder.GetTotalAmount}\n" +
+                $"{(selectedOrder.GetCubics > 0 ? $"{LocalizationManager.GetText("vehicleCargoCubics")}: {selectedOrder.GetCubics}\n\n" : "\n")}" +
+                $"{LocalizationManager.GetText("orderRequirements")}: {selectedOrder.GetCargoRequirements}\n\n" +
+                $"{LocalizationManager.GetText("cargoText")}:";
+
+            foreach (Cargo c in selectedOrder.cargos)
+            {
+                orderDetails.text +=
+                    $"\n{c.cargoNameKey}\n" +
+                    $"{LocalizationManager.GetText("orderUnloadingText")}: {c.destinationCity.cityName}\n" +
+                    $"{LocalizationManager.GetText("orderAmountText")}: {c.amount} {c.transportPackageKey} {(c.cargoCubics > 0 ? $" ({c.cargoCubics} {LocalizationManager.GetText("cbmText")})\n" : "\n")}" +
+                    $"{LocalizationManager.GetText("packageSizeText")}: {c.packageSize.width}{LocalizationManager.GetText("mText")}x{c.packageSize.length}{LocalizationManager.GetText("mText")}x{c.packageSize.height}{LocalizationManager.GetText("mText")} ({c.Layering})\n" +
+                    $"{LocalizationManager.GetText("weightText")}: {c.totalWeight} {LocalizationManager.GetText("tonnesText").ToLower()}\n" +
+                    $"{LocalizationManager.GetText("loadingTimeText")}: {c.loadingTime} {LocalizationManager.GetText("hoursText").ToLower()}\n" +
+                    $"{LocalizationManager.GetText("unloadingTimeText")}: {c.loadingTime} {LocalizationManager.GetText("hoursText").ToLower()}\n" +
+                    $"{LocalizationManager.GetText("orderRequirements")}: {c.GetCargoRequirements}";
+
+
+            }
+
         }
     }
     private IEnumerator LeftPanelAnimateWidth(bool expand)

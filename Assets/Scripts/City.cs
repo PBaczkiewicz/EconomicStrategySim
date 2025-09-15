@@ -321,7 +321,7 @@ public class City : MonoBehaviour
     public TransportOrder TestTransportOrder()
     {
         TransportOrder order = new TransportOrder();
-        order.orderName = "Zamówienie transportowe";
+        order.orderNameKey = "Zamówienie transportowe";
         order.cargos.Add(
             new Cargo
             {

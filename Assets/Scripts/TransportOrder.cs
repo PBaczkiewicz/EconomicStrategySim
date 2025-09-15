@@ -4,16 +4,18 @@ using System.Linq;
 using UnityEngine;
 
 [System.Serializable]
+
 public class TransportOrder
 {
     [Header("Transport Order")]
     //public City sourceCity;
     //public City destinationCity;
-    public string orderName = "Transport Order";
+    public string orderNameKey = "Transport Order";
     public int transportId = 0;
     public List<Cargo> cargos = new List<Cargo>();
     public float payment = 100f;
-
+    public int totalDistance = 100;
+    
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
 
     public string GetSourceCities
@@ -30,6 +32,15 @@ public class TransportOrder
         {
             if (cargos.Count() > 0) return string.Join(", ", cargos.Select(x => x.destinationCity.cityName).Distinct());
             else return "";
+        }
+    }
+
+    public float GetEuroPerKm
+    {
+        get
+        {
+            if (totalDistance > 0) return payment / totalDistance;
+            else return 0f;
         }
     }
 
@@ -63,10 +74,10 @@ public class TransportOrder
         {
             if (cargos.Count() > 0)
             {
-                List<string> reqs = new List<string>();
+                HashSet<string> reqs = new HashSet<string>();
                 foreach (var cargo in cargos)
                 {
-                    foreach (var req in cargo.requiremnets)
+                    foreach (var req in cargo.requirements)
                     {
                         switch (req)
                         {

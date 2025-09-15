@@ -40,7 +40,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5489657897048130877}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -102,9 +102,8 @@ MonoBehaviour:
   owner: {fileID: 0}
   speed: 1
   moving: 0
-  lengthOccupied: 0
   cargos: []
-  vehicleListUI: {fileID: 0}
+  uiVehicleList: {fileID: 0}
   uiVehiclePanel: {fileID: 0}
   vehicleName: Pojazd 1
   type: 0
@@ -112,13 +111,12 @@ MonoBehaviour:
   width: 2.45
   height: 2.6
   maxLoadWeight: 10000
-  maximumFuelTank: 200
-  baseFailureRate: 0
-  emptyWeight: 3000
   baseFuelUsage: 22
   mileage: 200000
   maximumSpeed: 90
   failureIncreasePerKm: 0.005
+  maximumFuelTank: 200
+  baseFailureRate: 0
   currentFuelUsage: 0
   currentFailureRate: 0
   currentMaximumSpeed: 90

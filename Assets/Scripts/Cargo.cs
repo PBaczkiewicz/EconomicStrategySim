@@ -22,7 +22,7 @@ public class Cargo
     public string transportPackageKey = "Pallet120x80"; // typ opakowania transportowego (np. paleta, skrzynka itp.)
     public float cargoCubics = 0f; // objêtoœæ ³adunku w metrach szeœciennych
     public UnitSize packageSize = new UnitSize(0f, 0f, 0f); // customowy rozmiar pojedynczej sztuki ³adunku
-    public List<CargoRequirement> requiremnets = new List<CargoRequirement>();
+    public List<CargoRequirement> requirements = new List<CargoRequirement>();
     //public List<Goods> goods = new List<Goods>();
     public float loadingTime = 1f;
     public float unloadingTime = 1f;
@@ -30,6 +30,51 @@ public class Cargo
     public City destinationCity;
     public bool delivered = false;
     public float totalWeight = 0f;
+    public string Layering
+    {
+        get
+        {
+            if (canBeLayered) return LocalizationManager.GetText("canBeLayeredText");
+            else return LocalizationManager.GetText("cannotBeLayeredText");
+        }
+    }
+    public string GetCargoRequirements
+    {
+        get
+        {
+            HashSet<string> reqs = new HashSet<string>();
+            foreach (var req in requirements)
+            {
+                switch (req)
+                {
+                    case Cargo.CargoRequirement.Covered:
+                        reqs.Add(LocalizationManager.GetText("requirementCovered"));
+                        break;
+                    case Cargo.CargoRequirement.Curtain:
+                        reqs.Add(LocalizationManager.GetText("requirementCurtain"));
+                        break;
+                    case Cargo.CargoRequirement.Container:
+                        reqs.Add(LocalizationManager.GetText("requirementContainer"));
+                        break;
+                    case Cargo.CargoRequirement.Isolated:
+                        reqs.Add(LocalizationManager.GetText("requirementIsolated"));
+                        break;
+                    case Cargo.CargoRequirement.Cooler:
+                        reqs.Add(LocalizationManager.GetText("requirementCooler"));
+                        break;
+                    case Cargo.CargoRequirement.Freezer:
+                        reqs.Add(LocalizationManager.GetText("requirementFreezer"));
+                        break;
+                    case Cargo.CargoRequirement.Dumper:
+                        reqs.Add(LocalizationManager.GetText("requirementDumper"));
+                        break;
+                }
+            }
+            if (reqs.Count == 0) return LocalizationManager.GetText("requirementsNone");
+            return string.Join(", ", reqs);
+        }
+    }
+
     public float CheckLength(Cargo cargo, Vehicle vehicle)
     {
         float cargoLength = 0f;
