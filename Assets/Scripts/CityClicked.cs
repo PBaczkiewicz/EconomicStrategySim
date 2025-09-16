@@ -16,7 +16,7 @@ public class CityClicked : MonoBehaviour
     public Color highlightedColor = Color.white;
 
 
-    public UIOrders uiOrders;
+    //public UIOrders uiOrders;
 
     void Start()
     {
@@ -34,8 +34,8 @@ public class CityClicked : MonoBehaviour
     public void MouseDown()
     {
         Debug.Log("Klikniêto miasto: " + city.cityName);
-        uiOrders.city = city;
-        uiOrders.ShowOrders(city);
+        //uiOrders.city = city;
+        //uiOrders.ShowOrders(city);
         
     }
 

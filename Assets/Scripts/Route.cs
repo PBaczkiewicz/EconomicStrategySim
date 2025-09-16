@@ -11,8 +11,13 @@ public class Route : MonoBehaviour
     public LineRenderer lineRenderer;
     [Range(0f, 1f)] public float alpha = 0.5f;
     public Color baseColor = Color.black;
-
     public Color highlightColor = Color.yellow;
+
+
+    [Header("Route stats")]
+    public int distance=0; // odleg³oœæ w km
+    public float fuelUsageModifier = 1f; // modyfikator spalania paliwa (np. 1.1 = +10% spalania)
+    public float maximumSpeedModifier = 1f; // modyfikator maksymalnej prêdkoœci (np. 0.9 = -10% prêdkoœci)
     private void Start()
     {
         //lineRenderer = gameObject.AddComponent<LineRenderer>();

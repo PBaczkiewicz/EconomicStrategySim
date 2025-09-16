@@ -282,7 +282,8 @@ public class City : MonoBehaviour
         UpdateName();
         FindConnectedRoutes();
         orders.Clear();
-        AddOrder(TestTransportOrder());
+        AddOrder(TestTransportOrder("Towar 1"));
+        AddOrder(TestTransportOrder("Towar 2"));
 
     }
 
@@ -318,7 +319,7 @@ public class City : MonoBehaviour
         }
     }
 
-    public TransportOrder TestTransportOrder()
+    public TransportOrder TestTransportOrder(string name)
     {
         TransportOrder order = new TransportOrder();
         order.orderNameKey = "Zamówienie transportowe";
@@ -327,7 +328,7 @@ public class City : MonoBehaviour
             {
                 transportOrder = order,
                 sourceCity = this,
-                cargoNameKey = "Towar 1",
+                cargoNameKey = name,
                 destinationCity = connections.Count > 0 ? connections.SelectMany(c => c.cities).FirstOrDefault(c => c != this.gameObject).GetComponent<City>() : null,
                 cargoType = Cargo.CargoType.Food,
                 totalWeight = 0.5f,

@@ -111,7 +111,10 @@
     "hoursText": "Godzin",
     "packageSizeText": "Rozmiar",
     "canBeLayeredText": "Piętrowalne",
-    "cannotBeLayeredText": "Niepiętrowalne"
+    "cannotBeLayeredText": "Niepiętrowalne",
+    "yourVehicleText": "Twoje pojazdy",
+    "vehicleDetailsText": "Szczegóły pojazdu",
+    "loadedCargoLengthText": "Długość towaru"
   },
   "ENG": {
     "selectedVehicleText": "Selected vehicle",
@@ -196,7 +199,7 @@
     "resourceNameElectronics": "Electronics",
     "resourceNameMedicines": "Medical supplies",
     "orderLoadingText": "Loading",
-    "orderUnloadingText": "Discharge",
+    "orderUnloadingText": "Destination",
     "orderPaymentText": "Payment",
     "orderAmountText": "Amount",
     "orderTransportPackage": "Type",
@@ -225,6 +228,9 @@
     "hoursText": "Hours",
     "packageSizeText": "Size",
     "canBeLayeredText": "Stackable",
-    "cannotBeLayeredText": "Non-stackable"
+    "cannotBeLayeredText": "Non-stackable",
+    "yourVehicleText": "Your vehicles",
+    "vehicleDetailsText": "Vehicle details",
+    "loadedCargoLengthText": "Cargo length"
   }
 }
