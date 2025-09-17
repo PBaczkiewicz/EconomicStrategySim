@@ -28,6 +28,7 @@ public class UICityPanel : MonoBehaviour
 
     [SerializeField] private Button showOrdersCity;
     [SerializeField] private Button showOrdersPlayer;
+    [SerializeField] private TextMeshProUGUI orderListText;
 
     [Header("Right panel")]
     [SerializeField] private RectTransform rightExpandablePanel; // panel do rozwijania
@@ -68,6 +69,10 @@ public class UICityPanel : MonoBehaviour
     [Header("Right panel (Vehicles)")]
     public Transform vehicleListContent;
     public TextMeshProUGUI vehicleDetail;
+
+    [Header("Main tab cargo manipulations")]
+    public Button UnloadListButton;
+    public Button LoadListButton;
 
     void DefaultPanel()
     {
@@ -226,6 +231,7 @@ public class UICityPanel : MonoBehaviour
         // stwórz przyciski dla wszystkich pojazdów
 
         if (cityOrders)
+        {
             foreach (TransportOrder o in city.orders)
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
@@ -235,8 +241,11 @@ public class UICityPanel : MonoBehaviour
                 ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
                 buttonObj.GetComponent<Button>().onClick.AddListener(() => LeftPanelToggle(o));
             }
-        else
-            foreach (TransportOrder o in player.transportOrders.Where(x=>x.GetDestinationCities.Contains(city.cityName)))
+            orderListText.text = LocalizationManager.GetText("orderText");
+
+        }
+        else {
+            foreach (TransportOrder o in player.transportOrders.Where(x => x.GetDestinationCities.Contains(city.cityName)))
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
                 var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
@@ -245,6 +254,8 @@ public class UICityPanel : MonoBehaviour
                 ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
                 buttonObj.GetComponent<Button>().onClick.AddListener(() => LeftPanelToggle(o));
             }
+            orderListText.text = LocalizationManager.GetText("playerOrdersText");
+        }
 
     }
 
