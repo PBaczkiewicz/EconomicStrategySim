@@ -39,10 +39,17 @@ public class UIVehiclePanelController : MonoBehaviour
     //public TextMeshProUGUI infoTabVehicleStatus1_Damage;
     //public TextMeshProUGUI infoTabVehicleStatus2;
     //public TextMeshProUGUI infoTabVehicleStatus2_Damage;
+    [Header("Options")]
+    [SerializeField] private SpriteManager sM;
+    private Coroutine slideRoutine;
 
+    [Header("Animation options")]
+    [SerializeField] private float slideDistance = 300f;
+    [SerializeField] private float animationTime = 0.3f;
+    private Vector2 targetPosition;
+    private Vector2 startPosition;
 
-
-    public Vehicle currentVehicle;
+    private Vehicle currentVehicle;
 
     void Start()
     {
@@ -58,6 +65,50 @@ public class UIVehiclePanelController : MonoBehaviour
     void OnEnable()
     {
         LocalizationManager.OnLanguageChanged += UpdateTabs;
+
+        targetPosition = new Vector2(0, 0);//this.GetComponent<RectTransform>().anchoredPosition;
+
+        // startowa pozycja – np. poza ekranem z lewej strony
+        startPosition = targetPosition + new Vector2(0, -slideDistance);
+        this.GetComponent<RectTransform>().anchoredPosition = startPosition;
+
+        StartCoroutine(SlideIn());
+    }
+
+    private IEnumerator SlideIn()
+    {
+        float elapsed = 0f;
+        while (elapsed < animationTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / animationTime));
+            this.GetComponent<RectTransform>().anchoredPosition = Vector2.Lerp(startPosition, targetPosition, t);
+            yield return null;
+        }
+        this.GetComponent<RectTransform>().anchoredPosition = targetPosition;
+    }
+
+    
+    private IEnumerator SlideOut()
+    {
+        float elapsed = 0f;
+        while (elapsed < animationTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / animationTime));
+            this.GetComponent<RectTransform>().anchoredPosition = Vector2.Lerp(targetPosition, startPosition, t);
+            yield return null;
+        }
+        this.GetComponent<RectTransform>().anchoredPosition = startPosition;
+        gameObject.SetActive(false); // dopiero teraz wyłączamy obiekt
+    }
+
+    public void HidePanel()
+    {
+        if (slideRoutine != null)
+            StopCoroutine(slideRoutine);
+
+        slideRoutine = StartCoroutine(SlideOut());
     }
     private void OnDisable()
     {
@@ -86,7 +137,7 @@ public class UIVehiclePanelController : MonoBehaviour
         vehicleStateText.text += currentVehicle.cargos.Count > 0 ? LocalizationManager.GetText("loadedText") + $" ({currentVehicle.GetVehicleFullness}%)" : LocalizationManager.GetText("emptyVehicleText");
 
         currentCityText.text = $"{LocalizationManager.GetText("selectedVehicleLocationText")}:\n";
-        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : (LocalizationManager.GetText("inTransitText") + $" {currentVehicle.currentCity.cityName} - {currentVehicle.destinationCity?.cityName??""}");
+        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : (LocalizationManager.GetText("inTransitText") + $" {currentVehicle.currentCity.cityName} - {currentVehicle.destinationCity?.cityName ?? ""}");
 
         //Info tab
 
@@ -140,11 +191,11 @@ public class UIVehiclePanelController : MonoBehaviour
         cargoTabCargoStatsList[3].text = $"{LocalizationManager.GetText("vehicleCargoHeight")}"; cargoTabCargoStatsValueList[3].text = currentVehicle.height.ToString() + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
         cargoTabCargoStatsList[4].text = $"{LocalizationManager.GetText("vehicleCargoTonnage")}"; cargoTabCargoStatsValueList[4].text = currentVehicle.maxLoadWeight.ToString() + $" {LocalizationManager.GetText("kgText").ToLower()}";
         cargoTabCargoStatsList[5].text = $"{LocalizationManager.GetText("vehicleCargoCubics")}"; cargoTabCargoStatsValueList[5].text = currentVehicle.Cubics.ToString("F2") + $" {LocalizationManager.GetText("m3Text").ToLower()}";
-        cargoTabCargoStatsList[6].text = $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}"; cargoTabCargoStatsValueList[6].text = (currentVehicle.maxLoadWeight-currentVehicle.CargoWeight).ToString() + $" {LocalizationManager.GetText("kgText").ToLower()}";
+        cargoTabCargoStatsList[6].text = $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}"; cargoTabCargoStatsValueList[6].text = (currentVehicle.maxLoadWeight - currentVehicle.CargoWeight).ToString() + $" {LocalizationManager.GetText("kgText").ToLower()}";
         var cargoLength = 0f;
-        foreach(var x in currentVehicle.cargos)
+        foreach (var x in currentVehicle.cargos)
         {
-            cargoLength+=currentVehicle.CheckCargoSizeRequired(x);
+            cargoLength += currentVehicle.CheckCargoSizeRequired(x);
         }
         cargoTabCargoStatsList[7].text = $"{LocalizationManager.GetText("vehicleCargoFreeLength")}"; cargoTabCargoStatsValueList[7].text = (currentVehicle.length - cargoLength).ToString("F2") + $" {LocalizationManager.GetText("metersText").ToLower()}"; ;
 
@@ -153,16 +204,16 @@ public class UIVehiclePanelController : MonoBehaviour
 
     void UpdateCargoList()
     {
-        foreach(Transform child in cargoListContent)
+        foreach (Transform child in cargoListContent)
         {
             Destroy(child.gameObject);
         }
-        foreach(var cargo in currentVehicle.cargos)
+        foreach (var cargo in currentVehicle.cargos)
         {
             var buttonObj = Instantiate(cargoTabCargoPrefab, cargoListContent);
             var txt = buttonObj.GetComponent<VehiclePanelCargoButtonScript>();
             txt.UpperUpdate($"{LocalizationManager.GetText(cargo.cargoNameKey)} {LocalizationManager.GetText("cargoDestination")} {cargo.destinationCity}");
-            txt.LowerUpdate($"{LocalizationManager.GetText("weightText")}: {cargo.totalWeight} kg, {LocalizationManager.GetText("lengthText")}: {cargo.CheckLength(cargo,cargo.vehicle).ToString()} {LocalizationManager.GetText("mText")}");
+            txt.LowerUpdate($"{LocalizationManager.GetText("weightText")}: {cargo.totalWeight} kg, {LocalizationManager.GetText("lengthText")}: {cargo.CheckLength(cargo, cargo.vehicle).ToString()} {LocalizationManager.GetText("mText")}");
         }
     }
 
@@ -171,5 +222,43 @@ public class UIVehiclePanelController : MonoBehaviour
         infoTabContent.SetActive(tabContent == infoTabContent);
         cargoTabContent.SetActive(tabContent == cargoTabContent);
         extraTabContent.SetActive(tabContent == extraTabContent);
+
+        if (tabContent == infoTabContent)
+        {
+            infoTabButton.interactable = false;
+            cargoTabButton.interactable = true;
+            extraTabButton.interactable = true;
+            infoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+            cargoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            extraTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            infoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+            cargoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+            extraTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+        }
+        else if (tabContent == cargoTabContent)
+        {
+            infoTabButton.interactable = true;
+            cargoTabButton.interactable = false;
+            extraTabButton.interactable = true;
+            infoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            cargoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+            extraTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            infoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+            cargoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+            extraTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+        }
+        else
+        {
+            infoTabButton.interactable = true;
+            cargoTabButton.interactable = true;
+            extraTabButton.interactable = false;
+            infoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            cargoTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+            extraTabButton.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+            infoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+            cargoTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+            extraTabButton.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+
+        }
     }
 }

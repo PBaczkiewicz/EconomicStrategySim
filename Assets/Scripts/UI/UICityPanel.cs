@@ -17,6 +17,7 @@ public class UICityPanel : MonoBehaviour
     [SerializeField] private TransportOrder selectedOrder = null;
     [SerializeField] private Vehicle selectedVehicle = null;
     public bool cityOrders = true;
+    [SerializeField] SpriteManager sM;
 
     [Header("Left panel")]
     [SerializeField] private RectTransform leftExpandablePanel; // panel do rozwijania
@@ -26,8 +27,6 @@ public class UICityPanel : MonoBehaviour
     private bool leftPanelIsExpanded = false;
     private Coroutine leftPanelAnimRoutine;
 
-    [SerializeField] private Button showOrdersCity;
-    [SerializeField] private Button showOrdersPlayer;
     [SerializeField] private TextMeshProUGUI orderListText;
 
     [Header("Right panel")]
@@ -70,9 +69,12 @@ public class UICityPanel : MonoBehaviour
     public Transform vehicleListContent;
     public TextMeshProUGUI vehicleDetail;
 
-    [Header("Main tab cargo manipulations")]
-    public Button UnloadListButton;
-    public Button LoadListButton;
+    [Header("Buttons")]
+
+    [SerializeField] private Button showOrdersCity;
+    [SerializeField] private Button showOrdersPlayer;
+    [SerializeField] private Button loadCargo;
+    [SerializeField] private Button unloadCargo;
 
     void DefaultPanel()
     {
@@ -86,6 +88,16 @@ public class UICityPanel : MonoBehaviour
             rightExpandablePanel.sizeDelta = new Vector2(rightPanelStandardWidth, rightExpandablePanel.sizeDelta.y);
             rightPanelIsExpanded = false;
         }
+        showOrdersCity.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+        showOrdersCity.GetComponent<Image>().color = Color.white;
+        showOrdersCity.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+        showOrdersPlayer.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+        showOrdersPlayer.GetComponent<Image>().color = sM.Hex("#CFCFCF");
+        showOrdersPlayer.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+
+        loadCargo.interactable = false;
+        unloadCargo.interactable = false;
+
     }
 
     void SwitchOrdersToCity()
@@ -106,7 +118,7 @@ public class UICityPanel : MonoBehaviour
 
     public void ShowCityPanel(City city)
     {
-
+        if (city == null) Debug.Log(StackTraceUtility.ExtractStackTrace());
         this.city = city;
         DefaultPanel();
         UpdateTabs();
@@ -122,8 +134,8 @@ public class UICityPanel : MonoBehaviour
 
         //if (rightExpandablePanelButton != null)
         //    rightExpandablePanelButton.onClick.AddListener(RightPanelToggle);
-        showOrdersCity.onClick.AddListener(() => { SwitchOrdersToCity(); UpdateOrderList(); });
-        showOrdersPlayer.onClick.AddListener(() => { SwitchOrdersToPlayer(); UpdateOrderList(); });
+        showOrdersCity.onClick.AddListener(() => { showCityOrdersButtonClicked(); });
+        showOrdersPlayer.onClick.AddListener(() => { showPlayerOrdersButtonClicked(); });
         DefaultPanel();
         HideCityPanel();
     }
@@ -133,6 +145,34 @@ public class UICityPanel : MonoBehaviour
         LocalizationManager.OnLanguageChanged -= UpdateTabs;
         LocalizationManager.OnLanguageChanged -= UpdateOrderDetails;
         LocalizationManager.OnLanguageChanged -= UpdateVehicleDetails;
+    }
+    private void OnDisable()
+    {
+        showCityOrdersButtonClicked();
+    }
+    void showCityOrdersButtonClicked()
+    {
+        showOrdersCity.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+        showOrdersCity.GetComponent<Image>().color = Color.white;
+        showOrdersCity.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+        showOrdersPlayer.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+        showOrdersPlayer.GetComponent<Image>().color = sM.Hex("#CFCFCF");
+        showOrdersPlayer.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+        SwitchOrdersToCity(); 
+        UpdateOrderList();
+    }
+
+    void showPlayerOrdersButtonClicked()
+    {
+        showOrdersPlayer.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
+        showOrdersPlayer.GetComponent<Image>().color = Color.white;
+        showOrdersPlayer.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
+        showOrdersCity.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ShortenedTab);
+        showOrdersCity.GetComponent<Image>().color = sM.Hex("#CFCFCF");
+        showOrdersCity.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Bottom;
+
+        SwitchOrdersToPlayer(); 
+        UpdateOrderList();
     }
 
     void UpdateTabs()
@@ -223,6 +263,7 @@ public class UICityPanel : MonoBehaviour
 
     void UpdateOrderList()
     {
+        if (city == null) return;
         // wyczyœæ stare przyciski
         foreach (Transform child in orderListContent)
         {

@@ -135,7 +135,8 @@ public class PlayerController : MonoBehaviour
     public void UnselectVehicle()
     {
         selectedVehicle = null;
-        vehiclePanel.SetActive(false);
+        //vehiclePanel.SetActive(false);
+        vehiclePanel.GetComponent<UIVehiclePanelController>().HidePanel();
     }
 
     public void SelectVehicle(Vehicle v)
