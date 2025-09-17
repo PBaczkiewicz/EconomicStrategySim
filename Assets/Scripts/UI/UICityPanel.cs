@@ -19,25 +19,6 @@ public class UICityPanel : MonoBehaviour
     public bool cityOrders = true;
     [SerializeField] SpriteManager sM;
 
-    [Header("Left panel")]
-    [SerializeField] private RectTransform leftExpandablePanel; // panel do rozwijania
-    [SerializeField] private Button leftExpandablePanelButton;           // przycisk do otwierania/zamykania
-    [SerializeField] private float leftPanelStandardWidth = 200f;   // standardowa szerokoœæ w px
-    [SerializeField] private float leftPanelExpandedWidth = 300f;    // docelowa szerokoœæ w px
-    private bool leftPanelIsExpanded = false;
-    private Coroutine leftPanelAnimRoutine;
-
-    [SerializeField] private TextMeshProUGUI orderListText;
-
-    [Header("Right panel")]
-    [SerializeField] private RectTransform rightExpandablePanel; // panel do rozwijania
-    [SerializeField] private Button rightExpandablePanelButton;           // przycisk do otwierania/zamykania
-    [SerializeField] private float rightPanelStandardWidth = 200f;   // standardowa szerokoœæ w px
-    [SerializeField] private float rightPanelExpandedWidth = 300f;    // docelowa szerokoœæ w px
-    private bool rightPanelIsExpanded = false;
-    private Coroutine rightPanelAnimRoutine;
-    //public Transform arrow; // strza³ka do wskazania stanu
-
     [Header("Images")]
     public Sprite tendentionArrow;
     public Sprite tendentionDoubleArrow;
@@ -64,10 +45,33 @@ public class UICityPanel : MonoBehaviour
     [Header("Left panel (Orders)")]
     public Transform orderListContent;
     public TextMeshProUGUI orderDetails;
+    [SerializeField] private RectTransform leftExpandablePanel; // panel do rozwijania
+    [SerializeField] private Button leftExpandablePanelButton;           // przycisk do otwierania/zamykania
+    [SerializeField] private float leftPanelStandardWidth = 200f;   // standardowa szerokoœæ w px
+    [SerializeField] private float leftPanelExpandedWidth = 300f;    // docelowa szerokoœæ w px
+    private bool leftPanelIsExpanded = false;
+    private Coroutine leftPanelAnimRoutine;
+    [SerializeField] Button acceptOrderButton;
+
+    [SerializeField] private TextMeshProUGUI orderListText;
 
     [Header("Right panel (Vehicles)")]
+    [SerializeField] private RectTransform rightExpandablePanel; // panel do rozwijania
+    [SerializeField] private Button rightExpandablePanelButton;           // przycisk do otwierania/zamykania
+    [SerializeField] private float rightPanelStandardWidth = 200f;   // standardowa szerokoœæ w px
+    [SerializeField] private float rightPanelExpandedWidth = 300f;    // docelowa szerokoœæ w px
+    private bool rightPanelIsExpanded = false;
+    private Coroutine rightPanelAnimRoutine;
+    //public Transform arrow; // strza³ka do wskazania stanu
     public Transform vehicleListContent;
     public TextMeshProUGUI vehicleDetail;
+
+    [Header("Down panel (Cargo management)")]
+    public RectTransform cargoManagementPanel;
+    private Button downExpandablePanelButton;
+    private bool downPanelIsExpanded = false;
+    private Coroutine downPanelAnimRoutine;
+    [SerializeField] int hideDownPanelIncrease = 200;
 
     [Header("Buttons")]
 
@@ -88,6 +92,7 @@ public class UICityPanel : MonoBehaviour
             rightExpandablePanel.sizeDelta = new Vector2(rightPanelStandardWidth, rightExpandablePanel.sizeDelta.y);
             rightPanelIsExpanded = false;
         }
+        cargoManagementPanel.sizeDelta = new Vector2(cargoManagementPanel.sizeDelta.x, 0);
         showOrdersCity.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
         showOrdersCity.GetComponent<Image>().color = Color.white;
         showOrdersCity.GetComponentInChildren<TextMeshProUGUI>().verticalAlignment = VerticalAlignmentOptions.Middle;
@@ -134,8 +139,9 @@ public class UICityPanel : MonoBehaviour
 
         //if (rightExpandablePanelButton != null)
         //    rightExpandablePanelButton.onClick.AddListener(RightPanelToggle);
-        showOrdersCity.onClick.AddListener(() => { showCityOrdersButtonClicked(); });
-        showOrdersPlayer.onClick.AddListener(() => { showPlayerOrdersButtonClicked(); });
+        showOrdersCity.onClick.AddListener(() => { ShowCityOrdersButtonClicked(); });
+        showOrdersPlayer.onClick.AddListener(() => { ShowPlayerOrdersButtonClicked(); });
+        acceptOrderButton.onClick.AddListener(() => { DownPanelToggle(); });//to do, wywaliæ pokazywanie panelu dolnego
         DefaultPanel();
         HideCityPanel();
     }
@@ -148,9 +154,9 @@ public class UICityPanel : MonoBehaviour
     }
     private void OnDisable()
     {
-        showCityOrdersButtonClicked();
+        ShowCityOrdersButtonClicked();
     }
-    void showCityOrdersButtonClicked()
+    void ShowCityOrdersButtonClicked()
     {
         showOrdersCity.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
         showOrdersCity.GetComponent<Image>().color = Color.white;
@@ -162,7 +168,7 @@ public class UICityPanel : MonoBehaviour
         UpdateOrderList();
     }
 
-    void showPlayerOrdersButtonClicked()
+    void ShowPlayerOrdersButtonClicked()
     {
         showOrdersPlayer.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ExtendedTab);
         showOrdersPlayer.GetComponent<Image>().color = Color.white;
@@ -474,5 +480,38 @@ public class UICityPanel : MonoBehaviour
 
         rightExpandablePanel.sizeDelta = new Vector2(end, rightExpandablePanel.sizeDelta.y);
         rightPanelAnimRoutine = null;
+    }
+
+    private void DownPanelToggle()
+    {
+        downPanelIsExpanded = !downPanelIsExpanded;
+
+        if (downPanelAnimRoutine != null)
+            StopCoroutine(downPanelAnimRoutine);
+
+        downPanelAnimRoutine = StartCoroutine(DownPanelAnimateHeight(downPanelIsExpanded));
+
+        // Jeœli chcesz obracaæ strza³kê:
+        // if (downExpandablePanelButton != null)
+        //     downExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, downPanelIsExpanded ? 180 : 0);
+    }
+
+    private IEnumerator DownPanelAnimateHeight(bool expand)
+    {
+        float startHeight = cargoManagementPanel.sizeDelta.y;
+        float targetHeight = expand ? 200f : 0f; // 500 po rozwiniêciu, 0 po schowaniu
+        float elapsed = 0f;
+
+        while (elapsed < expandAnimationTime)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(elapsed / expandAnimationTime));
+            float newHeight = Mathf.Lerp(startHeight, targetHeight, t);
+            cargoManagementPanel.sizeDelta = new Vector2(cargoManagementPanel.sizeDelta.x, newHeight);
+            yield return null;
+        }
+
+        cargoManagementPanel.sizeDelta = new Vector2(cargoManagementPanel.sizeDelta.x, targetHeight);
+        downPanelAnimRoutine = null;
     }
 }
