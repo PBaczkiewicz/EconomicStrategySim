@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,13 +11,30 @@ public class TransportOrder
     [Header("Transport Order")]
     //public City sourceCity;
     //public City destinationCity;
-    public string orderNameKey = "Transport Order";
-    public int transportId = 0;
+    //public string OrderNumber = $"Transport Order";
+    //public int transportId = 0;
     public List<Cargo> cargos = new List<Cargo>();
     public float payment = 100f;
     public int totalDistance = 100;
-    
+    public bool taken = false;
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
+
+    public int OrderId { get; private set; }   // numer w danym dniu
+    public string CountryCode { get; private set; } // np. "PL"
+    public DateTime OrderDate { get; private set; }  // data w grze
+
+    public string OrderNumber => $"{CountryCode}/{OrderId}/{OrderDate.ToString("MM\\/yy")}";
+
+    public void SetOrderNumber(int dailyId, string countryCode, DateTime date)
+    {
+        OrderId = dailyId;
+        CountryCode = countryCode;
+        OrderDate = date;
+    }
+    public TransportOrder()
+    {
+
+    }
 
     public string GetSourceCities
     {
@@ -110,7 +128,7 @@ public class TransportOrder
                         }
                     }
                 }
-                if(reqs.Count == 0) return LocalizationManager.GetText("requirementsNone");
+                if (reqs.Count == 0) return LocalizationManager.GetText("requirementsNone");
                 return string.Join(", ", reqs);
             }
             else return "";

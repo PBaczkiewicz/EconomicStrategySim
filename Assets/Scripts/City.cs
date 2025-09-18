@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using System.Linq;
+using System;
 
 public class City : MonoBehaviour
 {
@@ -231,6 +232,7 @@ public class City : MonoBehaviour
     [ExecuteAlways]
     [Header("City")]
     public CitySize citySize = CitySize.SmallTown;
+    public Country country;
     public string cityName = "";
     //public string cityNameKey = ""; // klucz do t³umaczenia nazwy miasta
     public List<Route> connections = new List<Route>();
@@ -248,6 +250,34 @@ public class City : MonoBehaviour
         BigCity,
         MajorCity,
         Capital
+    }
+    public enum Country
+    {
+        PL, //poland
+        DE, //germany
+        FR, //france
+        IT, //italy
+        ES, //spain
+        UK, //united kingdom
+        CZ, //czechia
+        SK, //slovakia
+        LT, //lithuania
+        LV, //latvia
+        EE, //estonia
+        BY, //belarus
+        UA, //ukraine
+        HU, //hungary
+        AT, //austria
+        CH, //switzerland
+        NL, //netherlands
+        BE, //belgium
+        LU, //luxembourg
+        PT, //portugal
+        SL, //slovenia
+        HR, //croatia
+        BA, //bosnia and herzegovina
+        RS, //serbia
+        RO, //romania
     }
     private void Awake()
     {
@@ -322,7 +352,8 @@ public class City : MonoBehaviour
     public TransportOrder TestTransportOrder(string name)
     {
         TransportOrder order = new TransportOrder();
-        order.orderNameKey = "Zamówienie transportowe";
+        //TransportOrderManager.CreateOrder(order, this.country, DateTime.Now);
+        //order.SetOrderNumber(1,"PL",DateTime.Now);
         order.cargos.Add(
             new Cargo
             {

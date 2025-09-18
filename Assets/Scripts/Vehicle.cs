@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -123,7 +124,8 @@ public class Vehicle : MonoBehaviour
         };
         TransportOrder to = new TransportOrder();
         to.cargos.Add(cargo);
-        to.orderNameKey = "Testowe zlecenie";
+        to.SetOrderNumber(1, "PL", DateTime.Now);
+        to.taken = true;
         owner.transportOrders.Add(to);
         
         

@@ -120,7 +120,11 @@
     "cityCargoText": "Towar miasta",
     "playerCargoText": "Załadowany towar",
     "deliveriedText": "Dostarczony towar",
-    "cargoLeftToDeliverText": "Pozostało towarów do dostarczenia"
+    "cargoLeftToDeliverText": "Pozostało towarów do dostarczenia",
+    "vehicleText": "Pojazd",
+    "hourCharText": "godz.",
+    "orderNumberShortText": "Nr zlec.",
+    "destText": "do"
   },
   "ENG": {
     "selectedVehicleText": "Selected vehicle",
@@ -243,6 +247,10 @@
     "cityCargoText": "City cargo",
     "playerCargoText": "Loaded cargo",
     "deliveriedText": "Deliveried cargo",
-    "cargoLeftToDeliverText": "Cargo left to deliver"
+    "cargoLeftToDeliverText": "Cargo left to deliver",
+    "vehicleText": "Vehicle",
+    "hourCharText": "h",
+    "orderNumberShortText": "Order No.",
+    "destText": "to"
   }
 }
