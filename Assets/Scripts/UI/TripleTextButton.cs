@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
-public class UICityPanelTransportOrderButton : MonoBehaviour
+public class TripleTextButton : MonoBehaviour
 {
     public TextMeshProUGUI upperText;
     public TextMeshProUGUI middleText;

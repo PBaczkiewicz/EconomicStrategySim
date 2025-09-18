@@ -49,7 +49,6 @@ public class TransportOrder
             else return 0f;
         }
     }
-
     public int GetTotalAmount
     {
         get

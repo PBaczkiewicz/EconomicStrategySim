@@ -41,6 +41,7 @@ public class UICityPanel : MonoBehaviour
     [SerializeField] float smallChangeThreshold = 0.05f;
     public GameObject transportOrderButton;
     public GameObject vehicleButton;
+    public GameObject cargoButton;
 
     [Header("Left panel (Orders)")]
     public Transform orderListContent;
@@ -87,6 +88,8 @@ public class UICityPanel : MonoBehaviour
         LocalizationManager.OnLanguageChanged += UpdateTabs;
         LocalizationManager.OnLanguageChanged += UpdateOrderDetails;
         LocalizationManager.OnLanguageChanged += UpdateVehicleDetails;
+        LocalizationManager.OnLanguageChanged += UpdatePlayerCargos;
+        LocalizationManager.OnLanguageChanged += UpdateCityCargos;
         //if (leftExpandablePanelButton != null)
         //    leftExpandablePanelButton.onClick.AddListener(LeftPanelToggle);
 
@@ -103,6 +106,8 @@ public class UICityPanel : MonoBehaviour
         LocalizationManager.OnLanguageChanged -= UpdateTabs;
         LocalizationManager.OnLanguageChanged -= UpdateOrderDetails;
         LocalizationManager.OnLanguageChanged -= UpdateVehicleDetails;
+        LocalizationManager.OnLanguageChanged -= UpdatePlayerCargos;
+        LocalizationManager.OnLanguageChanged -= UpdateCityCargos;
     }
     void OnDisable()
     {
@@ -291,15 +296,10 @@ public class UICityPanel : MonoBehaviour
         }
         if (leftPanelIsExpanded == false || (leftPanelIsExpanded && !otherOrderSelected))
         {
-
-
             leftPanelIsExpanded = !leftPanelIsExpanded;
-
             if (leftPanelAnimRoutine != null)
                 StopCoroutine(leftPanelAnimRoutine);
-
             leftPanelAnimRoutine = StartCoroutine(LeftPanelAnimateWidth(leftPanelIsExpanded));
-
             if (leftExpandablePanelButton != null)
             {
                 // prosta animacja obrotu strza³ki
@@ -322,7 +322,7 @@ public class UICityPanel : MonoBehaviour
             foreach (TransportOrder o in city.orders)
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
-                var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
+                var ob = buttonObj.GetComponent<TripleTextButton>();
                 ob.UpperUpdate($"{o.GetSourceCities} - {o.GetDestinationCities}");
                 ob.MiddleUpdate($"{o.payment}{LocalizationManager.GetText("euroSign")}  {(o.GetTotalAmount > 0 ? $"{LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount}" : "")} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {(o.GetCubics > 0 ? $"{LocalizationManager.GetText("cbmText")} {o.GetCubics.ToString("F2")}" : "")}");
                 ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
@@ -336,7 +336,7 @@ public class UICityPanel : MonoBehaviour
             foreach (TransportOrder o in player.transportOrders.Where(x => x.GetDestinationCities.Contains(city.cityName)))
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
-                var ob = buttonObj.GetComponent<UICityPanelTransportOrderButton>();
+                var ob = buttonObj.GetComponent<TripleTextButton>();
                 ob.UpperUpdate($"{o.GetSourceCities} - {o.GetDestinationCities}");
                 ob.MiddleUpdate($"{o.payment}{LocalizationManager.GetText("euroSign")}  {(o.GetTotalAmount > 0 ? $"{LocalizationManager.GetText("orderAmountText")}: {o.GetTotalAmount}" : "")} {LocalizationManager.GetText("orderTransportPackage")}: {o.GetPackageMeans} {(o.GetCubics > 0 ? $"{LocalizationManager.GetText("cbmText")} {o.GetCubics.ToString("F2")}" : "")}");
                 ob.LowerUpdate($"{LocalizationManager.GetText("orderRequirements")}: {o.GetCargoRequirements}");
@@ -498,18 +498,6 @@ public class UICityPanel : MonoBehaviour
     }
     #endregion
     #region Down tab (cargo management)
-    void DownPanelToggle()
-    {
-        downPanelIsExpanded = !downPanelIsExpanded;
-
-        if (downPanelAnimRoutine != null)
-            StopCoroutine(downPanelAnimRoutine);
-
-        downPanelAnimRoutine = StartCoroutine(DownPanelAnimateHeight(downPanelIsExpanded));
-
-        if (downExpandablePanelButton != null)
-            downExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, downPanelIsExpanded ? -90 : 90);
-    }
     IEnumerator DownPanelAnimateHeight(bool expand)
     {
         float startHeight = cargoManagementPanel.sizeDelta.y;
@@ -527,6 +515,62 @@ public class UICityPanel : MonoBehaviour
 
         cargoManagementPanel.sizeDelta = new Vector2(cargoManagementPanel.sizeDelta.x, targetHeight);
         downPanelAnimRoutine = null;
+    }
+    void DownPanelToggle()
+    {
+        UpdateCityCargos();
+        UpdatePlayerCargos();
+        downPanelIsExpanded = !downPanelIsExpanded;
+
+        if (downPanelAnimRoutine != null)
+            StopCoroutine(downPanelAnimRoutine);
+
+        downPanelAnimRoutine = StartCoroutine(DownPanelAnimateHeight(downPanelIsExpanded));
+
+        if (downExpandablePanelButton != null)
+            downExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, downPanelIsExpanded ? -90 : 90);
+    }
+    void UpdateCityCargos()
+    {
+        foreach (Transform child in cityCargosToLoad)
+        {
+            Destroy(child.gameObject);
+        }
+        foreach (TransportOrder to in city.orders)
+        {
+            foreach (Cargo c in to.cargos.Where(x => x.sourceCity == this))
+            {
+                GameObject buttonObj = Instantiate(cargoButton, cityCargosToLoad);
+                var ob = buttonObj.GetComponent<TripleTextButton>();
+                ob.UpperUpdate($"{LocalizationManager.GetText("cargoDestination")}: {c.destinationCity}");
+                ob.MiddleUpdate($"{LocalizationManager.GetText("cargoText")}: {(c.amount > 0 ? $"{c.amount}" : $"{c.cargoCubics} {LocalizationManager.GetText("m3Text")}")} {c.transportPackageKey}");
+                ob.LowerUpdate($"{LocalizationManager.GetText("loadingTimeText")}: {c.loadingTime}");
+                //buttonObj.GetComponent<Button>().onClick.AddListener(() => RightPanelToggle(v));
+            }
+
+
+        }
+    }
+    void UpdatePlayerCargos()
+    {
+        // wyczyœæ stare przyciski
+        foreach (Transform child in playerCargosToUnload)
+        {
+            Destroy(child.gameObject);
+        }
+
+        foreach (Vehicle v in player.vehicles.Where(x => x.currentCity == this.city))
+        {
+            foreach (Cargo c in v.cargos.Where(y => y.destinationCity == this.city && !y.delivered))
+            {
+                GameObject buttonObj = Instantiate(cargoButton, playerCargosToUnload);
+                var ob = buttonObj.GetComponent<TripleTextButton>();
+                ob.UpperUpdate($"{LocalizationManager.GetText("vehicleText")}: {v.vehicleName}");
+                ob.MiddleUpdate($"{LocalizationManager.GetText("cargoText")}: {(c.amount > 0 ? $"{c.amount}" : $"{c.cargoCubics} {LocalizationManager.GetText("m3Text")}")} {c.transportPackageKey}");
+                ob.LowerUpdate($"{LocalizationManager.GetText("unloadingTimeText")}: {c.unloadingTime}");
+                //buttonObj.GetComponent<Button>().onClick.AddListener(() => RightPanelToggle(v));
+            }
+        }
     }
     #endregion
 }
