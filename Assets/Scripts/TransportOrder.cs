@@ -34,7 +34,13 @@ public class TransportOrder
             else return "";
         }
     }
-
+    public int GetDeliveriedCargosCount
+    {
+        get
+        {
+            return cargos.Where(x => x.delivered == true).Count();
+        }
+    }
     public float GetEuroPerKm
     {
         get

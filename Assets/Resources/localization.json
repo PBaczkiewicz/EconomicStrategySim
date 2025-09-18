@@ -114,7 +114,13 @@
     "cannotBeLayeredText": "Niepiętrowalne",
     "yourVehicleText": "Twoje pojazdy",
     "vehicleDetailsText": "Szczegóły pojazdu",
-    "loadedCargoLengthText": "Długość towaru"
+    "loadedCargoLengthText": "Długość towaru",
+    "playerOrdersText": "Twoje zlecenia",
+    "acceptOrderText": "Przyjmij zlecenie transportowe",
+    "cityCargoText": "Towar miasta",
+    "playerCargoText": "Załadowany towar",
+    "deliveriedText": "Dostarczony towar",
+    "cargoLeftToDeliverText": "Pozostało towarów do dostarczenia"
   },
   "ENG": {
     "selectedVehicleText": "Selected vehicle",
@@ -231,6 +237,12 @@
     "cannotBeLayeredText": "Non-stackable",
     "yourVehicleText": "Your vehicles",
     "vehicleDetailsText": "Vehicle details",
-    "loadedCargoLengthText": "Cargo length"
+    "loadedCargoLengthText": "Cargo length",
+    "playerOrdersText": "Your orders",
+    "acceptOrderText": "Accept transport order",
+    "cityCargoText": "City cargo",
+    "playerCargoText": "Loaded cargo",
+    "deliveriedText": "Deliveried cargo",
+    "cargoLeftToDeliverText": "Cargo left to deliver"
   }
 }

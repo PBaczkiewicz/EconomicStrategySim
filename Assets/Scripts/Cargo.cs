@@ -30,6 +30,19 @@ public class Cargo
     public City destinationCity;
     public bool delivered = false;
     public float totalWeight = 0f;
+    public string GetCargoLocation
+    {
+        get
+        {
+            if (vehicle != null) return vehicle.vehicleName;
+            else if (sourceCity != null) return sourceCity.cityName;
+            else
+            {
+                Debug.Log($"Error: Location of {this} is null");
+                return "";
+            }
+        }
+    }
     public string Layering
     {
         get

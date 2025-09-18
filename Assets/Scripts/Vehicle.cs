@@ -32,9 +32,9 @@ public class Vehicle : MonoBehaviour
     public float height = 2.6f; // wysokoœæ pojazdu w metrach
     public float maxLoadWeight = 10000f; // maksymalna ³adownoœæ w kg
 
-    
+
     //public float emptyWeight = 3000f; // waga pojazdu bez ³adunku w kg
-    
+
     [Header("Vehicle characteristics")]
     public float baseFuelUsage = 22f; // spalanie na 100km
     public int mileage = 200000; // przebieg w km
@@ -86,7 +86,7 @@ public class Vehicle : MonoBehaviour
     {
         get
         {
-            return (int)((LengthOccupied/length) * 100f);
+            return (int)((LengthOccupied / length) * 100f);
         }
     }
     public string GetDestinationCities
@@ -94,8 +94,10 @@ public class Vehicle : MonoBehaviour
         get
         {
             return string.Join(", ", cargos.Select(x => x.destinationCity.cityName).Distinct());
-        }   
+        }
     }
+    
+
     private void Awake()
     {
         InitializeParts();
@@ -105,22 +107,27 @@ public class Vehicle : MonoBehaviour
 
     private void AddTestCargo(bool layer)
     {
-        cargos.Add(
-            new Cargo
-            {
-                vehicle = this,
-                sourceCity = currentCity,
-                destinationCity = currentCity,
-                cargoNameKey = "Testowy ³adunek",
-                amount = 6,
-                packageSize = new(0.8f, 1.2f, 1f),
-                loadingTime = 1f,
-                unloadingTime=1f,
-                canBeLayered = layer,
-                delivered=false,
-                totalWeight=1000f
-            }
-            );
+        Cargo cargo = new Cargo
+        {
+            vehicle = this,
+            sourceCity = currentCity,
+            destinationCity = currentCity,
+            cargoNameKey = "Testowy ³adunek",
+            amount = 6,
+            packageSize = new(0.8f, 1.2f, 1f),
+            loadingTime = 1f,
+            unloadingTime = 1f,
+            canBeLayered = layer,
+            delivered = false,
+            totalWeight = 1000f
+        };
+        TransportOrder to = new TransportOrder();
+        to.cargos.Add(cargo);
+        to.orderNameKey = "Testowe zlecenie";
+        owner.transportOrders.Add(to);
+        
+        
+        cargos.Add(cargo);
     }
 
     private void InitializeParts()
