@@ -18,7 +18,7 @@ public static class TransportOrderManager
 
         int orderId = orderCounters[key];
         transportOrder.SetOrderNumber(orderId, countryCode.ToString(), gameDate);
-
+        transportOrder.taken = true;
         orderCounters[key]++;
     }
 

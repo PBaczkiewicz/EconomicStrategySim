@@ -16,6 +16,12 @@ public class UICityPanel : MonoBehaviour
     public Player player;
     [SerializeField] TransportOrder selectedOrder = null;
     [SerializeField] Vehicle selectedVehicle = null;
+    public Vehicle SelectedVehicle { get { return selectedVehicle; } set { selectedVehicle = value; LoadCargoAvailibility(); } }
+    [SerializeField] Cargo selectedCargo = null;
+    public Cargo SelectedCargo { get { return selectedCargo; } set { selectedCargo = value; LoadCargoAvailibility(); } }
+    [SerializeField] Cargo selectedPlayerCargo = null;
+    public Cargo SelectedPlayerCargo { get { return selectedPlayerCargo; } set { selectedPlayerCargo = value; UnloadCargoAvailibility(); } }
+
     public bool cityOrders = true;
     [SerializeField] SpriteManager sM;
 
@@ -98,6 +104,9 @@ public class UICityPanel : MonoBehaviour
         showOrdersCity.onClick.AddListener(() => { ShowCityOrdersButtonClicked(); });
         showOrdersPlayer.onClick.AddListener(() => { ShowPlayerOrdersButtonClicked(); });
         downExpandablePanelButton.onClick.AddListener(() => { DownPanelToggle(); });
+        acceptOrderButton.onClick.AddListener(() => { AcceptOrder(); });
+        loadCargo.onClick.AddListener(() => { LoadCargo(); });
+        unloadCargo.onClick.AddListener(() => { UnloadCargo(); });
         DefaultPanel();
         HideCityPanel();
     }
@@ -305,7 +314,9 @@ public class UICityPanel : MonoBehaviour
                 // prosta animacja obrotu strza³ki
                 leftExpandablePanelButton.transform.rotation = Quaternion.Euler(0, 0, leftPanelIsExpanded ? 180 : 0);
             }
+
         }
+
     }
     void UpdateOrderList()
     {
@@ -319,7 +330,7 @@ public class UICityPanel : MonoBehaviour
 
         if (cityOrders)
         {
-            foreach (TransportOrder o in city.orders)
+            foreach (TransportOrder o in city.orders.Where(x => x.taken == false))
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
                 var ob = buttonObj.GetComponent<TripleTextButton>();
@@ -390,15 +401,19 @@ public class UICityPanel : MonoBehaviour
     void SwitchOrdersToCity()
     {
         cityOrders = true;
+        acceptOrderButton.interactable = true;
     }
     void SwitchOrdersToPlayer()
     {
         cityOrders = false;
+        acceptOrderButton.interactable = false;
     }
     void AcceptOrder()
     {
         TransportOrderManager.CreateOrder(selectedOrder, city.country, DateTime.Now);
         player.transportOrders.Add(selectedOrder);
+        selectedOrder = null;
+        UpdateOrderList();
     }
     #endregion
     #region Right tab (vehicles)
@@ -422,15 +437,15 @@ public class UICityPanel : MonoBehaviour
     }
     void RightPanelToggle(Vehicle vehicle)
     {
-        bool otherVehicleSelected = selectedVehicle != null && selectedVehicle != vehicle;
-        if (selectedVehicle != vehicle || selectedVehicle == null)
+        bool otherVehicleSelected = SelectedVehicle != null && SelectedVehicle != vehicle;
+        if (SelectedVehicle != vehicle || SelectedVehicle == null)
         {
-            selectedVehicle = vehicle;
+            SelectedVehicle = vehicle;
             UpdateVehicleDetails();
         }
         else
         {
-            selectedVehicle = null;
+            SelectedVehicle = null;
         }
         if (rightPanelIsExpanded == false || (rightPanelIsExpanded && !otherVehicleSelected))
         {
@@ -471,33 +486,33 @@ public class UICityPanel : MonoBehaviour
     }
     void UpdateVehicleDetails()
     {
-        if (selectedVehicle != null)
+        if (SelectedVehicle != null)
         {
             var cargoLength = 0f;
-            foreach (var x in selectedVehicle.cargos)
+            foreach (var x in SelectedVehicle.cargos)
             {
-                cargoLength += selectedVehicle.CheckCargoSizeRequired(x);
+                cargoLength += SelectedVehicle.CheckCargoSizeRequired(x);
             }
 
-            vehicleDetail.text = $"{LocalizationManager.GetText("selectedVehicleText")}: {selectedVehicle.vehicleName}\n\n" +
+            vehicleDetail.text = $"{LocalizationManager.GetText("selectedVehicleText")}: {SelectedVehicle.vehicleName}\n\n" +
                 $"{LocalizationManager.GetText("vehicleCargoStatText")}:\n" +
-                $"{LocalizationManager.GetText("vehicleCargoLength")}: {selectedVehicle.length.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
-                $"{LocalizationManager.GetText("vehicleCargoWidth")}: {selectedVehicle.width.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
-                $"{LocalizationManager.GetText("vehicleCargoHeight")}: {selectedVehicle.height.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
-                $"{LocalizationManager.GetText("vehicleCargoTonnage")}: {selectedVehicle.maxLoadWeight.ToString()} {LocalizationManager.GetText("kgText").ToLower()}\n" +
-                $"{LocalizationManager.GetText("vehicleCargoCubics")}:  {selectedVehicle.Cubics.ToString("F2")} {LocalizationManager.GetText("m3Text").ToLower()}\n\n" +
-                $"{LocalizationManager.GetText("vehicleCargoFreeLength")}: {(selectedVehicle.length - cargoLength).ToString("F2")} {LocalizationManager.GetText("metersText").ToLower()}\n" +
-                $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}: {(selectedVehicle.maxLoadWeight - selectedVehicle.CargoWeight).ToString()} {LocalizationManager.GetText("kgText").ToLower()}\n";
+                $"{LocalizationManager.GetText("vehicleCargoLength")}: {SelectedVehicle.length.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
+                $"{LocalizationManager.GetText("vehicleCargoWidth")}: {SelectedVehicle.width.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
+                $"{LocalizationManager.GetText("vehicleCargoHeight")}: {SelectedVehicle.height.ToString()} {LocalizationManager.GetText("mText").ToLower()}\n" +
+                $"{LocalizationManager.GetText("vehicleCargoTonnage")}: {SelectedVehicle.maxLoadWeight.ToString()} {LocalizationManager.GetText("kgText").ToLower()}\n" +
+                $"{LocalizationManager.GetText("vehicleCargoCubics")}:  {SelectedVehicle.Cubics.ToString("F2")} {LocalizationManager.GetText("m3Text").ToLower()}\n\n" +
+                $"{LocalizationManager.GetText("vehicleCargoFreeLength")}: {(SelectedVehicle.length - cargoLength).ToString("F2")} {LocalizationManager.GetText("metersText").ToLower()}\n" +
+                $"{LocalizationManager.GetText("vehicleCargoFreeWeight")}: {(SelectedVehicle.maxLoadWeight - SelectedVehicle.CargoWeight).ToString()} {LocalizationManager.GetText("kgText").ToLower()}\n";
 
 
-            foreach (Cargo c in selectedVehicle.cargos)
+            foreach (Cargo c in SelectedVehicle.cargos)
             {
                 vehicleDetail.text +=
                     $"\n{c.cargoNameKey}\n" +
                     $"{LocalizationManager.GetText("orderUnloadingText")}: {c.destinationCity.cityName}\n" +
                     $"{LocalizationManager.GetText("orderAmountText")}: {c.amount} {c.transportPackageKey} {(c.cargoCubics > 0 ? $" ({c.cargoCubics} {LocalizationManager.GetText("cbmText")})\n" : "\n")}" +
                     $"{LocalizationManager.GetText("weightText")}: {c.totalWeight} {LocalizationManager.GetText("tonnesText").ToLower()}\n" +
-                    $"{LocalizationManager.GetText("loadedCargoLengthText")}: {selectedVehicle.CheckCargoSizeRequired(c)}{LocalizationManager.GetText("mText")}\n";
+                    $"{LocalizationManager.GetText("loadedCargoLengthText")}: {SelectedVehicle.CheckCargoSizeRequired(c)}{LocalizationManager.GetText("mText")}\n";
             }
         }
     }
@@ -543,17 +558,34 @@ public class UICityPanel : MonoBehaviour
         }
         foreach (TransportOrder to in city.orders)
         {
-            foreach (Cargo c in to.cargos.Where(x => x.sourceCity == city))
+            foreach (Cargo c in to.cargos.Where(x => x.sourceCity == city && x.vehicle == null))
             {
                 GameObject buttonObj = Instantiate(cargoButton, cityCargosToLoad);
                 var ob = buttonObj.GetComponent<TripleTextButton>();
+                buttonObj.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
                 ob.UpperUpdate($"{LocalizationManager.GetText("orderNumberShortText")}: {to.OrderNumber} {LocalizationManager.GetText("destText")} {c.destinationCity.cityName}");
                 ob.MiddleUpdate($"{LocalizationManager.GetText("cargoText")}: {(c.amount > 0 ? $"{c.amount}" : $"{c.cargoCubics} {LocalizationManager.GetText("m3Text")}")} {c.transportPackageKey}");
                 ob.LowerUpdate($"{LocalizationManager.GetText("loadingTimeText")}: {c.loadingTime}");
-                //buttonObj.GetComponent<Button>().onClick.AddListener(() => RightPanelToggle(v));
+                buttonObj.GetComponent<Button>().onClick.AddListener(() => CityCargoClicked(c, buttonObj));
             }
 
 
+        }
+        UpdateCityCargosSprite();
+    }
+    void UpdateCityCargosSprite()
+    {
+        foreach (Transform child in cityCargosToLoad)
+        {
+           child.gameObject.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
+        }
+    }
+
+    void UpdatePlayerCargosSprite()
+    {
+        foreach(Transform child in playerCargosToUnload)
+        {
+            child.gameObject.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
         }
     }
     void UpdatePlayerCargos()
@@ -570,12 +602,80 @@ public class UICityPanel : MonoBehaviour
             {
                 GameObject buttonObj = Instantiate(cargoButton, playerCargosToUnload);
                 var ob = buttonObj.GetComponent<TripleTextButton>();
+                buttonObj.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
                 ob.UpperUpdate($"{LocalizationManager.GetText("vehicleText")}: {v.vehicleName}");
                 ob.MiddleUpdate($"{LocalizationManager.GetText("cargoText")}: {(c.amount > 0 ? $"{c.amount}" : $"{c.cargoCubics} {LocalizationManager.GetText("m3Text")}")} {c.transportPackageKey}");
                 ob.LowerUpdate($"{LocalizationManager.GetText("unloadingTimeText")}: {c.unloadingTime}");
-                //buttonObj.GetComponent<Button>().onClick.AddListener(() => RightPanelToggle(v));
+                buttonObj.GetComponent<Button>().onClick.AddListener(() => PlayerCargoClicked(c, buttonObj));
             }
         }
+        UpdatePlayerCargosSprite();
     }
+    void LoadCargoAvailibility()
+    {
+        if (SelectedVehicle != null && SelectedCargo != null && SelectedCargo.sourceCity != null)
+        {
+            loadCargo.interactable = true;
+        }
+        else
+        {
+            loadCargo.interactable = false;
+        }
+    }
+    void UnloadCargoAvailibility()
+    {
+        if (SelectedPlayerCargo != null)
+        {
+            unloadCargo.interactable = true;
+        }
+    }
+    void CityCargoClicked(Cargo cargo, GameObject button)
+    {
+        UpdateCityCargosSprite();
+        if (SelectedCargo == cargo)
+        {
+            SelectedCargo = null;
+        }
+        else
+        {
+            SelectedCargo = cargo;
+            button.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ButtonFrame);
+        }
+    }
+    void PlayerCargoClicked(Cargo cargo, GameObject button)
+    {
+        UpdatePlayerCargosSprite();
+        if (SelectedPlayerCargo == cargo)
+        {
+            SelectedPlayerCargo = null;
+            button.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
+        }
+        else
+        {
+            SelectedPlayerCargo = cargo;
+            button.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.ButtonFrame);
+        }
+    }
+
+    void LoadCargo()
+    {
+        if (selectedCargo != null)
+        {
+            SelectedVehicle.LoadCargo(selectedCargo);
+            selectedCargo = null;
+        }
+        UpdateCityCargos();
+        UpdateVehicleDetails();
+    }
+    void UnloadCargo()
+    {
+        if (selectedPlayerCargo != null)
+        {
+            SelectedPlayerCargo.vehicle.UnloadCargo(selectedPlayerCargo);
+        }
+        UpdatePlayerCargos();
+        UpdateVehicleDetails();
+    }
+
     #endregion
 }

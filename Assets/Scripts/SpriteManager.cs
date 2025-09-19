@@ -11,6 +11,7 @@ public class SpriteManager : ScriptableObject
         ExtendedTab,
         ShortenedTab,
         ButtonFrame,
+        WhiteBox,
     }
 
     [System.Serializable]

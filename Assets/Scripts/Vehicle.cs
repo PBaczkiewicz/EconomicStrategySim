@@ -52,6 +52,7 @@ public class Vehicle : MonoBehaviour
     public float currentSpeed = 0f;
     public float currentFuel = 200f;
     public List<Malfunction> malfunctions = new List<Malfunction>();
+    public List<Cargo.CargoRequirement> requirementsMet = new List<Cargo.CargoRequirement>();
     public float CargoWeight
     {
         get
@@ -97,13 +98,13 @@ public class Vehicle : MonoBehaviour
             return string.Join(", ", cargos.Select(x => x.destinationCity.cityName).Distinct());
         }
     }
-    
+
 
     private void Awake()
     {
         InitializeParts();
-        AddTestCargo(false);
-        AddTestCargo(true);
+        //AddTestCargo(false);
+        //AddTestCargo(true);
     }
 
     private void AddTestCargo(bool layer)
@@ -127,8 +128,8 @@ public class Vehicle : MonoBehaviour
         to.SetOrderNumber(1, "PL", DateTime.Now);
         to.taken = true;
         owner.transportOrders.Add(to);
-        
-        
+
+
         cargos.Add(cargo);
     }
 
@@ -250,9 +251,10 @@ public class Vehicle : MonoBehaviour
     public float CheckCargoSizeRequired(Cargo cargo)
     {
         float cargoLength = 0f;
-
-        int amountInRow = (int)(this.width / cargo.packageSize.width);
-        int amountInLayer = (int)(this.height / cargo.packageSize.height);
+        int amountInRow = 1;
+        if (cargo.packageSize.width > 0) amountInRow = (int)(this.width / cargo.packageSize.width);
+        int amountInLayer = 1;
+        if (cargo.packageSize.height > 0) amountInLayer = (int)(this.height / cargo.packageSize.height);
 
         if (amountInRow == 0 || amountInLayer == 0)
         {
@@ -289,38 +291,26 @@ public class Vehicle : MonoBehaviour
 
     public void LoadCargo(Cargo cargo)
     {
-        //if (cargo == null) return;
-
-        //cargos.Add(cargo);
-        //cargo.vehicle = this;
-
-        //Debug.Log($"{vehicleName} za³adowa³ {cargo.cargoName}");
+        if (CheckCargoSizeRequired(cargo) <= length - LengthOccupied && cargo.totalWeight + CargoWeight <= maxLoadWeight)
+        {
+            cargos.Add(cargo);
+            cargo.vehicle = this;
+            //cargo.sourceCity.cityCargos.Remove(cargo);
+            Debug.Log($"{vehicleName} za³adowa³ {cargo.cargoNameKey} w {currentCity.cityName}");
+            uiVehicleList.GenerateList();
+            uiVehiclePanel.UpdateTabs();
+        }
+        else
+        {
+            Debug.Log($"Nie mo¿na za³adowaæ ³adunku {cargo.cargoNameKey} do pojazdu {vehicleName}, brak miejsca lub przekroczona ³adownoœæ");
+        }
     }
 
-    public void UnloadCargo(City city)
+    public void UnloadCargo(Cargo cargo)
     {
-        //var toUnload = cargos
-        //    //.Where(c => c.transportOrder.destinationCity == city)
-        //    .ToList();
-
-        //foreach (var cargo in toUnload)
-        //{
-
-        //    if (cargo.transportOrder.destinationCity == city)
-        //    {
-        //        // Gracz dostaje zap³atê
-        //        owner.playerController.AddMoney(cargo.transportOrder.payment);
-
-        //        Debug.Log($"Roz³adowano {cargo.cargoName} w {city.cityName}, gracz zarobi³ {cargo.transportOrder.payment}$");
-        //        //toRemove.Add(cargo);
-        //    }
-
-        //    currentCity.cityCargos.Add(cargo);
-        //    cargos.Remove(cargo);
-        //    cargo.vehicle = null;
-        //    Debug.Log($"{vehicleName} roz³adowa³ {cargo.cargoName} w {city.cityName}");
-
-        //}
+        cargo.delivered = true;
+        cargos.Remove(cargo);
+        Debug.Log($"Roz³adowano towar {cargo.cargoNameKey}");
     }
 
     public enum VehicleType
@@ -329,7 +319,7 @@ public class Vehicle : MonoBehaviour
         RigidTruck,
         ArticulatedTruck
     }
-
+    
 }
 
 [System.Serializable]

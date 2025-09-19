@@ -19,11 +19,11 @@ public class TransportOrder
     public bool taken = false;
     public List<Vehicle> loadedVehicles = new List<Vehicle>();
 
-    public int OrderId { get; private set; }   // numer w danym dniu
-    public string CountryCode { get; private set; } // np. "PL"
-    public DateTime OrderDate { get; private set; }  // data w grze
+    [SerializeField] public int OrderId { get; private set; }   // numer w danym dniu
+    [SerializeField] public string CountryCode { get; private set; } // np. "PL"
+    [SerializeField] public DateTime OrderDate { get; private set; }  // data w grze
 
-    public string OrderNumber => $"{CountryCode}/{OrderId}/{OrderDate.ToString("MM\\/yy")}";
+    [SerializeField] public string OrderNumber => $"{CountryCode}/{OrderId}/{OrderDate.ToString("MM\\/yy")}";
 
     public void SetOrderNumber(int dailyId, string countryCode, DateTime date)
     {

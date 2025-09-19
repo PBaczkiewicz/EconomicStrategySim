@@ -30,6 +30,7 @@ public class Cargo
     public City destinationCity;
     public bool delivered = false;
     public float totalWeight = 0f;
+
     public string GetCargoLocation
     {
         get
