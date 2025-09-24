@@ -221,6 +221,178 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a68269f0826e5ee4d9bec8b89436f58f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lastWeekResourceFoodPrice: 100
+  baseResourceFoodPricePerTon: 100
+  currentResourceFoodPricePerTon: 100
+  resourceFoodPricePerTonModifier: 0
+  resourceFoodPricePerTonMultiplier: 0
+  baseResourceFood: 1
+  lastWeekResourceFood: 1
+  currentResourceFood: 1
+  baseResourceFoodProduction: 0.1
+  resourceFoodProduction: 0.1
+  resourceFoodProductionModifier: 0
+  resourceFoodProductionMultiplier: 0
+  baseResourceFoodConsumption: 0.1
+  resourceFoodConsumption: 0.1
+  resourceFoodConsumptionModifier: 0
+  resourceFoodConsumptionMultiplier: 0
+  lastWeekResourceFoodTrade: 0
+  resourceFoodTrade: 0
+  resourceFoodTradeModifier: 0
+  resourceFoodTradeMultiplier: 0
+  baseResourceFoodDegrading: 0.95
+  currentResourceFoodDegrading: 0.95
+  resourceFoodDegradingModifier: 0
+  resourceFoodDegradingMultiplier: 0
+  lasetWeekResourceResourcesPrice: 100
+  baseResourceResourcesPricePerTon: 100
+  currentResourceResourcesPricePerTon: 100
+  resourceResourcesPricePerTonModifier: 0
+  resourceResourcesPricePerTonMultiplier: 0
+  baseResourceResources: 1
+  lastWeekResourceResources: 1
+  currentResourceResources: 1
+  baseResourceResourcesProduction: 0.1
+  resourceResourcesProduction: 0.1
+  resourceResourcesProductionModifier: 0
+  resourceResourcesProductionMultiplier: 0
+  baseResourceResourcesConsumption: 0.1
+  resourceResourcesConsumption: 0.1
+  resourceResourcesConsumptionModifier: 0
+  resourceResourcesConsumptionMultiplier: 0
+  lastWeekResourceResourcesTrade: 0
+  resourceResourcesTrade: 0
+  resourceResourcesTradeModifier: 0
+  resourceResourcesTradeMultiplier: 0
+  baseResourceResourcesDegrading: 0.95
+  currentResourceResourcesDegrading: 0.95
+  resourceResourcesDegradingModifier: 0
+  resourceResourcesDegradingMultiplier: 0
+  lasetWeekResourceBuildingMaterialsPrice: 100
+  baseResourceBuildingMaterialsPricePerTon: 100
+  currentResourceBuildingMaterialsPricePerTon: 100
+  resourceBuildingMaterialsPricePerTonModifier: 0
+  resourceBuildingMaterialsPricePerTonMultiplier: 0
+  baseResourceBuildingMaterials: 1
+  lastWeekResourceBuildingMaterials: 1
+  currentResourceBuildingMaterials: 1
+  baseResourceBuildingMaterialsProduction: 0.1
+  resourceBuildingMaterialsProduction: 0.1
+  resourceBuildingMaterialsProductionModifier: 0
+  resourceBuildingMaterialsProductionMultiplier: 0
+  baseResourceBuildingMaterialsConsumption: 0.1
+  resourceBuildingMaterialsConsumption: 0.1
+  resourceBuildingMaterialsConsumptionModifier: 0
+  resourceBuildingMaterialsConsumptionMultiplier: 0
+  lastWeekResourceBuildingMaterialsTrade: 0
+  resourceBuildingMaterialsTrade: 0
+  resourceBuildingMaterialsTradeModifier: 0
+  resourceBuildingMaterialsTradeMultiplier: 0
+  baseResourceBuildingMaterialsDegrading: 0.95
+  currentResourceBuildingMaterialsDegrading: 0.95
+  resourceBuildingMaterialsDegradingModifier: 0
+  resourceBuildingMaterialsDegradingMultiplier: 0
+  lasetWeekResourceFuelPrice: 100
+  baseResourceFuelPricePerTon: 100
+  currentResourceFuelPricePerTon: 100
+  resourceFuelPricePerTonModifier: 0
+  resourceFuelPricePerTonMultiplier: 0
+  baseResourceFuel: 1
+  lastWeekResourceFuel: 1
+  currentResourceFuel: 1
+  baseResourceFuelProduction: 0.1
+  resourceFuelProduction: 0.1
+  resourceFuelProductionModifier: 0
+  resourceFuelProductionMultiplier: 0
+  baseResourceFuelConsumption: 0.1
+  resourceFuelConsumption: 0.1
+  resourceFuelConsumptionModifier: 0
+  resourceFuelConsumptionMultiplier: 0
+  lastWeekResourceFuelTrade: 0
+  resourceFuelTrade: 0
+  resourceFuelTradeModifier: 0
+  resourceFuelTradeMultiplier: 0
+  baseResourceFuelDegrading: 0.95
+  currentResourceFuelDegrading: 0.95
+  resourceFuelDegradingModifier: 0
+  resourceFuelDegradingMultiplier: 0
+  lasetWeekResourceLuxuryGoodsPrice: 100
+  baseResourceLuxuryGoodsPricePerTon: 100
+  currentResourceLuxuryGoodsPricePerTon: 100
+  resourceLuxuryGoodsPricePerTonModifier: 0
+  resourceLuxuryGoodsPricePerTonMultiplier: 0
+  baseResourceLuxuryGoods: 1
+  lastWeekResourceLuxuryGoods: 1
+  currentResourceLuxuryGoods: 1
+  baseResourceLuxuryGoodsProduction: 0.1
+  resourceLuxuryGoodsProduction: 0.1
+  resourceLuxuryGoodsProductionModifier: 0
+  resourceLuxuryGoodsProductionMultiplier: 0
+  baseResourceLuxuryGoodsConsumption: 0.1
+  resourceLuxuryGoodsConsumption: 0.1
+  resourceLuxuryGoodsConsumptionModifier: 0
+  resourceLuxuryGoodsConsumptionMultiplier: 0
+  lastWeekResourceLuxuryGoodsTrade: 0
+  resourceLuxuryGoodsTrade: 0
+  resourceLuxuryGoodsTradeModifier: 0
+  resourceLuxuryGoodsTradeMultiplier: 0
+  baseResourceLuxuryGoodsDegrading: 0.95
+  currentResourceLuxuryGoodsDegrading: 0.95
+  resourceLuxuryGoodsDegradingModifier: 0
+  resourceLuxuryGoodsDegradingMultiplier: 0
+  lasetWeekResourceElectronicsPrice: 100
+  baseResourceElectronicsPricePerTon: 100
+  currentResourceElectronicsPricePerTon: 100
+  resourceElectronicsPricePerTonModifier: 0
+  resourceElectronicsPricePerTonMultiplier: 0
+  baseResourceElectronics: 1
+  lastWeekResourceElectronics: 1
+  currentResourceElectronics: 1
+  baseResourceElectronicsProduction: 0.1
+  resourceElectronicsProduction: 0.1
+  resourceElectronicsProductionModifier: 0
+  resourceElectronicsProductionMultiplier: 0
+  baseResourceElectronicsConsumption: 0.1
+  resourceElectronicsConsumption: 0.1
+  resourceElectronicsConsumptionModifier: 0
+  resourceElectronicsConsumptionMultiplier: 0
+  lastWeekResourceElectronicsTrade: 0
+  resourceElectronicsTrade: 0
+  resourceElectronicsTradeModifier: 0
+  resourceElectronicsTradeMultiplier: 0
+  baseResourceElectronicsDegrading: 0.95
+  currentResourceElectronicsDegrading: 0.95
+  resourceElectronicsDegradingModifier: 0
+  resourceElectronicsDegradingMultiplier: 0
+  lasetWeekResourceMedicinesPrice: 100
+  baseResourceMedicinesPricePerTon: 100
+  currentResourceMedicinesPricePerTon: 100
+  resourceMedicinesPricePerTonModifier: 0
+  resourceMedicinesPricePerTonMultiplier: 0
+  baseResourceMedicines: 1
+  lastWeekResourceMedicines: 1
+  currentResourceMedicines: 1
+  baseResourceMedicinesProduction: 0.1
+  resourceMedicinesProduction: 0.1
+  resourceMedicinesProductionModifier: 0
+  resourceMedicinesProductionMultiplier: 0
+  baseResourceMedicinesConsumption: 0.1
+  resourceMedicinesConsumption: 0.1
+  resourceMedicinesConsumptionModifier: 0
+  resourceMedicinesConsumptionMultiplier: 0
+  lastWeekResourceMedicinesTrade: 0
+  resourceMedicinesTrade: 0
+  resourceMedicinesTradeModifier: 0
+  resourceMedicinesTradeMultiplier: 0
+  baseResourceMedicinesDegrading: 0.95
+  currentResourceMedicinesDegrading: 0.95
+  resourceMedicinesDegradingModifier: 0
+  resourceMedicinesDegradingMultiplier: 0
+  productionRate: 1
+  consumptionRate: 1
+  citySize: 0
+  country: 0
   cityName: 
   connections:
   - {fileID: 0}
@@ -240,7 +412,9 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
+  - {fileID: 0}
   orders: []
+  cityClicked: {fileID: 0}
   cityLabel: {fileID: 4692136769612858874}
 --- !u!114 &4373928543209488406
 MonoBehaviour:
@@ -260,7 +434,6 @@ MonoBehaviour:
   defaultDotColor: {r: 0, g: 0, b: 0, a: 0}
   defaultTextColor: {r: 0, g: 0, b: 0, a: 0}
   highlightedColor: {r: 1, g: 1, b: 1, a: 1}
-  uiOrders: {fileID: 0}
 --- !u!212 &6461436090883665045
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -301,7 +474,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
   m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_FlipX: 0

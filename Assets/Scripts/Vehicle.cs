@@ -153,44 +153,41 @@ public class Vehicle : MonoBehaviour
     }
 
     //public UIOrders uiOrders;
-    public void SetPath(City destinationCity)//Vector3 end)
+    public void SetPath(List<City> path)
     {
-        if (moving == false)
+        if (path == null || path.Count < 2)
         {
-            if (!CheckRoutes(destinationCity))
-            {
-                Debug.Log($"Nie ma po³¹czenia z miasta {currentCity} do miasta {destinationCity}");
-                return;
-            }
-            if (destinationCity == currentCity)
-            {
-                Debug.Log("Pojazd jest ju¿ w mieœcie docelowym: " + destinationCity.cityName);
-                return;
-            }
-            Debug.Log("Pojazd ruszy³ do miasta " + destinationCity.cityName);
-            this.transform.position = new Vector3(currentCity.transform.position.x, currentCity.transform.position.y, -1);
-            if (this.GetComponent<SpriteRenderer>().enabled != true)
-                this.GetComponent<SpriteRenderer>().enabled = true;
-
-            this.destinationCity = destinationCity;
-            Vector3 end = this.destinationCity.transform.position;
-            end.z = -1;
-            pathPoints = new Vector3[] { this.currentCity.transform.position, end };
-            currentPoint = 0;
-            transform.position = this.currentCity.transform.position;
-            moving = true;
-            uiVehicleList.GenerateList();
-            uiVehiclePanel.UpdateTabs();
-
-            Vector3 direction = destinationCity.transform.position - transform.position;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
-
-
-
+            Debug.Log("Brak œcie¿ki!");
+            return;
         }
-        else if (moving == true) Debug.Log("Pojazd jest ju¿ w ruchu!");
+
+        Debug.Log($"Pojazd ruszy³ w trasê: {string.Join(" -> ", path.Select(c => c.cityName))}");
+
+        this.transform.position = new Vector3(currentCity.transform.position.x, currentCity.transform.position.y, -1);
+        if (!this.GetComponent<SpriteRenderer>().enabled)
+            this.GetComponent<SpriteRenderer>().enabled = true;
+
+        pathPoints = new Vector3[path.Count];
+        for (int i = 0; i < path.Count; i++)
+        {
+            Vector3 pos = path[i].transform.position;
+            pos.z = -1;
+            pathPoints[i] = pos;
+        }
+
+        currentPoint = 0;
+        destinationCity = path.Last();
+        moving = true;
+
+        uiVehicleList.GenerateList();
+        uiVehiclePanel.UpdateTabs();
+
+        // ustaw obrócenie
+        Vector3 direction = pathPoints[currentPoint] - transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
     }
+
     bool CheckRoutes(City destinationCity)
     {
         if (currentCity != null)
@@ -228,6 +225,11 @@ public class Vehicle : MonoBehaviour
                 OnDestinationArriving();
                 Debug.Log("Pojazd dotar³ do celu!");
             }
+            // ustaw obrócenie
+            if(pathPoints.Count() <= currentPoint) return;
+            Vector3 direction = pathPoints[currentPoint] - transform.position;
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
         }
     }
 
@@ -246,6 +248,28 @@ public class Vehicle : MonoBehaviour
             destinationCity = cityQueue.Dequeue(); //kolejkowanie podró¿y
         }
     }
+
+
+    public void HighlightPath(List<City> path)
+    {
+        foreach (Route route in GameObject.FindObjectsOfType<Route>())
+            route.ResetLine();
+
+        if (path == null || path.Count < 2) return;
+
+        // Podœwietl tylko te odcinki, które nale¿¹ do œcie¿ki
+        for (int i = 0; i < path.Count - 1; i++)
+        {
+            City from = path[i];
+            City to = path[i + 1];
+
+            Route r = from.connections.Find(x => x.cities.Contains(to.gameObject));
+            if (r != null)
+                r.HighlightLine(Color.white);
+        }
+    }
+
+
 
     //Returns length occupied after loading cargo, if it returns -1, cargo cannot be loaded (height too small)
     public float CheckCargoSizeRequired(Cargo cargo)

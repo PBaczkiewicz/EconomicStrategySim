@@ -7,7 +7,6 @@ public class CityClicked : MonoBehaviour
 {
     public SpriteRenderer cityDot;
     public TextMeshPro cityName;
-
     public City city;
 
     public Color defaultDotColor;
@@ -26,7 +25,6 @@ public class CityClicked : MonoBehaviour
         {
             defaultTextColor = cityName.fontMaterial.GetColor("_FaceColor");
             cityName.fontMaterial = new Material(cityName.fontMaterial); 
-
         }
         else Debug.Log("Nie znaleziono cityName w " + gameObject.name);
     }
@@ -47,13 +45,13 @@ public class CityClicked : MonoBehaviour
         if (cityName != null)
             cityName.fontMaterial.SetColor("_FaceColor", highlightedColor);
 
-        if(city!=null)
-        {
-            foreach(var route in city.connections)
-            {
-                route.HighlightLine();
-            }
-        }
+        //if(city!=null)
+        //{
+        //    foreach(var route in city.connections)
+        //    {
+        //        route.HighlightLine(Color.white);
+        //    }
+        //}
     }
 
     void OnMouseExit()
@@ -68,7 +66,8 @@ public class CityClicked : MonoBehaviour
         {
             foreach (var route in city.connections)
             {
-                route.ResetLine();
+                foreach (Route routes in GameObject.FindObjectsOfType<Route>())
+                    routes.ResetLine();
             }
         }
     }

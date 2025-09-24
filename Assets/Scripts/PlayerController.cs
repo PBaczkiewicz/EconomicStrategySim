@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -62,6 +63,20 @@ public class PlayerController : MonoBehaviour
             RightMouseClick();
         }
         CheckHotKeys();
+
+        if (selectedVehicle != null)
+        {
+
+            // podœwietl trasê (¿ó³te linie)
+            Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            RaycastHit2D hit2D = Physics2D.Raycast(mousePos, Vector2.zero);
+            if (hit2D.collider != null && selectedVehicle.moving==false)
+            {
+                City city = hit2D.collider?.GetComponent<City>();
+                List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, city);
+                selectedVehicle.HighlightPath(path);
+            }
+        }
     }
 
     public void LeftMouseClick()
@@ -150,17 +165,27 @@ public class PlayerController : MonoBehaviour
         uiVehiclePanelController.ShowVehicle(selectedVehicle);
     }
 
-    public void MoveVehicle(City city)
+    public void MoveVehicle(City destinationCity)
     {
-        if (selectedVehicle != null)
-        {
-            selectedVehicle.SetPath(city);
-
-        }
-        else
+        if (selectedVehicle == null)
         {
             Debug.Log("Brak wybranego pojazdu!");
+            return;
         }
+
+        // znajdŸ œcie¿kê od aktualnego miasta pojazdu do docelowego
+        List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity);
+
+        if (path == null || path.Count < 2)
+        {
+            Debug.Log($"Brak œcie¿ki z {selectedVehicle.currentCity.CityName} do {destinationCity.CityName}!");
+            return;
+        }
+
+
+        // uruchom jazdê po trasie
+        selectedVehicle.SetPath(path);
     }
+
 
 }

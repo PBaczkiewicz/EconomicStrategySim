@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 public class Route : MonoBehaviour
@@ -15,34 +16,50 @@ public class Route : MonoBehaviour
 
 
     [Header("Route stats")]
-    public int distance=0; // odleg³oœæ w km
+    public int distance = 0; // odleg³oœæ w km
     public float fuelUsageModifier = 1f; // modyfikator spalania paliwa (np. 1.1 = +10% spalania)
     public float maximumSpeedModifier = 1f; // modyfikator maksymalnej prêdkoœci (np. 0.9 = -10% prêdkoœci)
     private void Start()
     {
         //lineRenderer = gameObject.AddComponent<LineRenderer>();
 
-        lineRenderer.startWidth = 0.1f;
-        lineRenderer.endWidth = 0.1f;
-        lineRenderer.positionCount = cities.Count;
-
-        lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
-        lineRenderer.material.renderQueue = 9000;
-        Color c = baseColor;
-        c.a = alpha;
-        lineRenderer.material.color = c;
-
-        lineRenderer.numCapVertices = 10;
-        lineRenderer.numCornerVertices = 10;
-
-        UpdateLine();
-
+        if (cities.Count > 1)
+        {
+            GetLineRendererReady();
+            UpdateLine();
+        }
     }
+
+    void GetLineRendererReady()
+    {
+        if (lineRenderer.sharedMaterial == null)
+        {
+            lineRenderer.startWidth = 0.1f;
+            lineRenderer.endWidth = 0.1f;
+            lineRenderer.positionCount = cities.Count;
+
+            lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+            lineRenderer.material.renderQueue = 9000;
+            Color c = baseColor;
+            c.a = alpha;
+
+            lineRenderer.material.SetColor("_Color", c);
+
+            lineRenderer.numCapVertices = 10;
+            lineRenderer.numCornerVertices = 10;
+        }
+    }
+
     private void OnValidate()
     {
+#if UNITY_EDITOR
+        if (PrefabUtility.IsPartOfPrefabAsset(gameObject)) return;
+#endif
         if (cities.Count > 1)
         {
             UpdateName();
+            GetLineRendererReady();
+            UpdateLine();
         }
 
     }
@@ -89,11 +106,10 @@ public class Route : MonoBehaviour
         }
     }
 
-    public void HighlightLine()
+    public void HighlightLine(Color c)
     {
         if (lineRenderer != null)
         {
-            Color c = Color.white;
             c.a = 1f;
             lineRenderer.material.color = c;
         }
