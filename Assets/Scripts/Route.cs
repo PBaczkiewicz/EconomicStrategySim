@@ -28,6 +28,13 @@ public class Route : MonoBehaviour
             GetLineRendererReady();
             UpdateLine();
         }
+
+        RandomizeLength();
+    }
+
+    void RandomizeLength()
+    {
+        distance = Random.Range(1, 500); // przyk³adowa losowa odleg³oœæ
     }
 
     void GetLineRendererReady()

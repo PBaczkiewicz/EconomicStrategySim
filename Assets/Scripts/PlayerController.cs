@@ -174,17 +174,17 @@ public class PlayerController : MonoBehaviour
         }
 
         // znajdŸ œcie¿kê od aktualnego miasta pojazdu do docelowego
-        List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity);
+        //List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity);
 
-        if (path == null || path.Count < 2)
-        {
-            Debug.Log($"Brak œcie¿ki z {selectedVehicle.currentCity.CityName} do {destinationCity.CityName}!");
-            return;
-        }
+        //if (path == null || path.Count < 2)
+        //{
+        //    Debug.Log($"Brak œcie¿ki z {selectedVehicle.currentCity.CityName} do {destinationCity.CityName}!");
+        //    return;
+        //}
 
 
         // uruchom jazdê po trasie
-        selectedVehicle.SetPath(path);
+        selectedVehicle.SetPath(destinationCity);
     }
 
 

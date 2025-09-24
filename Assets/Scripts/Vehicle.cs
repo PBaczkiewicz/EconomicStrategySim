@@ -153,31 +153,70 @@ public class Vehicle : MonoBehaviour
     }
 
     //public UIOrders uiOrders;
-    public void SetPath(List<City> path)
+    public void SetPath(City destinationCity)
     {
-        if (path == null || path.Count < 2)
+
+
+        if (moving)
         {
-            Debug.Log("Brak œcie¿ki!");
+            Debug.Log("Pojazd jest ju¿ w ruchu!");
             return;
         }
 
-        Debug.Log($"Pojazd ruszy³ w trasê: {string.Join(" -> ", path.Select(c => c.cityName))}");
+        if (destinationCity == currentCity)
+        {
+            Debug.Log("Pojazd ju¿ jest w tym mieœcie!");
+            return;
+        }
+
+        var path = Pathfinding.FindPath(currentCity, destinationCity);
+
+        if (path == null)
+        {
+            Debug.Log($"Brak trasy z {currentCity.cityName} do {destinationCity.cityName}");
+            return;
+        }
+
+        // zrób punkty trasy
+        pathPoints = path.Select(c => {
+            var pos = c.transform.position;
+            pos.z = -1;
+            return pos;
+        }).ToArray();
+
+        currentPoint = 0;
+        this.destinationCity = destinationCity;
+        moving = true;
+
+        Debug.Log($"Pojazd ruszy³ z {currentCity.cityName} do {destinationCity.cityName} ({path.Count} miast po drodze)");
+
+
+
+        //if (path == null || path.Count < 2)
+        //{
+        //    Debug.Log("Brak œcie¿ki!");
+        //    return;
+        //}
+
+        //Debug.Log($"Pojazd ruszy³ w trasê: {string.Join(" -> ", path.Select(c => c.cityName))}");
+
+
+
+        //pathPoints = new Vector3[path.Count];
+        //for (int i = 0; i < path.Count; i++)
+        //{
+        //    Vector3 pos = path[i].transform.position;
+        //    pos.z = -1;
+        //    pathPoints[i] = pos;
+        //}
+
+        //currentPoint = 0;
+        //destinationCity = path.Last();
+        //moving = true;
 
         this.transform.position = new Vector3(currentCity.transform.position.x, currentCity.transform.position.y, -1);
         if (!this.GetComponent<SpriteRenderer>().enabled)
             this.GetComponent<SpriteRenderer>().enabled = true;
-
-        pathPoints = new Vector3[path.Count];
-        for (int i = 0; i < path.Count; i++)
-        {
-            Vector3 pos = path[i].transform.position;
-            pos.z = -1;
-            pathPoints[i] = pos;
-        }
-
-        currentPoint = 0;
-        destinationCity = path.Last();
-        moving = true;
 
         uiVehicleList.GenerateList();
         uiVehiclePanel.UpdateTabs();

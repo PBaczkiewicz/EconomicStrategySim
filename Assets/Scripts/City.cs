@@ -243,6 +243,10 @@ public class City : MonoBehaviour
 
     [SerializeField] TextMeshPro cityLabel;
 
+    public static List<City> AllCities()
+    {
+        return GameObject.FindObjectsOfType<City>().ToList();
+    }
     public enum CitySize
     {
         SmallTown,
