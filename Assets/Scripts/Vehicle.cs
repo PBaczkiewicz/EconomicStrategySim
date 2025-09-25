@@ -15,6 +15,7 @@ public class Vehicle : MonoBehaviour
 
     public float speed = 5f;
     private Vector3[] pathPoints;
+    private Route currentRoute;
     private int currentPoint = 0;
     public bool moving = false;
     //public float LengthOccupied = 0f; //d³ugoœæ pojazdu zajêta przez ³adunki
@@ -22,6 +23,9 @@ public class Vehicle : MonoBehaviour
 
     public UIVehicleList uiVehicleList;
     public UIVehiclePanelController uiVehiclePanel;
+
+    private DateTime departureTime;
+    private DateTime arrivalTime;
 
     [Header("Vehicle designation")]
     public string vehicleName = "Pojazd123";
@@ -155,8 +159,6 @@ public class Vehicle : MonoBehaviour
     //public UIOrders uiOrders;
     public void SetPath(City destinationCity)
     {
-
-
         if (moving)
         {
             Debug.Log("Pojazd jest ju¿ w ruchu!");

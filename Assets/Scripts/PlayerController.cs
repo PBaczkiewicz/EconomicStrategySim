@@ -130,6 +130,22 @@ public class PlayerController : MonoBehaviour
         {
             LocalizationManager.SetLanguage("PL");
         }
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            GameTimeManager.Instance.Pause();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            GameTimeManager.Instance.PlayNormal();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            GameTimeManager.Instance.Play2x();
+        }
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            GameTimeManager.Instance.Play4x();
+        }
     }
 
     public void UnselectCity()
@@ -172,18 +188,6 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Brak wybranego pojazdu!");
             return;
         }
-
-        // znajdŸ œcie¿kê od aktualnego miasta pojazdu do docelowego
-        //List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity);
-
-        //if (path == null || path.Count < 2)
-        //{
-        //    Debug.Log($"Brak œcie¿ki z {selectedVehicle.currentCity.CityName} do {destinationCity.CityName}!");
-        //    return;
-        //}
-
-
-        // uruchom jazdê po trasie
         selectedVehicle.SetPath(destinationCity);
     }
 

@@ -48,6 +48,7 @@ public class UICityPanel : MonoBehaviour
     public GameObject transportOrderButton;
     public GameObject vehicleButton;
     public GameObject cargoButton;
+    public UIVehicleList uiVehicleList;
 
     [Header("Left panel (Orders)")]
     public Transform orderListContent;
@@ -483,6 +484,7 @@ public class UICityPanel : MonoBehaviour
 
             buttonObj.GetComponent<Button>().onClick.AddListener(() => RightPanelToggle(v));
         }
+        uiVehicleList.GenerateList();
     }
     void UpdateVehicleDetails()
     {
@@ -577,13 +579,13 @@ public class UICityPanel : MonoBehaviour
     {
         foreach (Transform child in cityCargosToLoad)
         {
-           child.gameObject.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
+            child.gameObject.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
         }
     }
 
     void UpdatePlayerCargosSprite()
     {
-        foreach(Transform child in playerCargosToUnload)
+        foreach (Transform child in playerCargosToUnload)
         {
             child.gameObject.GetComponent<Image>().sprite = sM.Get(SpriteManager.SpriteId.WhiteBox);
         }
@@ -645,6 +647,8 @@ public class UICityPanel : MonoBehaviour
     void PlayerCargoClicked(Cargo cargo, GameObject button)
     {
         UpdatePlayerCargosSprite();
+        UpdateVehicleDetails();
+        if (cargo.vehicle != null) selectedVehicle = cargo.vehicle;
         if (SelectedPlayerCargo == cargo)
         {
             SelectedPlayerCargo = null;
@@ -666,6 +670,7 @@ public class UICityPanel : MonoBehaviour
         }
         UpdateCityCargos();
         UpdateVehicleDetails();
+        UpdateVehicleList();
     }
     void UnloadCargo()
     {
@@ -675,6 +680,7 @@ public class UICityPanel : MonoBehaviour
         }
         UpdatePlayerCargos();
         UpdateVehicleDetails();
+        UpdateVehicleList();
     }
 
     #endregion
