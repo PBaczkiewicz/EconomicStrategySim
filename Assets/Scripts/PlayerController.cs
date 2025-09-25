@@ -73,7 +73,7 @@ public class PlayerController : MonoBehaviour
             if (hit2D.collider != null && selectedVehicle.moving==false)
             {
                 City city = hit2D.collider?.GetComponent<City>();
-                List<City> path = Pathfinding.FindPath(selectedVehicle.currentCity, city);
+                List<Route> path = Pathfinding.FindPath(selectedVehicle.currentCity, city);
                 selectedVehicle.HighlightPath(path);
             }
         }

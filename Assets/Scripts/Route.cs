@@ -100,6 +100,7 @@ public class Route : MonoBehaviour
     {
         if (cities.Count > 1)
         {
+            if (lineRenderer.positionCount > 2)  return; 
             for (int i = 0; i < cities.Count; i++)
             {
                 if (cities[i] != null)

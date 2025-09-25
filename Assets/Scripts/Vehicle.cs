@@ -179,42 +179,55 @@ public class Vehicle : MonoBehaviour
             return;
         }
 
-        // zrób punkty trasy
-        pathPoints = path.Select(c => {
-            var pos = c.transform.position;
-            pos.z = -1;
-            return pos;
-        }).ToArray();
+        List<Vector3> fullPathPoints = new List<Vector3>();
+
+        City from = currentCity;
+
+        foreach (var route in path)
+        {
+            // sprawdzamy kierunek
+            GameObject nextCityObj = route.cities.FirstOrDefault(c => c != from.gameObject);
+            if (nextCityObj == null)
+            {
+                Debug.LogError($"Nie znaleziono miasta docelowego na trasie {route.name}");
+                return;
+            }
+
+            City to = nextCityObj.GetComponent<City>();
+
+            // pobieramy punkty z LineRenderer
+            Vector3[] routePoints = new Vector3[route.lineRenderer.positionCount];
+            route.lineRenderer.GetPositions(routePoints);
+
+            // ustaw Z
+            for (int i = 0; i < routePoints.Length; i++)
+            {
+                routePoints[i].z = -1;
+            }
+
+            // jeœli jedziemy "od koñca", odwróæ trasê
+            if (Vector3.Distance(from.transform.position, routePoints[0]) >
+                Vector3.Distance(from.transform.position, routePoints[routePoints.Length - 1]))
+            {
+                Array.Reverse(routePoints);
+            }
+
+            // jeœli to nie pierwszy odcinek – usuñ pierwszy punkt, ¿eby nie dublowaæ miasta
+            if (fullPathPoints.Count > 0)
+                routePoints = routePoints.Skip(1).ToArray();
+
+            fullPathPoints.AddRange(routePoints);
+
+            from = to; // przechodzimy do nastêpnego miasta
+        }
+
+        pathPoints = fullPathPoints.ToArray();
 
         currentPoint = 0;
         this.destinationCity = destinationCity;
         moving = true;
 
         Debug.Log($"Pojazd ruszy³ z {currentCity.cityName} do {destinationCity.cityName} ({path.Count} miast po drodze)");
-
-
-
-        //if (path == null || path.Count < 2)
-        //{
-        //    Debug.Log("Brak œcie¿ki!");
-        //    return;
-        //}
-
-        //Debug.Log($"Pojazd ruszy³ w trasê: {string.Join(" -> ", path.Select(c => c.cityName))}");
-
-
-
-        //pathPoints = new Vector3[path.Count];
-        //for (int i = 0; i < path.Count; i++)
-        //{
-        //    Vector3 pos = path[i].transform.position;
-        //    pos.z = -1;
-        //    pathPoints[i] = pos;
-        //}
-
-        //currentPoint = 0;
-        //destinationCity = path.Last();
-        //moving = true;
 
         this.transform.position = new Vector3(currentCity.transform.position.x, currentCity.transform.position.y, -1);
         if (!this.GetComponent<SpriteRenderer>().enabled)
@@ -267,7 +280,7 @@ public class Vehicle : MonoBehaviour
                 Debug.Log("Pojazd dotar³ do celu!");
             }
             // ustaw obrócenie
-            if(pathPoints.Count() <= currentPoint) return;
+            if (pathPoints.Count() <= currentPoint) return;
             Vector3 direction = pathPoints[currentPoint] - transform.position;
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
@@ -291,25 +304,15 @@ public class Vehicle : MonoBehaviour
     }
 
 
-    public void HighlightPath(List<City> path)
+    public void HighlightPath(List<Route> path)
     {
         foreach (Route route in GameObject.FindObjectsOfType<Route>())
             route.ResetLine();
 
-        if (path == null || path.Count < 2) return;
+        if (path == null) return;
 
-        // Podœwietl tylko te odcinki, które nale¿¹ do œcie¿ki
-        for (int i = 0; i < path.Count - 1; i++)
-        {
-            City from = path[i];
-            City to = path[i + 1];
-
-            Route r = from.connections.Find(x => x.cities.Contains(to.gameObject));
-            if (r != null)
-                r.HighlightLine(Color.white);
-        }
+        foreach (var r in path) r.HighlightLine(Color.white);
     }
-
 
 
     //Returns length occupied after loading cargo, if it returns -1, cargo cannot be loaded (height too small)
@@ -384,7 +387,7 @@ public class Vehicle : MonoBehaviour
         RigidTruck,
         ArticulatedTruck
     }
-    
+
 }
 
 [System.Serializable]

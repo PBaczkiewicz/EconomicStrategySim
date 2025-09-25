@@ -4,7 +4,7 @@ using UnityEngine;
 
 public static class Pathfinding
 {
-    public static List<City> FindPath(City start, City goal)
+    public static List<Route> FindPath(City start, City goal)
     {
 
         var dist = new Dictionary<City, int>();
@@ -23,7 +23,6 @@ public static class Pathfinding
 
         while (queue.Count > 0)
         {
-            // wybierz najbli¿sze miasto z kolejki
             City u = queue.OrderBy(c => dist[c]).First();
             queue.Remove(u);
 
@@ -37,6 +36,7 @@ public static class Pathfinding
                     City v = cityObj.GetComponent<City>();
                     int alt = dist[u] + route.distance;
 
+                    //Podmiana trasy jeœli jest krótsza ni¿ poprzednio sprawdzana
                     if (alt < dist[v])
                     {
                         dist[v] = alt;
@@ -47,16 +47,35 @@ public static class Pathfinding
         }
 
         // odtwórz œcie¿kê
-        var path = new List<City>();
+        var path = new List<Route>();
         City current = goal;
-        while (current != null)
-        {
-            path.Insert(0, current);
-            current = prev[current];
-        }
 
-        if (path.Count == 0 || path[0] != start)
-            return null; // brak œcie¿ki
+        while (prev[current] != null)
+        {
+            City from = prev[current];
+            City to = current;
+
+            Route connectingRoute = from.connections.FirstOrDefault(r => r.cities.Contains(to.gameObject));
+
+            if (connectingRoute == null)
+            {
+                Debug.LogError($"Brak trasy ³¹cz¹cej {from.CityName} i {to.CityName}");
+                return null;
+
+
+            }
+
+            path.Insert(0, connectingRoute);
+            current = from;
+        }
+        //while (current != null)
+        //{
+        //    path.Insert(0, current);
+        //    current = prev[current];
+        //}
+
+        if (path.Count == 0 || path.First().cities.Contains(start.gameObject) == false)
+            return null;
 
         return path;
     }
