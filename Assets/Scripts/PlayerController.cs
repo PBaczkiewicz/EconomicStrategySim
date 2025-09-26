@@ -188,7 +188,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Brak wybranego pojazdu!");
             return;
         }
-        selectedVehicle.SetPath(destinationCity);
+        selectedVehicle.SetPath(Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity), selectedVehicle.currentCity);
     }
 
 

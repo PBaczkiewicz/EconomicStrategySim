@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,42 +11,49 @@ public class Vehicle : MonoBehaviour
     public City destinationCity;
     public Player owner;
 
-    public Queue<City> cityQueue = new Queue<City>(); //TO DO - zaimplementowaæ kolejkowanie podró¿y
+    public Queue<City> cityQueue = new Queue<City>(); //TO DO - zaimplementowaÄ‡ kolejkowanie podrÃ³Å¼y
 
     public float speed = 5f;
-    private Vector3[] pathPoints;
-    private Route currentRoute;
-    private int currentPoint = 0;
     public bool moving = false;
-    //public float LengthOccupied = 0f; //d³ugoœæ pojazdu zajêta przez ³adunki
-    public List<Cargo> cargos = new List<Cargo>(); // lista ³adunków, które pojazd przewiozi
+    public bool Moving
+    {
+        get
+        {
+            return moving;
+        }
+        set
+        {
+            moving = value;
+            if (moving) this.GetComponent<SpriteRenderer>().enabled = true;
+            else this.GetComponent<SpriteRenderer>().enabled = false;
+        }
+    }
+    //public float LengthOccupied = 0f; //dÅ‚ugoÅ›Ä‡ pojazdu zajÄ™ta przez Å‚adunki
+    public List<Cargo> cargos = new List<Cargo>(); // lista Å‚adunkÃ³w, ktÃ³re pojazd przewiozi
 
     public UIVehicleList uiVehicleList;
     public UIVehiclePanelController uiVehiclePanel;
-
-    private DateTime departureTime;
-    private DateTime arrivalTime;
 
     [Header("Vehicle designation")]
     public string vehicleName = "Pojazd123";
     public VehicleType type;
 
     [Header("Load bay dimensions")]
-    public float length = 4f; // d³ugoœæ pojazdu w metrach
-    public float width = 2.45f; // szerokoœæ pojazdu w metrach
-    public float height = 2.6f; // wysokoœæ pojazdu w metrach
-    public float maxLoadWeight = 10000f; // maksymalna ³adownoœæ w kg
+    public float length = 4f; // dÅ‚ugoÅ›Ä‡ pojazdu w metrach
+    public float width = 2.45f; // szerokoÅ›Ä‡ pojazdu w metrach
+    public float height = 2.6f; // wysokoÅ›Ä‡ pojazdu w metrach
+    public float maxLoadWeight = 10000f; // maksymalna Å‚adownoÅ›Ä‡ w kg
 
 
-    //public float emptyWeight = 3000f; // waga pojazdu bez ³adunku w kg
+    //public float emptyWeight = 3000f; // waga pojazdu bez Å‚adunku w kg
 
     [Header("Vehicle characteristics")]
     public float baseFuelUsage = 22f; // spalanie na 100km
     public int mileage = 200000; // przebieg w km
     public int maximumSpeed = 90;
-    public float failureIncreasePerKm = 0.05f; // wzrost awaryjnoœci na 1000km
+    public float failureIncreasePerKm = 0.05f; // wzrost awaryjnoÅ›ci na 1000km
 
-    public float maximumFuelTank = 200f; // pojemnoœæ zbiornika paliwa
+    public float maximumFuelTank = 200f; // pojemnoÅ›Ä‡ zbiornika paliwa
     public float baseFailureRate = 1f;
 
     [Header("Vehicle stats")]
@@ -103,7 +110,14 @@ public class Vehicle : MonoBehaviour
         }
     }
 
-
+    [Header("Transit time")]
+    private Route currentRoute;
+    private Vector3[] routePoints;
+    private float progress = 0f; // 0 = start, 1 = koniec
+    private float travelTimeSeconds; // ile sekund gry trwa przejazd
+    private City startCity, endCity;
+    private Queue<Route> remainingRoutes = new Queue<Route>();
+    private City nextCity;
     private void Awake()
     {
         InitializeParts();
@@ -118,7 +132,7 @@ public class Vehicle : MonoBehaviour
             vehicle = this,
             sourceCity = currentCity,
             destinationCity = currentCity,
-            cargoNameKey = "Testowy ³adunek",
+            cargoNameKey = "Testowy Å‚adunek",
             amount = 6,
             packageSize = new(0.8f, 1.2f, 1f),
             loadingTime = 1f,
@@ -157,91 +171,59 @@ public class Vehicle : MonoBehaviour
     }
 
     //public UIOrders uiOrders;
-    public void SetPath(City destinationCity)
+    public void SetPath(List<Route> path, City startCity)
     {
-        if (moving)
-        {
-            Debug.Log("Pojazd jest ju¿ w ruchu!");
-            return;
-        }
+        remainingRoutes.Clear();
+        foreach (var r in path) remainingRoutes.Enqueue(r);
 
-        if (destinationCity == currentCity)
-        {
-            Debug.Log("Pojazd ju¿ jest w tym mieœcie!");
-            return;
-        }
-
-        var path = Pathfinding.FindPath(currentCity, destinationCity);
-
-        if (path == null)
-        {
-            Debug.Log($"Brak trasy z {currentCity.cityName} do {destinationCity.cityName}");
-            return;
-        }
-
-        List<Vector3> fullPathPoints = new List<Vector3>();
-
-        City from = currentCity;
-
-        foreach (var route in path)
-        {
-            // sprawdzamy kierunek
-            GameObject nextCityObj = route.cities.FirstOrDefault(c => c != from.gameObject);
-            if (nextCityObj == null)
-            {
-                Debug.LogError($"Nie znaleziono miasta docelowego na trasie {route.name}");
-                return;
-            }
-
-            City to = nextCityObj.GetComponent<City>();
-
-            // pobieramy punkty z LineRenderer
-            Vector3[] routePoints = new Vector3[route.lineRenderer.positionCount];
-            route.lineRenderer.GetPositions(routePoints);
-
-            // ustaw Z
-            for (int i = 0; i < routePoints.Length; i++)
-            {
-                routePoints[i].z = -1;
-            }
-
-            // jeœli jedziemy "od koñca", odwróæ trasê
-            if (Vector3.Distance(from.transform.position, routePoints[0]) >
-                Vector3.Distance(from.transform.position, routePoints[routePoints.Length - 1]))
-            {
-                Array.Reverse(routePoints);
-            }
-
-            // jeœli to nie pierwszy odcinek – usuñ pierwszy punkt, ¿eby nie dublowaæ miasta
-            if (fullPathPoints.Count > 0)
-                routePoints = routePoints.Skip(1).ToArray();
-
-            fullPathPoints.AddRange(routePoints);
-
-            from = to; // przechodzimy do nastêpnego miasta
-        }
-
-        pathPoints = fullPathPoints.ToArray();
-
-        currentPoint = 0;
-        this.destinationCity = destinationCity;
-        moving = true;
-
-        Debug.Log($"Pojazd ruszy³ z {currentCity.cityName} do {destinationCity.cityName} ({path.Count} miast po drodze)");
-
-        this.transform.position = new Vector3(currentCity.transform.position.x, currentCity.transform.position.y, -1);
-        if (!this.GetComponent<SpriteRenderer>().enabled)
-            this.GetComponent<SpriteRenderer>().enabled = true;
-
-        uiVehicleList.GenerateList();
-        uiVehiclePanel.UpdateTabs();
-
-        // ustaw obrócenie
-        Vector3 direction = pathPoints[currentPoint] - transform.position;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
+        currentCity = startCity;
+        StartNextRoute();
     }
 
+    private void StartNextRoute()
+    {
+        if (remainingRoutes.Count == 0)
+        {
+            Moving = false;
+            Debug.Log("Pojazd dotarÅ‚ do koÅ„cowego miasta.");
+            return;
+
+        }
+        Moving = true;
+        currentRoute = remainingRoutes.Dequeue();
+
+        // wybierz poczÄ…tek/koniec w zaleÅ¼noÅ›ci od tego, gdzie jesteÅ›my
+        if (Vector3.Distance(currentCity.transform.position,
+                             currentRoute.cities[0].transform.position) < 0.1f)
+        {
+            nextCity = currentRoute.cities[1].GetComponent<City>();
+        }
+        else
+        {
+            nextCity = currentRoute.cities[0].GetComponent<City>();
+        }
+
+        // pobierz punkty LineRenderer
+        routePoints = new Vector3[currentRoute.lineRenderer.positionCount];
+        currentRoute.lineRenderer.GetPositions(routePoints);
+        for (int i = 0; i < routePoints.Length; i++) routePoints[i].z = -1;
+
+        // dopasuj kierunek jazdy
+        if (Vector3.Distance(currentCity.transform.position, routePoints[0]) >
+            Vector3.Distance(currentCity.transform.position, routePoints[^1]))
+        {
+            Array.Reverse(routePoints);
+        }
+
+        transform.position = routePoints[0];
+
+        // policz czas przejazdu tylko dla tego odcinka
+        float travelTimeHours = currentRoute.distance / currentSpeed;
+        travelTimeSeconds = travelTimeHours * 3600f;
+        progress = 0f;
+        uiVehiclePanel.UpdateTabs();
+        Debug.Log($"Start trasy {currentCity.cityName} â†’ {nextCity.cityName}, {currentRoute.distance} km");
+    }
     bool CheckRoutes(City destinationCity)
     {
         if (currentCity != null)
@@ -261,30 +243,35 @@ public class Vehicle : MonoBehaviour
 
     void Update()
     {
-        if (!moving || pathPoints == null || currentPoint >= pathPoints.Length) return;
+        if (currentRoute == null) return;
 
-        // poruszanie siê do punktu docelowego
-        transform.position = Vector3.MoveTowards(transform.position, pathPoints[currentPoint], speed * Time.deltaTime);
+        // aktualizuj progress w oparciu o czas gry
+        progress += GameTimeManager.Instance.GameDeltaTime / travelTimeSeconds;
+        progress = Mathf.Clamp01(progress);
 
-        // sprawdzenie czy dotar³ do punktu
-        if (Vector3.Distance(transform.position, pathPoints[currentPoint]) < 0.01f)
+        // przesuÅ„ pojazd po LineRenderer
+        Vector3 newPos = GetPointOnLine(progress);
+        Vector3 dir = (newPos - transform.position).normalized;
+        transform.position = newPos;
+
+        // obrÃ³t pojazdu
+        if (dir != Vector3.zero)
         {
-
-
-            currentPoint++;
-            if (currentPoint >= pathPoints.Length)
-            {
-                currentCity = destinationCity; // aktualizacja bie¿¹cego miasta
-                moving = false; // koniec trasy
-                OnDestinationArriving();
-                Debug.Log("Pojazd dotar³ do celu!");
-            }
-            // ustaw obrócenie
-            if (pathPoints.Count() <= currentPoint) return;
-            Vector3 direction = pathPoints[currentPoint] - transform.position;
-            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-            transform.rotation = Quaternion.Euler(new Vector3(0, 0, angle - 180f));
+            float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
+            transform.rotation = Quaternion.Euler(0, 0, angle - 180f);
         }
+
+        // jeÅ›li dotarÅ‚ do koÅ„ca tego odcinka
+        if (progress >= 1f)
+        {
+            currentCity = nextCity;
+            currentRoute = null;
+
+            Debug.Log($"Pojazd dotarÅ‚ do miasta {currentCity.cityName}");
+
+            StartNextRoute();
+        }
+
     }
 
     void OnDestinationArriving()
@@ -299,7 +286,7 @@ public class Vehicle : MonoBehaviour
         }
         else
         {
-            destinationCity = cityQueue.Dequeue(); //kolejkowanie podró¿y
+            destinationCity = cityQueue.Dequeue(); //kolejkowanie podrÃ³Å¼y
         }
     }
 
@@ -313,7 +300,38 @@ public class Vehicle : MonoBehaviour
 
         foreach (var r in path) r.HighlightLine(Color.white);
     }
+    private Vector3 GetPointOnLine(float t)
+    {
+        float totalLength = 0f;
+        float[] segLengths = new float[routePoints.Length - 1];
+        for (int i = 0; i < segLengths.Length; i++)
+        {
+            segLengths[i] = Vector3.Distance(routePoints[i], routePoints[i + 1]);
+            totalLength += segLengths[i];
+        }
 
+        float targetDist = t * totalLength;
+        float traveled = 0f;
+
+        for (int i = 0; i < segLengths.Length; i++)
+        {
+            if (traveled + segLengths[i] >= targetDist)
+            {
+                float localT = (targetDist - traveled) / segLengths[i];
+                return Vector3.Lerp(routePoints[i], routePoints[i + 1], localT);
+            }
+            traveled += segLengths[i];
+        }
+
+        return routePoints[^1];
+    }
+
+    public void CancelJourney()
+    {
+        remainingRoutes.Clear();
+        currentRoute = null;
+        Debug.Log($"PodrÃ³Å¼ anulowana, pojazd zatrzymuje siÄ™ w {currentCity.cityName}");
+    }
 
     //Returns length occupied after loading cargo, if it returns -1, cargo cannot be loaded (height too small)
     public float CheckCargoSizeRequired(Cargo cargo)
@@ -364,13 +382,13 @@ public class Vehicle : MonoBehaviour
             cargos.Add(cargo);
             cargo.vehicle = this;
             //cargo.sourceCity.cityCargos.Remove(cargo);
-            Debug.Log($"{vehicleName} za³adowa³ {cargo.cargoNameKey} w {currentCity.cityName}");
+            Debug.Log($"{vehicleName} zaÅ‚adowaÅ‚ {cargo.cargoNameKey} w {currentCity.cityName}");
             uiVehicleList.GenerateList();
             uiVehiclePanel.UpdateTabs();
         }
         else
         {
-            Debug.Log($"Nie mo¿na za³adowaæ ³adunku {cargo.cargoNameKey} do pojazdu {vehicleName}, brak miejsca lub przekroczona ³adownoœæ");
+            Debug.Log($"Nie moÅ¼na zaÅ‚adowaÄ‡ Å‚adunku {cargo.cargoNameKey} do pojazdu {vehicleName}, brak miejsca lub przekroczona Å‚adownoÅ›Ä‡");
         }
     }
 
@@ -378,7 +396,7 @@ public class Vehicle : MonoBehaviour
     {
         cargo.delivered = true;
         cargos.Remove(cargo);
-        Debug.Log($"Roz³adowano towar {cargo.cargoNameKey}");
+        Debug.Log($"RozÅ‚adowano towar {cargo.cargoNameKey}");
     }
 
     public enum VehicleType
