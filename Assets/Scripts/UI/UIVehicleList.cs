@@ -10,13 +10,15 @@ public class UIVehicleList : MonoBehaviour
 
     public PlayerController playerController;
     public GameObject vehicleButtonPrefab;
-    public Transform listParent;    
+    public Transform listParent;   
+    public static UIVehicleList Instance;
 
 
     // Start is called before the first frame update
     void Start()
     {
         GenerateList();
+        Instance = this;
     }
 
     public void GenerateList()

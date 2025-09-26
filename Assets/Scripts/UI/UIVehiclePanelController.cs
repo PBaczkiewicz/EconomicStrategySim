@@ -137,7 +137,7 @@ public class UIVehiclePanelController : MonoBehaviour
         vehicleStateText.text += currentVehicle.cargos.Count > 0 ? LocalizationManager.GetText("loadedText") + $" ({currentVehicle.GetVehicleFullness}%)" : LocalizationManager.GetText("emptyVehicleText");
 
         currentCityText.text = $"{LocalizationManager.GetText("selectedVehicleLocationText")}:\n";
-        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : (LocalizationManager.GetText("inTransitText") + $" {currentVehicle.currentCity.cityName} - {currentVehicle.destinationCity?.cityName ?? ""}");
+        currentCityText.text += currentVehicle.moving == false ? currentVehicle.currentCity.cityName : (LocalizationManager.GetText("inTransitText") + $" {currentVehicle.currentCity.cityName} - {currentVehicle.nextCity?.cityName ?? ""}");
 
         //Info tab
 

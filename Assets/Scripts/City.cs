@@ -318,7 +318,19 @@ public class City : MonoBehaviour
         orders.Clear();
         AddOrder(TestTransportOrder("Towar 1"));
         AddOrder(TestTransportOrder("Towar 2"));
+        RandomizeResources();
+    }
 
+    //TO DO delete after testing
+    void RandomizeResources()
+    {
+        currentResourceBuildingMaterials = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceElectronics = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceFood = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceFuel = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceLuxuryGoods = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceMedicines = UnityEngine.Random.Range(0.1f, 1.5f);
+        currentResourceResources = UnityEngine.Random.Range(0.1f, 1.5f);
     }
 
 

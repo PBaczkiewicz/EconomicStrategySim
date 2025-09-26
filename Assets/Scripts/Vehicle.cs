@@ -8,9 +8,9 @@ using static Malfunction;
 public class Vehicle : MonoBehaviour
 {
     public City currentCity;
-    public City destinationCity;
+    public City nextCity;
+    public City finalDestinationCity;
     public Player owner;
-
     public Queue<City> cityQueue = new Queue<City>(); //TO DO - zaimplementować kolejkowanie podróży
 
     public float speed = 5f;
@@ -117,7 +117,7 @@ public class Vehicle : MonoBehaviour
     private float travelTimeSeconds; // ile sekund gry trwa przejazd
     private City startCity, endCity;
     private Queue<Route> remainingRoutes = new Queue<Route>();
-    private City nextCity;
+    //public City nextCity;
     private void Awake()
     {
         InitializeParts();
@@ -171,12 +171,19 @@ public class Vehicle : MonoBehaviour
     }
 
     //public UIOrders uiOrders;
-    public void SetPath(List<Route> path, City startCity)
+    public void SetPath(List<Route> path, City startCity, City destinationCity)
     {
+        if(moving)
+        {
+            Debug.Log("Pojazd jest w trasie, nie można ustawić nowej trasy");
+            return;
+        }
+        finalDestinationCity = destinationCity;
         remainingRoutes.Clear();
         foreach (var r in path) remainingRoutes.Enqueue(r);
 
         currentCity = startCity;
+
         StartNextRoute();
     }
 
@@ -185,6 +192,8 @@ public class Vehicle : MonoBehaviour
         if (remainingRoutes.Count == 0)
         {
             Moving = false;
+            finalDestinationCity = null;
+            UIVehicleList.Instance.GenerateList();
             Debug.Log("Pojazd dotarł do końcowego miasta.");
             return;
 
@@ -224,22 +233,6 @@ public class Vehicle : MonoBehaviour
         uiVehiclePanel.UpdateTabs();
         Debug.Log($"Start trasy {currentCity.cityName} → {nextCity.cityName}, {currentRoute.distance} km");
     }
-    bool CheckRoutes(City destinationCity)
-    {
-        if (currentCity != null)
-        {
-
-
-            foreach (Route x in currentCity.connections)
-            {
-                if (x.cities.Contains(destinationCity.gameObject))
-                {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
 
     void Update()
     {
@@ -267,10 +260,11 @@ public class Vehicle : MonoBehaviour
             UpdateVehicle(currentRoute);
             currentCity = nextCity;
             currentRoute = null;
-
             Debug.Log($"Pojazd dotarł do miasta {currentCity.cityName}");
 
             StartNextRoute();
+
+            UIVehicleList.Instance.GenerateList();
         }
 
     }
@@ -280,23 +274,6 @@ public class Vehicle : MonoBehaviour
         currentFuel-= (route.distance / 100) * currentFuelUsage;
         foreach(var m in malfunctions) m.MalfunctionProgress();
     }
-
-    void OnDestinationArriving()
-    {
-        uiVehicleList.GenerateList();
-        if (cityQueue.Count == 0 || cityQueue == null)
-        {
-            //uiOrders.ShowOrders(destinationCity);
-            this.GetComponent<SpriteRenderer>().enabled = false;
-            destinationCity = null;
-            uiVehiclePanel.UpdateTabs();
-        }
-        else
-        {
-            destinationCity = cityQueue.Dequeue(); //kolejkowanie podróży
-        }
-    }
-
 
     public void HighlightPath(List<Route> path)
     {

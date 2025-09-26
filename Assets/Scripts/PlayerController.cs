@@ -13,7 +13,7 @@ public class PlayerController : MonoBehaviour
     public Vehicle selectedVehicle;
     public City selectedCity;
     [Header("UI Scripts")]
-    public UIVehicleList vehicleListUI;
+    public UIVehicleList uiVehicleList;
     public UIOrders uiOrders;
     public UIVehiclePanelController uiVehiclePanelController;
     public UICityPanel uiCityPanel;
@@ -188,7 +188,9 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Brak wybranego pojazdu!");
             return;
         }
-        selectedVehicle.SetPath(Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity), selectedVehicle.currentCity);
+
+        selectedVehicle.SetPath(Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity), selectedVehicle.currentCity, destinationCity);
+        UIVehicleList.Instance.GenerateList();
     }
 
 
