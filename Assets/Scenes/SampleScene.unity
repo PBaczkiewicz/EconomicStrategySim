@@ -810,6 +810,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 41994022}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &43900163 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 22005187}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &44270479 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 37207049}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &61830866
 Material:
   serializedVersion: 8
@@ -899,33 +921,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 76107219}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: "Bansk\xE1"
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2028592914}
+      objectReference: {fileID: 2082206720}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1920014705}
+      objectReference: {fileID: 1872515998}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1788252243}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 594556389}
+      objectReference: {fileID: 201462947}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
-      objectReference: {fileID: 295208863}
+      objectReference: {fileID: 1871186709}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[5]
       value: 
@@ -1173,6 +1199,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Leipzig
       objectReference: {fileID: 0}
@@ -1186,7 +1216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: resourceFuelProduction
@@ -1195,9 +1225,21 @@ PrefabInstance:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1125402454}
+      objectReference: {fileID: 1612449057}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
+      value: 
+      objectReference: {fileID: 2072866672}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[2]
+      value: 
+      objectReference: {fileID: 1336342762}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[3]
+      value: 
+      objectReference: {fileID: 1125402454}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[4]
       value: 
       objectReference: {fileID: 1189656994}
     - target: {fileID: 4373928543209488406, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
@@ -2282,6 +2324,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 227018904}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Ostrava
       objectReference: {fileID: 0}
@@ -2295,7 +2341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: resourceFuelProduction
@@ -2304,15 +2350,15 @@ PrefabInstance:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1345408111}
+      objectReference: {fileID: 201462947}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1679579681}
+      objectReference: {fileID: 2028592914}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1119544647}
+      objectReference: {fileID: 594556389}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -2395,21 +2441,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Cologne
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2141464931}
+      objectReference: {fileID: 1486191843}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1478078991}
+      objectReference: {fileID: 2137915896}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -4275,25 +4325,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Hamburg
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2098450263}
+      objectReference: {fileID: 2042611300}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1872515998}
+      objectReference: {fileID: 1672357479}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 541374849}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -4577,21 +4631,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: "L\xFCbeck"
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2098450263}
+      objectReference: {fileID: 348551489}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1872515998}
+      objectReference: {fileID: 1672357479}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -5539,29 +5597,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Regensburg
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 348551489}
+      objectReference: {fileID: 1504705013}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1672357479}
+      objectReference: {fileID: 1179165779}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 541374849}
+      objectReference: {fileID: 1500698321}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 132916171}
+      objectReference: {fileID: 2124209872}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
@@ -5937,25 +5999,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 227018904}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Pilsen
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1345408111}
+      objectReference: {fileID: 1504705013}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1855951007}
+      objectReference: {fileID: 1824113360}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1432024161}
+      objectReference: {fileID: 1881705650}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -7103,6 +7169,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 544475632}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &544475635 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 544475632}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &554051564
 Material:
   serializedVersion: 8
@@ -7979,21 +8056,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 76107219}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: "Ko\u0161ice"
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2028592914}
+      objectReference: {fileID: 2098450263}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1146507180}
+      objectReference: {fileID: 1872515998}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -8830,6 +8911,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 749708367}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &749708370 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 749708367}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &765449029
 GameObject:
   m_ObjectHideFlags: 0
@@ -9203,21 +9295,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Dusseldorf
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 108373506}
+      objectReference: {fileID: 2137915896}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 2092264898}
+      objectReference: {fileID: 2134108352}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -9812,6 +9908,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 823713473}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &823713476 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 823713473}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &827728235
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9821,29 +9928,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 884604698}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Linz
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1336342762}
+      objectReference: {fileID: 544475635}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 775256046}
+      objectReference: {fileID: 1183995322}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 214466790}
+      objectReference: {fileID: 1870351116}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 1544578437}
+      objectReference: {fileID: 1179165779}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
@@ -10296,6 +10407,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 833362207}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &833362210 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 833362207}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &854550185
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10398,29 +10520,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 227018904}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Brno
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1788252243}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 594556389}
+      objectReference: {fileID: 1011852742}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 295208863}
+      objectReference: {fileID: 2028592914}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 1006574752}
+      objectReference: {fileID: 1920014705}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
@@ -10644,6 +10770,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Magdeburg
       objectReference: {fileID: 0}
@@ -10657,7 +10787,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: resourceFuelProduction
@@ -10666,9 +10796,13 @@ PrefabInstance:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 796214861}
+      objectReference: {fileID: 1110775037}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
+      value: 
+      objectReference: {fileID: 796214861}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[2]
       value: 
       objectReference: {fileID: 1189656994}
     - target: {fileID: 4373928543209488406, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
@@ -11143,25 +11277,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Stuttgart
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1418974077}
+      objectReference: {fileID: 1252014078}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1381611350}
+      objectReference: {fileID: 1228847723}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 166601404}
+      objectReference: {fileID: 1584841839}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -11656,25 +11794,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Hanover
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2098450263}
+      objectReference: {fileID: 44270479}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1872515998}
+      objectReference: {fileID: 1110775037}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 749708370}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -12115,6 +12257,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1002377941}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1002377944 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1002377941}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1006574750
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13533,6 +13686,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1110775034}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1110775037 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1110775034}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1119544645
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14172,29 +14336,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Dresden
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2069868706}
+      objectReference: {fileID: 1878956395}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1345408111}
+      objectReference: {fileID: 108373506}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 129884360}
+      objectReference: {fileID: 2092264898}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 2141464931}
+      objectReference: {fileID: 1336342762}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
@@ -14449,11 +14617,33 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &1179165779 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 223914371}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1183233947 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9144405482807824834, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
   m_PrefabInstance: {fileID: 1726907806}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1183995322 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 260787838}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1186749817 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4672417741712708588, guid: efa6fbffc06afd043b3d4e1208908a19, type: 3}
@@ -14560,33 +14750,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 227018904}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Prague
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1345408111}
+      objectReference: {fileID: 1183995322}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1855951007}
+      objectReference: {fileID: 1146507180}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1432024161}
+      objectReference: {fileID: 1920014705}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 1044599632}
+      objectReference: {fileID: 1881705650}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
-      objectReference: {fileID: 1725753995}
+      objectReference: {fileID: 108373506}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[5]
       value: 
@@ -15114,6 +15308,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1219071009}
   m_CullTransparentMesh: 1
+--- !u!114 &1228847723 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 619018856}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1252014078 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1039999094}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1268992667
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15729,25 +15945,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Bielefeld
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 201462947}
+      objectReference: {fileID: 1992634303}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 2028592914}
+      objectReference: {fileID: 1555673716}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 44270479}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -17432,6 +17652,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1486191840}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1486191843 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1486191840}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1492445484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17891,6 +18122,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1500698318}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1500698321 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1500698318}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1500997339
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17900,25 +18142,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Munich
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 796214861}
+      objectReference: {fileID: 1252014078}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1189656994}
+      objectReference: {fileID: 1870351116}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 1500698321}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -18335,6 +18581,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1504705010}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1504705013 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1504705010}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1514166613
 Material:
   serializedVersion: 8
@@ -19043,6 +19300,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Berlin
       objectReference: {fileID: 0}
@@ -19056,7 +19317,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 3
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: resourceFuelProduction
@@ -19065,15 +19326,35 @@ PrefabInstance:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 796214861}
+      objectReference: {fileID: 1878956395}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1125402454}
+      objectReference: {fileID: 43900163}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
+      objectReference: {fileID: 541374849}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[3]
+      value: 
+      objectReference: {fileID: 132916171}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[4]
+      value: 
+      objectReference: {fileID: 1418974077}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[5]
+      value: 
+      objectReference: {fileID: 796214861}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[6]
+      value: 
       objectReference: {fileID: 1432024161}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: connections.Array.data[7]
+      value: 
+      objectReference: {fileID: 1125402454}
     - target: {fileID: 4373928543209488406, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: uiOrders
       value: 
@@ -19183,6 +19464,17 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &1555673716 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1066541256}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1560598916
 Material:
   serializedVersion: 8
@@ -19431,6 +19723,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1584841839 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1294469242}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1594668298 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
@@ -19637,6 +19940,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1612449054}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1612449057 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1612449054}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1639411284
 Material:
   serializedVersion: 8
@@ -20588,21 +20902,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 76107219}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Bratislava
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2028592914}
+      objectReference: {fileID: 1871186709}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1920014705}
+      objectReference: {fileID: 1644541391}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -21625,25 +21943,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Rostock
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 348551489}
+      objectReference: {fileID: 1002377944}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1672357479}
+      objectReference: {fileID: 348551489}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 541374849}
+      objectReference: {fileID: 132916171}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -22377,21 +22699,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Mannheim
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 796214861}
+      objectReference: {fileID: 1584841839}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1189656994}
+      objectReference: {fileID: 1815367533}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -22670,6 +22996,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6060925707077768045, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
   m_PrefabInstance: {fileID: 1810762908}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1815367533 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 570309000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1821370388
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22679,21 +23016,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Bremen
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 749708370}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1871186709}
+      objectReference: {fileID: 2042611300}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -23114,6 +23455,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1824113357}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1824113360 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1824113357}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1830397534
 Material:
   serializedVersion: 8
@@ -23429,6 +23781,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 1870351113}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1870351116 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1870351113}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1871186707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23792,25 +24155,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Kassel
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2141464931}
+      objectReference: {fileID: 1612449057}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 594556389}
+      objectReference: {fileID: 823713476}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1268992669}
+      objectReference: {fileID: 1555673716}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -24125,6 +24492,17 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &1878956395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1089419679}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1880870651
 Material:
   serializedVersion: 8
@@ -24359,21 +24737,25 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Dortmund
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 108373506}
+      objectReference: {fileID: 2134108352}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 2092264898}
+      objectReference: {fileID: 1992634303}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
@@ -25595,29 +25977,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Frankfurt am Main
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2098450263}
+      objectReference: {fileID: 833362210}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1872515998}
+      objectReference: {fileID: 823713476}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 1815367533}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 201462947}
+      objectReference: {fileID: 1486191843}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
@@ -25888,6 +26274,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6060925707077768045, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
   m_PrefabInstance: {fileID: 1986778046}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1992634303 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1087378015}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &1992750702
 Material:
   serializedVersion: 8
@@ -26618,6 +27015,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 2042611297}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2042611300 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 2042611297}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2046014384
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26627,33 +27035,37 @@ PrefabInstance:
     m_TransformParent: {fileID: 765449030}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Nuremberg
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2098450263}
+      objectReference: {fileID: 1824113360}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1872515998}
+      objectReference: {fileID: 2124209872}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1788252243}
+      objectReference: {fileID: 1228847723}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
-      objectReference: {fileID: 201462947}
+      objectReference: {fileID: 2072866672}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[4]
       value: 
-      objectReference: {fileID: 1871186709}
+      objectReference: {fileID: 833362210}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[5]
       value: 
@@ -27468,6 +27880,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 2072866669}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2072866672 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 2072866669}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2080147272 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 9144405482807824834, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
@@ -27647,6 +28070,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 2082206717}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2082206720 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 2082206717}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2083018644
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -27656,25 +28090,29 @@ PrefabInstance:
     m_TransformParent: {fileID: 884604698}
     m_Modifications:
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
+      propertyPath: country
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: cityName
       value: Vienna
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.size
-      value: 0
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[0]
       value: 
-      objectReference: {fileID: 2028592914}
+      objectReference: {fileID: 544475635}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[1]
       value: 
-      objectReference: {fileID: 1146507180}
+      objectReference: {fileID: 1644541391}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[2]
       value: 
-      objectReference: {fileID: 1920014705}
+      objectReference: {fileID: 1011852742}
     - target: {fileID: -8944869303175071820, guid: 733868b0490446a49880ef4a6b37f6cf, type: 3}
       propertyPath: connections.Array.data[3]
       value: 
@@ -28344,6 +28782,17 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &2124209872 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 1903147267}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!21 &2125101373
 Material:
   serializedVersion: 8
@@ -28424,6 +28873,17 @@ Material:
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
+--- !u!114 &2134108352 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 41994022}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2137915893
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -28546,6 +29006,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6553411819763244287, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
   m_PrefabInstance: {fileID: 2137915893}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2137915896 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6110787829731499932, guid: 6f92807fea6b16640826316e1e6bfde4, type: 3}
+  m_PrefabInstance: {fileID: 2137915893}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 075969f1841b4c6438b62e34b459e83e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2141464929
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -29086,7 +29557,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6554096338193140207, guid: efa6fbffc06afd043b3d4e1208908a19, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 169.99995
+      value: 169.99992
       objectReference: {fileID: 0}
     - target: {fileID: 6579471742318695755, guid: efa6fbffc06afd043b3d4e1208908a19, type: 3}
       propertyPath: m_Value

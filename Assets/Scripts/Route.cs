@@ -33,6 +33,7 @@ public class Route : MonoBehaviour
         RandomizeLength();
     }
 
+    //TO DO usun¹æ po testach i ustawieniu d³ugoœci
     void RandomizeLength()
     {
         distance = Random.Range(1, 500); // przyk³adowa losowa odleg³oœæ

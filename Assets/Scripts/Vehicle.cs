@@ -264,6 +264,7 @@ public class Vehicle : MonoBehaviour
         // jeśli dotarł do końca tego odcinka
         if (progress >= 1f)
         {
+            UpdateVehicle(currentRoute);
             currentCity = nextCity;
             currentRoute = null;
 
@@ -272,6 +273,12 @@ public class Vehicle : MonoBehaviour
             StartNextRoute();
         }
 
+    }
+    void UpdateVehicle(Route route)
+    {
+        mileage+=route.distance;
+        currentFuel-= (route.distance / 100) * currentFuelUsage;
+        foreach(var m in malfunctions) m.MalfunctionProgress();
     }
 
     void OnDestinationArriving()
