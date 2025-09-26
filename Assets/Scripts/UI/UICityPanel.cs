@@ -163,6 +163,10 @@ public class UICityPanel : MonoBehaviour
         this.city = city;
         DefaultPanel();
         UpdateTabs();
+        selectedVehicle = null;
+        selectedCargo = null;
+        selectedPlayerCargo = null;
+        selectedOrder = null;
         gameObject.SetActive(true);
     }
 
@@ -345,7 +349,7 @@ public class UICityPanel : MonoBehaviour
         }
         else
         {
-            foreach (TransportOrder o in player.transportOrders.Where(x => x.GetDestinationCities.Contains(city.cityName)))
+            foreach (TransportOrder o in player.transportOrders.Where(x => x.GetDestinationCities.Contains(city.cityName)||x.GetSourceCities.Contains(city.cityName)))
             {
                 GameObject buttonObj = Instantiate(transportOrderButton, orderListContent);
                 var ob = buttonObj.GetComponent<TripleTextButton>();
@@ -413,8 +417,10 @@ public class UICityPanel : MonoBehaviour
     {
         TransportOrderManager.CreateOrder(selectedOrder, city.country, DateTime.Now);
         player.transportOrders.Add(selectedOrder);
+        selectedOrder.player = player;
         selectedOrder = null;
         UpdateOrderList();
+        UpdateCityCargos();
     }
     #endregion
     #region Right tab (vehicles)
@@ -473,7 +479,7 @@ public class UICityPanel : MonoBehaviour
             Destroy(child.gameObject);
         }
         // stwórz przyciski dla wszystkich pojazdów
-        foreach (Vehicle v in player.vehicles.Where(x => x.currentCity == city))
+        foreach (Vehicle v in player.vehicles.Where(x => x.currentCity == city && x.Moving==false))
         {
             GameObject buttonObj = Instantiate(vehicleButton, vehicleListContent);
             var ob = buttonObj.GetComponent<UICityPanelVehicleButton>();
@@ -558,7 +564,7 @@ public class UICityPanel : MonoBehaviour
         {
             Destroy(child.gameObject);
         }
-        foreach (TransportOrder to in city.orders)
+        foreach (TransportOrder to in city.orders.Where(x=>x.player==player))
         {
             foreach (Cargo c in to.cargos.Where(x => x.sourceCity == city && x.vehicle == null))
             {

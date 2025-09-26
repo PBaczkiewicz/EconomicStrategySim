@@ -13,6 +13,7 @@ public class TransportOrder
     //public City destinationCity;
     //public string OrderNumber = $"Transport Order";
     //public int transportId = 0;
+    public Player player;
     public List<Cargo> cargos = new List<Cargo>();
     public float payment = 100f;
     public int totalDistance = 100;
