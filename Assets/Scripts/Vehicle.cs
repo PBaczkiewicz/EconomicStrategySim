@@ -24,8 +24,16 @@ public class Vehicle : MonoBehaviour
         set
         {
             moving = value;
-            if (moving) this.GetComponent<SpriteRenderer>().enabled = true;
-            else this.GetComponent<SpriteRenderer>().enabled = false;
+            if (moving)
+            {
+                this.GetComponent<SpriteRenderer>().enabled = true;
+                this.GetComponent<BoxCollider2D>().enabled = true;
+            }
+            else
+            {
+                this.GetComponent<SpriteRenderer>().enabled = false;
+                this.GetComponent<BoxCollider2D>().enabled = false;
+            }
         }
     }
     //public float LengthOccupied = 0f; //długość pojazdu zajęta przez ładunki

@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     public City selectedCity;
     [Header("UI Scripts")]
     public UIVehicleList uiVehicleList;
-    public UIOrders uiOrders;
+    //public UIOrders uiOrders;
     public UIVehiclePanelController uiVehiclePanelController;
     public UICityPanel uiCityPanel;
 
@@ -67,12 +67,13 @@ public class PlayerController : MonoBehaviour
         if (selectedVehicle != null)
         {
 
-            // podœwietl trasê (¿ó³te linie)
+            // podÅ›wietl trasÄ™ (Å¼Ã³Å‚te linie)
             Vector2 mousePos = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             RaycastHit2D hit2D = Physics2D.Raycast(mousePos, Vector2.zero);
             if (hit2D.collider != null && selectedVehicle.moving==false)
             {
                 City city = hit2D.collider?.GetComponent<City>();
+                if (city == selectedVehicle.currentCity) return;
                 List<Route> path = Pathfinding.FindPath(selectedVehicle.currentCity, city);
                 selectedVehicle.HighlightPath(path);
             }
@@ -91,6 +92,12 @@ public class PlayerController : MonoBehaviour
             {
                 City city = hit2D.collider?.GetComponent<City>();
                 if (city != null) SelectCity(city);
+                else if (hit2D.collider.GetComponent<Vehicle>() != null)
+                {
+                    Vehicle v = hit2D.collider.GetComponent<Vehicle>();
+                    SelectVehicle(v);
+                }
+                else Debug.Log("No city or vehicle clicked");
             }
         }
     }
@@ -175,7 +182,8 @@ public class PlayerController : MonoBehaviour
 
     public void SelectVehicle(Vehicle v)
     {
-        selectedVehicle = v;
+        if (selectedVehicle!=v) selectedVehicle = v;
+        else selectedVehicle = null;
         vehiclePanel.SetActive(true);
         Debug.Log("Wybrano pojazd: " + v.vehicleName);
         uiVehiclePanelController.ShowVehicle(selectedVehicle);
@@ -188,7 +196,11 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Brak wybranego pojazdu!");
             return;
         }
-
+        if(destinationCity == selectedVehicle.currentCity)
+        {
+            Debug.Log("Pojazd jest juï¿½ w tym miescie!");
+            return;
+        }
         selectedVehicle.SetPath(Pathfinding.FindPath(selectedVehicle.currentCity, destinationCity), selectedVehicle.currentCity, destinationCity);
         UIVehicleList.Instance.GenerateList();
     }

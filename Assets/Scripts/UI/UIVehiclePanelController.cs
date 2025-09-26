@@ -72,10 +72,10 @@ public class UIVehiclePanelController : MonoBehaviour
         startPosition = targetPosition + new Vector2(0, -slideDistance);
         this.GetComponent<RectTransform>().anchoredPosition = startPosition;
 
-        StartCoroutine(SlideIn());
+        StartCoroutine(SlideIn(animationTime));
     }
 
-    private IEnumerator SlideIn()
+    private IEnumerator SlideIn(float animationTime)
     {
         float elapsed = 0f;
         while (elapsed < animationTime)
@@ -89,7 +89,7 @@ public class UIVehiclePanelController : MonoBehaviour
     }
 
     
-    private IEnumerator SlideOut()
+    private IEnumerator SlideOut(float animationTime, bool deactivate = true)
     {
         float elapsed = 0f;
         while (elapsed < animationTime)
@@ -100,7 +100,9 @@ public class UIVehiclePanelController : MonoBehaviour
             yield return null;
         }
         this.GetComponent<RectTransform>().anchoredPosition = startPosition;
-        gameObject.SetActive(false); // dopiero teraz wyłączamy obiekt
+
+        if (deactivate) // 🔴 CHANGED: tylko przy pełnym zamknięciu
+            gameObject.SetActive(false);
     }
 
     public void HidePanel()
@@ -108,7 +110,8 @@ public class UIVehiclePanelController : MonoBehaviour
         if (slideRoutine != null)
             StopCoroutine(slideRoutine);
 
-        slideRoutine = StartCoroutine(SlideOut());
+        slideRoutine = StartCoroutine(SlideOut(animationTime));
+        currentVehicle = null;
     }
     private void OnDisable()
     {
@@ -117,8 +120,35 @@ public class UIVehiclePanelController : MonoBehaviour
 
     public void ShowVehicle(Vehicle vehicle)
     {
-        currentVehicle = vehicle;
+        if (vehicle == null || vehicle==currentVehicle)
+        {
+            HidePanel();
+            return;
+        }
+        if (currentVehicle != null && vehicle != currentVehicle)
+        {
+            if (slideRoutine != null) StopCoroutine(slideRoutine);
+            slideRoutine = StartCoroutine(SwitchVehicle(vehicle));
+        }
+        else
+        {
+            ApplyVehicle(vehicle);
+            if (slideRoutine != null) StopCoroutine(slideRoutine);
+            slideRoutine = StartCoroutine(SlideIn(animationTime));
+        }
+    }
 
+    IEnumerator SwitchVehicle(Vehicle vehicle)
+    {
+        yield return StartCoroutine(SlideOut(animationTime/2, false));
+
+        ApplyVehicle(vehicle);
+
+        yield return StartCoroutine(SlideIn(animationTime/2));
+    }
+    void ApplyVehicle(Vehicle vehicle)
+    {
+        currentVehicle = vehicle;
         vehicleNameText.text = vehicle.vehicleName;
         currentCityText.text = vehicle.currentCity != null ? vehicle.currentCity.cityName : "Brak miasta";
         ShowTab(infoTabContent);
