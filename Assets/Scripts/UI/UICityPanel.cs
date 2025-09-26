@@ -418,7 +418,7 @@ public class UICityPanel : MonoBehaviour
         TransportOrderManager.CreateOrder(selectedOrder, city.country, DateTime.Now);
         player.transportOrders.Add(selectedOrder);
         selectedOrder.player = player;
-        selectedOrder = null;
+        //selectedOrder = null;
         UpdateOrderList();
         UpdateCityCargos();
     }
